@@ -408,6 +408,20 @@ img {
   font-weight: 600;
 }
 
+.about-education-highlight {
+  border-left: 3px solid var(--gold);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: -0.75rem 0 2rem;
+  padding-left: 1rem;
+}
+
+.about-education-highlight strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
 .about-contact {
   display: flex;
   flex-wrap: wrap;
