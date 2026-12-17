@@ -1,7 +1,7 @@
 # Blog Quartz verification
 
 verified_sha: c848cf3ee704e83529da122db72737634a41c347
-fix_pass_sha: 9c379aa60bf052edde3768370c0e628eb3d89b0a
+fix_pass_sha: a6e60a9755a3eb889a002c641ce1e703386a079a
 **Verdict**: FAIL
 **Proofs**: `proofs.md` at d4221f7
 **Verifier**: independent sub-agent (author != verifier)
@@ -20,3 +20,4 @@ fix_pass_sha: 9c379aa60bf052edde3768370c0e628eb3d89b0a
 - `scripts/validate-content.ts` calls gray-matter with its default engines, which `eval` `---js` frontmatter; the validator ran such a file (exit 0) before Quartz refused it. The build then exits 1 and nothing deploys (N3 holds). Quartz passes `js`/`javascript` engines that throw; the validator could do the same.
 - `.github/workflows/site.yml` grants `pages: write` and `id-token: write` at workflow level, so the PR build job holds them too. The deploy job's `if:` gates PUB-04 correctly; for same-repo PRs the workflow file itself comes from the PR, so G2 plus the `github-pages` environment branch policy are the real guard for N1.
 - Cleared: a fresh clone at HEAD (`npm ci`, `blog:check`, `blog:build`) passes without the local `.quartz/plugins` symlinks; a draft post with `aliases: [leak-alias]` emits no alias page and no trace; a `translation` to `posts/reflexão` works because Quartz also emits the accented path; title/description/linkedin values are escaped in HTML (`"` in the LinkedIn URL becomes `&quot;`).
+- Notes on `---js` frontmatter, PR job permissions, off-site `translation` and `]]>` in `description` fixed after the round at a6e60a9 (user: "Corrija as notas"); `draft` outside `posts/` closed by 9c379aa.
