@@ -25,6 +25,8 @@ Em repositórios com múltiplos colaboradores — e especialmente em projetos ab
 
 Separar leitura e análise de qualquer operação de escrita é a ideia central do mecanismo de *safe outputs* (saídas seguras). No arquivo do workflow, o corpo em Markdown descreve o objetivo em linguagem natural, mas o cabeçalho YAML declara de forma explícita os gatilhos, as permissões de leitura, as ferramentas autorizadas e quais ações de escrita são aceitas — por exemplo, abrir uma issue de relatório, comentar em um chamado ou criar um pull request.
 
+Na prática, o workflow em Markdown é compilado em um arquivo `.lock.yml` padrão do GitHub Actions por meio do comando `gh aw compile`, ambos versionados dentro de `.github/workflows/`. Isso torna as fronteiras de execução explícitas e auditáveis no histórico do Git: qualquer pessoa no time consegue revisar em pull request exatamente quais eventos disparam o agente, que permissões de leitura ele recebe, quais ferramentas estão liberadas e que saídas de escrita foram autorizadas, sem depender de configurações ocultas fora do repositório.
+
 Essas operações de escrita não ficam abertas para o agente improvisar: são validadas e executadas fora da execução principal do agente, apenas dentro das ações pré-aprovadas no cabeçalho.
 
 Há uma regra explícita nesse desenho que define o limite de autonomia: pull requests criados por Agentic Workflows nunca são mergeados automaticamente. A revisão técnica e a aprovação continuam sendo decisões humanas. O agente ganha espaço para trabalhar de forma assíncrona em um subciclo controlado, mas não recebe a chave para alterar a branch principal por conta própria.
