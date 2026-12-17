@@ -21,10 +21,10 @@
 ## Checks
 
 **C1** - Botão de tema alterna claro/escuro e a escolha persiste ao recarregar e ao navegar para outra página (UI-04)
-Proof: browser - abrir `/` do build local, alternar o tema, recarregar, abrir um post; registrar em `## Handoff` `**Walked:**`
+Proof: walk - abrir `/` do build local, alternar o tema, recarregar, abrir um post; registrar em `## Handoff` `**Walked:**`
 
 **C2** - Sem rolagem horizontal em home, post, tag e sobre a 375px e 1280px (UI-05)
-Proof: browser - em cada página e largura, `document.documentElement.scrollWidth <= window.innerWidth`; registrar em `**Walked:**`
+Proof: walk - em cada página e largura, `document.documentElement.scrollWidth <= window.innerWidth`; registrar em `**Walked:**`
 
 ## Handoff
 
