@@ -11,7 +11,7 @@
   Where: cópia do Quartz v5.5.0 na raiz (sem `docs/`, `content/`, `.github/`, `Dockerfile`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`), `quartz.config.yaml`, `quartz/styles/custom.scss`, `.github/workflows/site.yml`, scripts npm `blog:*`, `tests/blog/helpers/build.ts`, fixtures PT mínimas, `tests/blog/workflow.unit.test.ts`. Remove `index.html`, `css/`, `js/`.
 - [x] **S2** Plugins `site-nav` e `post-list`: navegação, home com lista de posts, tags, tema e busca/RSS PT - HOME-01, HOME-02, NAV-01, NAV-02, UI-02, UI-03, SEARCH-01, FEED-01, UI-04
   Where: `plugins/site-nav/`, `plugins/post-list/`, `content/pt/index.md`, `content/pt/tags/*.md` (4 stubs), tema no `quartz.config.yaml`. Testes incluem: post sem lista (`is-index`), RSS só com posts, quatro tag pages sem posts.
-- [ ] **S3** Contrato editorial: validador, nota do LinkedIn, guia do Grok Bot - PUB-02, POST-02, PUB-07
+- [x] **S3** Contrato editorial: validador, nota do LinkedIn, guia do Grok Bot - PUB-02, POST-02, PUB-07
   Where: `scripts/validate-content.ts`, `plugins/linkedin-note/`, `EDITORIAL.md`.
 - [ ] **S4** Página "Sobre" PT com foto e PDF - ABOUT-01..03, UI-05
   Where: `content/pt/sobre.md` (texto narrativo redigido a partir de `index.html`), `git mv` da foto e do PDF para `content/pt/`.

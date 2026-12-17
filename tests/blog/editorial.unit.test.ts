@@ -1,0 +1,93 @@
+import { test } from "node:test"
+import assert from "node:assert/strict"
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import path from "node:path"
+import { spawnSync } from "node:child_process"
+import { validatePost, validateTree, TAGS } from "../../scripts/validate-content"
+import { h } from "preact"
+import { render } from "preact-render-to-string"
+import { LinkedinNote } from "../../plugins/linkedin-note/dist/components/index.js"
+
+const ok = {
+  title: "T",
+  date: new Date("2026-12-17T00:00:00Z"),
+  description: "D",
+  tags: ["tecnologia"],
+}
+const fields = (data: Record<string, unknown>, lang = "pt") => validatePost("f.md", lang, data).map((p) => p.field)
+
+test("PUB-02 a complete PT post passes", () => {
+  assert.deepEqual(fields(ok), [])
+})
+
+test("PUB-02 missing title, date or description fails naming the field", () => {
+  assert.deepEqual(fields({ ...ok, title: undefined }), ["title"])
+  assert.deepEqual(fields({ ...ok, title: "  " }), ["title"])
+  assert.deepEqual(fields({ ...ok, date: undefined }), ["date"])
+  assert.deepEqual(fields({ ...ok, description: "" }), ["description"])
+})
+
+test("PUB-02 date accepts an unquoted YAML day or a quoted YYYY-MM-DD string only", () => {
+  assert.deepEqual(fields({ ...ok, date: "2026-12-17" }), [])
+  assert.deepEqual(fields({ ...ok, date: "2026-02-30" }), ["date"])
+  assert.deepEqual(fields({ ...ok, date: "17/12/2026" }), ["date"])
+  assert.deepEqual(fields({ ...ok, date: new Date("2026-12-17T10:30:00Z") }), ["date"])
+})
+
+test("PUB-02 a tag outside the language's set fails, and so does a post with no tag", () => {
+  assert.deepEqual(fields({ ...ok, tags: ["tecnologia", "carreira"] }), ["tags"])
+  assert.deepEqual(fields({ ...ok, tags: ["technology"] }), ["tags"])
+  assert.deepEqual(fields({ ...ok, tags: [] }), ["tags"])
+  assert.deepEqual(fields({ ...ok, tags: undefined }), ["tags"])
+  assert.deepEqual(fields({ ...ok, tags: ["technology"] }, "en"), [])
+  assert.deepEqual(TAGS, {
+    pt: ["tecnologia", "vida", "filosofia", "livros"],
+    en: ["technology", "life", "philosophy", "books"],
+  })
+})
+
+test("PUB-02 linkedin must be https on linkedin.com; draft must be a boolean", () => {
+  assert.deepEqual(fields({ ...ok, linkedin: "https://www.linkedin.com/posts/x" }), [])
+  assert.deepEqual(fields({ ...ok, linkedin: "javascript:alert(1)" }), ["linkedin"])
+  assert.deepEqual(fields({ ...ok, linkedin: "http://www.linkedin.com/posts/x" }), ["linkedin"])
+  assert.deepEqual(fields({ ...ok, linkedin: "https://linkedin.com.evil.io/x" }), ["linkedin"])
+  assert.deepEqual(fields({ ...ok, draft: "yes" }), ["draft"])
+  assert.deepEqual(fields({ ...ok, draft: true }), [])
+})
+
+test("PUB-02 the CLI exits 1 and prints file and field for each problem", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "blog-validate-"))
+  mkdirSync(path.join(root, "pt", "posts"), { recursive: true })
+  const bad = path.join(root, "pt", "posts", "sem-descricao.md")
+  writeFileSync(bad, "---\ntitle: Sem descrição\ndate: 2026-12-17\ntags:\n  - carreira\n---\nTexto.\n")
+  const r = spawnSync("npx", ["tsx", "scripts/validate-content.ts", root], { encoding: "utf8" })
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, new RegExp(`${bad.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}: description is required`))
+  assert.match(r.stderr, /sem-descricao\.md: tags "carreira" is not allowed/)
+})
+
+test("PUB-02 the test fixtures and the production content pass", () => {
+  assert.deepEqual(validateTree(path.join("tests", "fixtures", "content")), [])
+  assert.deepEqual(validateTree("content"), [])
+})
+
+test("POST-02 the LinkedIn note links to the frontmatter URL with the configured label", () => {
+  const C = LinkedinNote({ label: "Publicado originalmente no LinkedIn" })
+  const html = render(h(C, { fileData: { frontmatter: { linkedin: "https://www.linkedin.com/posts/x" } } }))
+  assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/posts\/x"[^>]*>Publicado originalmente no LinkedIn<\/a>/)
+  assert.equal(render(h(C, { fileData: { frontmatter: {} } })), "")
+  assert.equal(render(h(C, { fileData: { frontmatter: { linkedin: "javascript:alert(1)" } } })), "")
+})
+
+test("PUB-07 the editorial guide documents frontmatter, folders, tags and the PR flow", () => {
+  const guide = readFileSync("EDITORIAL.md", "utf8")
+  for (const field of ["title", "date", "description", "tags", "linkedin", "translation", "draft"])
+    assert.match(guide, new RegExp("`" + field + "`"), field)
+  assert.match(guide, /content\/pt\/posts\//)
+  assert.match(guide, /content\/en\/posts\//)
+  for (const tag of [...TAGS.pt, ...TAGS.en]) assert.match(guide, new RegExp("`" + tag + "`"), tag)
+  assert.match(guide, /pull request para a `master`/)
+  assert.match(guide, /Só o merge na `master` publica/)
+  assert.match(guide, /npm run blog:check/)
+})

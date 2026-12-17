@@ -115,3 +115,11 @@ test("FEED-01 /index.xml lists only published PT posts", () => {
     "https://emersondantas.eti.br/posts/segundo-post",
   ])
 })
+
+test("POST-02 a post with linkedin shows the note at the end; a post without it does not", () => {
+  const html = read("posts/primeiro-post.html")
+  const article = html.indexOf("<article")
+  const note = html.search(/<p class="linkedin-note[^"]*"[^>]*><a href="https:\/\/www\.linkedin\.com\/posts\/dantasemerson_teste-activity-1"[^>]*>Publicado originalmente no LinkedIn<\/a><\/p>/)
+  assert.ok(note > article && article > 0)
+  assert.doesNotMatch(read("posts/segundo-post.html"), /linkedin-note/)
+})

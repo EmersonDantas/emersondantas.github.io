@@ -109,6 +109,14 @@ plugins:
       position: afterBody
       priority: 10
       condition: is-index
+  - source: ./plugins/linkedin-note
+    enabled: true
+    options:
+      label: Publicado originalmente no LinkedIn
+    order: 50
+    layout:
+      position: afterBody
+      priority: 5
 layout:
   byPageType:
     content:

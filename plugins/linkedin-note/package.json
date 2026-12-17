@@ -1,0 +1,28 @@
+{
+  "name": "linkedin-note",
+  "version": "1.0.0",
+  "description": "Link to the LinkedIn post a blog post expands",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": { "import": "./dist/index.js" },
+    "./components": { "import": "./dist/components/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": { "preact": "^10.0.0" },
+  "quartz": {
+    "name": "linkedin-note",
+    "displayName": "LinkedIn note",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": { "label": "LinkedIn" },
+    "components": {
+      "LinkedinNote": { "displayName": "LinkedIn note", "defaultPosition": "afterBody", "defaultPriority": 5 }
+    },
+    "optionSchema": { "label": { "type": "string" } }
+  }
+}

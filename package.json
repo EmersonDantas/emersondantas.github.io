@@ -24,7 +24,8 @@
     "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
     "blog:build": "node scripts/build-site.mjs content public",
     "blog:test": "tsx --test --test-reporter=spec tests/blog/*.test.ts",
-    "blog:check": "npm run blog:test"
+    "blog:check": "npm run blog:validate && npm run blog:test",
+    "blog:validate": "tsx scripts/validate-content.ts content"
   },
   "engines": {
     "npm": ">=10.9.2",

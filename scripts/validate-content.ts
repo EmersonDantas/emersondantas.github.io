@@ -1,0 +1,87 @@
+// Checks the frontmatter contract of every post before the site is built.
+// Usage: tsx scripts/validate-content.ts <contentRoot>
+// Exit 1 with one line per problem: "<file>: <field> <message>".
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs"
+import path from "node:path"
+import matter from "gray-matter"
+
+export const TAGS: Record<string, string[]> = {
+  pt: ["tecnologia", "vida", "filosofia", "livros"],
+  en: ["technology", "life", "philosophy", "books"],
+}
+
+export interface Problem {
+  file: string
+  field: string
+  message: string
+}
+
+function markdownFiles(dir: string): string[] {
+  if (!existsSync(dir)) return []
+  return readdirSync(dir).flatMap((name) => {
+    const full = path.join(dir, name)
+    if (statSync(full).isDirectory()) return markdownFiles(full)
+    return name.endsWith(".md") ? [full] : []
+  })
+}
+
+const nonEmpty = (v: unknown) => typeof v === "string" && v.trim() !== ""
+
+// YAML reads an unquoted 2026-12-17 as a Date at UTC midnight; a quoted one stays a string.
+function isDay(v: unknown): boolean {
+  if (v instanceof Date) return !isNaN(v.getTime()) && v.toISOString().endsWith("T00:00:00.000Z")
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false
+  const d = new Date(`${v}T00:00:00Z`)
+  return !isNaN(d.getTime()) && d.toISOString().startsWith(v)
+}
+
+function isLinkedin(v: unknown): boolean {
+  if (typeof v !== "string") return false
+  try {
+    const u = new URL(v)
+    return u.protocol === "https:" && (u.hostname === "linkedin.com" || u.hostname.endsWith(".linkedin.com"))
+  } catch {
+    return false
+  }
+}
+
+export function validatePost(file: string, lang: string, data: Record<string, unknown>): Problem[] {
+  const out: Problem[] = []
+  const add = (field: string, message: string) => out.push({ file, field, message })
+  if (!nonEmpty(data.title)) add("title", "is required")
+  if (!nonEmpty(data.description)) add("description", "is required")
+  if (data.date === undefined) add("date", "is required")
+  else if (!isDay(data.date)) add("date", "must be a day as YYYY-MM-DD")
+  const allowed = TAGS[lang] ?? []
+  const tags = data.tags
+  if (!Array.isArray(tags) || tags.length === 0) add("tags", `needs at least one of: ${allowed.join(", ")}`)
+  else
+    for (const t of tags)
+      if (!allowed.includes(String(t))) add("tags", `"${t}" is not allowed; use: ${allowed.join(", ")}`)
+  if (data.linkedin !== undefined && !isLinkedin(data.linkedin))
+    add("linkedin", "must be an https:// URL on linkedin.com")
+  if (data.draft !== undefined && typeof data.draft !== "boolean") add("draft", "must be true or false")
+  return out
+}
+
+export function validateTree(root: string): Problem[] {
+  const problems: Problem[] = []
+  for (const lang of Object.keys(TAGS)) {
+    for (const file of markdownFiles(path.join(root, lang, "posts"))) {
+      const { data } = matter(readFileSync(file, "utf8"))
+      problems.push(...validatePost(file, lang, data))
+    }
+  }
+  return problems
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  const root = process.argv[2]
+  if (!root) {
+    console.error("usage: tsx scripts/validate-content.ts <contentRoot>")
+    process.exit(2)
+  }
+  const problems = validateTree(root)
+  for (const p of problems) console.error(`${p.file}: ${p.field} ${p.message}`)
+  process.exit(problems.length ? 1 : 0)
+}
