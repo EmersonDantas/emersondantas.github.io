@@ -9,7 +9,7 @@
 
 - [x] **S1** Quartz copiado, build PT de um post, CI com deploy condicionado - POST-01, UI-01, PUB-01, PUB-03..06
   Where: cópia do Quartz v5.5.0 na raiz (sem `docs/`, `content/`, `.github/`, `Dockerfile`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`), `quartz.config.yaml`, `quartz/styles/custom.scss`, `.github/workflows/site.yml`, scripts npm `blog:*`, `tests/blog/helpers/build.ts`, fixtures PT mínimas, `tests/blog/workflow.unit.test.ts`. Remove `index.html`, `css/`, `js/`.
-- [ ] **S2** Plugins `site-nav` e `post-list`: navegação, home com lista de posts, tags, tema e busca/RSS PT - HOME-01, HOME-02, NAV-01, NAV-02, UI-02, UI-03, SEARCH-01, FEED-01, UI-04
+- [x] **S2** Plugins `site-nav` e `post-list`: navegação, home com lista de posts, tags, tema e busca/RSS PT - HOME-01, HOME-02, NAV-01, NAV-02, UI-02, UI-03, SEARCH-01, FEED-01, UI-04
   Where: `plugins/site-nav/`, `plugins/post-list/`, `content/pt/index.md`, `content/pt/tags/*.md` (4 stubs), tema no `quartz.config.yaml`. Testes incluem: post sem lista (`is-index`), RSS só com posts, quatro tag pages sem posts.
 - [ ] **S3** Contrato editorial: validador, nota do LinkedIn, guia do Grok Bot - PUB-02, POST-02, PUB-07
   Where: `scripts/validate-content.ts`, `plugins/linkedin-note/`, `EDITORIAL.md`.

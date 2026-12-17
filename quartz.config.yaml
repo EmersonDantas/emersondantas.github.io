@@ -9,6 +9,9 @@ configuration:
   baseUrl: emersondantas.eti.br
   slugs:
     stripDiacritics: true
+  # Generated folder and tag listings have no body text; keep them out of RSS, sitemap and search.
+  contentIndex:
+    includeEmptyFiles: false
   theme:
     typography:
       title: Inter
@@ -75,6 +78,37 @@ plugins:
       group: null
   - source: "@quartz-community/tag-list"
     enabled: true
+  # Date and reading time belong to posts only; other pages would show a checkout date.
+  - source: "@quartz-community/content-meta"
+    layout:
+      condition: has-tags
+  - source: "@quartz-community/article-title"
+    layout:
+      condition: not-index
+  - source: ./plugins/site-nav
+    enabled: true
+    options:
+      links:
+        - { label: Início, href: "" }
+        - { label: Tecnologia, href: tags/tecnologia }
+        - { label: Vida, href: tags/vida }
+        - { label: Filosofia, href: tags/filosofia }
+        - { label: Livros, href: tags/livros }
+        - { label: Sobre, href: sobre }
+    order: 50
+    layout:
+      position: header
+      priority: 20
+  - source: ./plugins/post-list
+    enabled: true
+    options:
+      emptyText: Em breve, os primeiros textos.
+      readingTime: Leitura de {n} min
+    order: 50
+    layout:
+      position: afterBody
+      priority: 10
+      condition: is-index
 layout:
   byPageType:
     content:

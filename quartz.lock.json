@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "plugins": {
+    "post-list": {
+      "source": "./plugins/post-list",
+      "resolved": "/Users/emersondantas/Workspace/emersondantas.github.io/plugins/post-list",
+      "commit": "local",
+      "installedAt": "2026-12-17T20:20:15.324Z"
+    },
+    "site-nav": {
+      "source": "./plugins/site-nav",
+      "resolved": "/Users/emersondantas/Workspace/emersondantas.github.io/plugins/site-nav",
+      "commit": "local",
+      "installedAt": "2026-12-17T20:20:14.281Z"
+    }
+  }
+}

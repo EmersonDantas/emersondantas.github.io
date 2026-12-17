@@ -1,0 +1,28 @@
+{
+  "name": "post-list",
+  "version": "1.0.0",
+  "description": "Home page list of published posts of emersondantas.eti.br",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": { "import": "./dist/index.js" },
+    "./components": { "import": "./dist/components/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": { "preact": "^10.0.0" },
+  "quartz": {
+    "name": "post-list",
+    "displayName": "Post list",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": { "emptyText": "", "readingTime": "{n} min" },
+    "components": {
+      "PostList": { "displayName": "Post list", "defaultPosition": "afterBody", "defaultPriority": 10 }
+    },
+    "optionSchema": { "emptyText": { "type": "string" }, "readingTime": { "type": "string" } }
+  }
+}

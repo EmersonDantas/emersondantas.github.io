@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process"
-import { mkdtempSync, readFileSync, readdirSync, existsSync } from "node:fs"
+import { cpSync, mkdtempSync, readFileSync, readdirSync, existsSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
@@ -7,11 +7,30 @@ export const FIXTURES = path.join("tests", "fixtures", "content")
 
 let out: string | undefined
 
-/** Builds the fixture site once per test process, with the same script production uses. */
+/**
+ * Content root for tests: the production pages of each language (home, about, tag stubs,
+ * assets) with the fixture posts in place of the real ones, so assertions do not depend on
+ * what the editorial team publishes.
+ */
+function testContentRoot(base: string): string {
+  const root = path.join(base, "content")
+  for (const lang of readdirSync("content")) {
+    cpSync(path.join("content", lang), path.join(root, lang), {
+      recursive: true,
+      filter: (src) => !src.startsWith(path.join("content", lang, "posts")),
+    })
+    const posts = path.join(FIXTURES, lang, "posts")
+    if (existsSync(posts)) cpSync(posts, path.join(root, lang, "posts"), { recursive: true })
+  }
+  return root
+}
+
+/** Builds the test site once per test process, with the same script production uses. */
 export function builtSite(): string {
   if (out) return out
-  const dir = path.join(mkdtempSync(path.join(tmpdir(), "blog-site-")), "public")
-  const r = spawnSync("node", ["scripts/build-site.mjs", FIXTURES, dir], { encoding: "utf8" })
+  const base = mkdtempSync(path.join(tmpdir(), "blog-site-"))
+  const dir = path.join(base, "public")
+  const r = spawnSync("node", ["scripts/build-site.mjs", testContentRoot(base), dir], { encoding: "utf8" })
   if (r.status !== 0) throw new Error(`build failed:\n${r.stdout}\n${r.stderr}`)
   out = dir
   return dir
