@@ -2,9 +2,10 @@
 
 // emersondantas.eti.br: single reading column, quiet header.
 .page[data-frame="full-width"] main.center {
+  box-sizing: border-box;
+  min-width: 0; // a grid item may not grow past the viewport to fit a wide table
   max-width: 720px;
   margin: 0 auto;
-  padding: 0 1.25rem;
 }
 
 .page-header > header {
@@ -62,4 +63,8 @@ img[src$="emerson-profile-portrait.jpg"] {
 table {
   font-family: var(--titleFont);
   font-size: 0.9rem;
+
+  td {
+    overflow-wrap: anywhere;
+  }
 }
