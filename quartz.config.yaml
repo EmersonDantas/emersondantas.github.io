@@ -117,6 +117,21 @@ plugins:
     layout:
       position: afterBody
       priority: 5
+  - source: ./plugins/language-switcher
+    enabled: true
+    options:
+      origin: https://emersondantas.eti.br
+      lang: pt-BR
+      otherLang: en
+      selfBase: /
+      otherBase: /en/
+      tagMap: { tecnologia: technology, vida: life, filosofia: philosophy, livros: books }
+      label: EN
+      ariaLabel: Read in English
+    order: 60
+    layout:
+      position: header
+      priority: 85
 layout:
   byPageType:
     content:

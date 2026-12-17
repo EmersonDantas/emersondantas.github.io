@@ -1,6 +1,7 @@
 ---
 title: Sobre
 unlisted: true
+translation: about
 ---
 
 ![Emerson Dantas](assets/emerson-profile-portrait.jpg)

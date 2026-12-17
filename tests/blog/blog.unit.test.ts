@@ -61,3 +61,10 @@ test("HOME-02 with no published post the home shows the coming-soon text instead
   assert.match(html, /<p class="post-list-empty">Em breve, os primeiros textos\.<\/p>/)
   assert.doesNotMatch(html, /<ul|post-item/)
 })
+
+test("I18N-12 with no published EN post the EN home shows its coming-soon text", () => {
+  const Component = PostList({ emptyText: "First posts coming soon.", readingTime: "{n} min read" })
+  const html = render(h(Component, { ...props([]), cfg: { locale: "en-US" } }))
+  assert.match(html, /<p class="post-list-empty">First posts coming soon\.<\/p>/)
+  assert.doesNotMatch(html, /post-item/)
+})

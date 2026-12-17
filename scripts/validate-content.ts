@@ -64,12 +64,30 @@ export function validatePost(file: string, lang: string, data: Record<string, un
   return out
 }
 
+const OTHER: Record<string, string> = { pt: "en", en: "pt" }
+
+// A translation must exist and, from a published page, must not be a draft: the link and
+// hreflang would point to a 404 and reveal the draft's slug.
+export function validateTranslation(file: string, lang: string, data: Record<string, unknown>, root: string): Problem[] {
+  const t = data.translation
+  if (t === undefined) return []
+  const add = (message: string) => [{ file, field: "translation", message }]
+  if (typeof t !== "string" || t.trim() === "") return add("must be a slug such as posts/my-post")
+  const target = path.join(root, OTHER[lang], `${t}.md`)
+  if (!existsSync(target)) return add(`points to ${target}, which does not exist`)
+  if (data.draft !== true && matter(readFileSync(target, "utf8")).data.draft === true)
+    return add(`points to ${target}, which is a draft`)
+  return []
+}
+
 export function validateTree(root: string): Problem[] {
   const problems: Problem[] = []
   for (const lang of Object.keys(TAGS)) {
-    for (const file of markdownFiles(path.join(root, lang, "posts"))) {
+    const postsDir = path.join(root, lang, "posts")
+    for (const file of markdownFiles(path.join(root, lang))) {
       const { data } = matter(readFileSync(file, "utf8"))
-      problems.push(...validatePost(file, lang, data))
+      if (file.startsWith(postsDir + path.sep)) problems.push(...validatePost(file, lang, data))
+      problems.push(...validateTranslation(file, lang, data, root))
     }
   }
   return problems

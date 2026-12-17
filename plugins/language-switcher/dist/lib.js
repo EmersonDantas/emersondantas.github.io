@@ -1,0 +1,19 @@
+// Pages live in two Quartz builds: PT at "/" and EN at "/en/". Links between them are
+// absolute paths, since neither build knows the other's files.
+
+const join = (base, slug) => (slug === "index" ? base : base + slug)
+
+/** Path of the same page in the other language, or null when it has none. */
+export function counterpartHref(slug, frontmatter, opts) {
+  const translation = frontmatter?.translation
+  if (typeof translation === "string" && translation !== "") return join(opts.otherBase, translation)
+  if (slug === "index") return opts.otherBase
+  if (typeof slug === "string" && slug.startsWith("tags/")) {
+    const other = opts.tagMap?.[slug.slice("tags/".length)]
+    if (other) return join(opts.otherBase, `tags/${other}`)
+  }
+  return null
+}
+
+/** Path of this page in its own build. */
+export const selfHref = (slug, opts) => join(opts.selfBase, slug)

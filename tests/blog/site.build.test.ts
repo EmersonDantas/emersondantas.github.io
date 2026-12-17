@@ -171,3 +171,124 @@ test("ABOUT-03 the resume PDF is served at /download/curriculo_emerson_ruan_dant
   assert.ok(built.length > 0 && built.equals(source))
   assert.equal(built.subarray(0, 5).toString(), "%PDF-")
 })
+
+const switcher = (html: string) => html.match(/<a class="language-switcher[^"]*"[^>]*>[^<]*<\/a>/)?.[0]
+const alternates = (html: string) =>
+  [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/?>/g)].map((m) => `${m[1]} ${m[2]}`).sort()
+
+test("I18N-01 PT is served from / and EN from /en, each with interface text in its language", () => {
+  const pt = read("index.html")
+  const en = read("en/index.html")
+  assert.match(pt, /<html lang="pt"/)
+  assert.match(en, /<html lang="en"/)
+  assert.match(pt, /aria-label="Pesquisar"/)
+  assert.match(en, /aria-label="Search"/)
+  assert.match(read("posts/primeiro-post.html"), /Leitura de 1 min/)
+  assert.match(read("en/posts/first-post.html"), /1 min read/)
+  assert.match(en, /I write about software engineering, AI, and the life/)
+})
+
+const NAV_EN: [string, string][] = [
+  ["Home", ""],
+  ["Technology", "tags/technology"],
+  ["Life", "tags/life"],
+  ["Philosophy", "tags/philosophy"],
+  ["Books", "tags/books"],
+  ["About", "about"],
+]
+
+test("I18N-02 every EN page has a header with site name to /en, six EN links, search and theme toggle", () => {
+  for (const [page, root] of [["en/index.html", "."], ["en/posts/first-post.html", ".."], ["en/tags/life.html", ".."]]) {
+    const header = read(page).match(/<header>([\s\S]*?)<\/header>/)![1]
+    assert.match(header, new RegExp(`class="page-title"[^>]*><a href="${root.replace(/\./g, "\\.")}">Emerson Dantas</a>`), page)
+    const nav = header.match(/<nav class="site-nav[\s\S]*?<\/nav>/)![0]
+    for (const [label, target] of NAV_EN) {
+      const href = target === "" ? root : `${root}/${target}`
+      assert.ok(nav.includes(`href="${href}"`) && nav.includes(`>${label}</a>`), `${page}: ${label}`)
+    }
+    assert.match(header, /data-quartz-plugin="search"/, page)
+    assert.match(header, /data-quartz-plugin="darkmode"/, page)
+  }
+})
+
+test("I18N-03 pages with a counterpart show a switcher to it, outside the SPA router", () => {
+  const cases: [string, string, string][] = [
+    ["posts/primeiro-post.html", "/en/posts/first-post", "EN"],
+    ["en/posts/first-post.html", "/posts/primeiro-post", "PT"],
+    ["index.html", "/en/", "EN"],
+    ["en/index.html", "/", "PT"],
+    ["sobre.html", "/en/about", "EN"],
+    ["en/about.html", "/sobre", "PT"],
+    ["tags/vida.html", "/en/tags/life", "EN"],
+    ["en/tags/books.html", "/tags/livros", "PT"],
+  ]
+  for (const [page, href, label] of cases) {
+    const a = switcher(read(page))
+    assert.ok(a, page)
+    assert.match(a!, new RegExp(`href="${href.replace(/\//g, "\\/")}"`), page)
+    assert.match(a!, /data-router-ignore/, page)
+    assert.match(a!, new RegExp(`>${label}</a>$`), page)
+  }
+})
+
+test("I18N-04 pages with a counterpart emit hreflang alternates for both languages", () => {
+  assert.deepEqual(alternates(read("posts/primeiro-post.html")), [
+    "en https://emersondantas.eti.br/en/posts/first-post",
+    "pt-BR https://emersondantas.eti.br/posts/primeiro-post",
+  ])
+  assert.deepEqual(alternates(read("en/posts/first-post.html")), alternates(read("posts/primeiro-post.html")))
+  assert.deepEqual(alternates(read("index.html")), [
+    "en https://emersondantas.eti.br/en/",
+    "pt-BR https://emersondantas.eti.br/",
+  ])
+})
+
+test("I18N-05 a post without a counterpart has no switcher and no hreflang", () => {
+  const html = read("posts/segundo-post.html")
+  assert.equal(switcher(html), undefined)
+  assert.deepEqual(alternates(html), [])
+})
+
+test("I18N-06 / serves the PT home with no language redirect", () => {
+  const html = read("index.html")
+  assert.match(html, /Escrevo sobre engenharia de software/)
+  assert.doesNotMatch(html, /http-equiv="refresh"/i)
+  const inline = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n")
+  assert.doesNotMatch(inline, /navigator\.languages?|location\.(replace|assign|href\s*=)/)
+})
+
+test("I18N-08 the EN search index holds only EN pages", () => {
+  const en = Object.keys(JSON.parse(read("en/static/contentIndex.json")))
+  assert.ok(en.includes("posts/first-post"))
+  assert.ok(!en.includes("posts/primeiro-post") && !en.includes("posts/segundo-post"))
+  const pt = Object.keys(JSON.parse(read("static/contentIndex.json")))
+  assert.ok(!pt.includes("posts/first-post"))
+})
+
+test("I18N-09 /en/index.xml lists only published EN posts", () => {
+  const links = [...read("en/index.xml").matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1])
+  assert.deepEqual(links, ["https://emersondantas.eti.br/en/posts/first-post"])
+})
+
+test("I18N-10 /en/about shows the about content in English", () => {
+  const html = read("en/about.html")
+  assert.match(html, /<img[^>]+src="\.\/assets\/emerson-profile-portrait\.jpg"/)
+  assert.ok(exists("en/assets/emerson-profile-portrait.jpg"))
+  assert.match(html, /I’m Emerson Dantas, a senior software engineer and solutions architect\.|I'm Emerson Dantas, a senior software engineer and solutions architect\./)
+  const rows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => cells(m[1])).filter((c) => c.length === 3)
+  assert.equal(rows.length, 16)
+  assert.deepEqual(rows[0], ["May 2026 - present", "Senior Backend Software Engineer", "Banco Inter, through act digital"])
+  assert.deepEqual(rows[15], ["Mar 2018 - Nov 2018", "Python Teaching Assistant", "UFPB, Campus IV"])
+  assert.match(html, /MBA in Software and Solutions Architecture, XP Educação/)
+  assert.match(html, /Bachelor’s degree in Information Systems|Bachelor's degree in Information Systems/)
+  assert.match(html, /<a href="https:\/\/emersondantas\.eti\.br\/download\/curriculo_emerson_ruan_dantas_silva\.pdf"[^>]*>Download resume \(PDF, Portuguese\)/)
+  assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/dantasemerson\/"[^>]*>LinkedIn/)
+  assert.match(html, /<a href="https:\/\/github\.com\/emersondantas"[^>]*>GitHub/)
+})
+
+test("I18N-11 each of the four EN tag pages exists and lists only its EN posts", () => {
+  for (const tag of ["technology", "life", "philosophy", "books"]) assert.ok(exists(`en/tags/${tag}.html`), tag)
+  assert.match(read("en/tags/technology.html"), /First test post/)
+  for (const tag of ["life", "philosophy", "books"]) assert.doesNotMatch(read(`en/tags/${tag}.html`), /First test post/, tag)
+  assert.doesNotMatch(read("en/tags/technology.html"), /Primeiro post de teste/)
+})

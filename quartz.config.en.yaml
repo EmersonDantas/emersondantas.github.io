@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# English site, served at /en. Same design as the Portuguese build; only language-bound values change.
+extends: ./quartz.config.yaml
+configuration:
+  locale: en-US
+  baseUrl: emersondantas.eti.br/en
+plugins:
+  - source: "@quartz-community/cname"
+    enabled: false
+  - source: ./plugins/site-nav
+    options:
+      links:
+        - { label: Home, href: "" }
+        - { label: Technology, href: tags/technology }
+        - { label: Life, href: tags/life }
+        - { label: Philosophy, href: tags/philosophy }
+        - { label: Books, href: tags/books }
+        - { label: About, href: about }
+  - source: ./plugins/post-list
+    options:
+      emptyText: First posts coming soon.
+      readingTime: "{n} min read"
+  - source: ./plugins/linkedin-note
+    options:
+      label: Originally published on LinkedIn
+  - source: ./plugins/language-switcher
+    options:
+      lang: en
+      otherLang: pt-BR
+      selfBase: /en/
+      otherBase: /
+      tagMap: { technology: tecnologia, life: vida, philosophy: filosofia, books: livros }
+      label: PT
+      ariaLabel: Ler em português

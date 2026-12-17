@@ -91,3 +91,44 @@ test("PUB-07 the editorial guide documents frontmatter, folders, tags and the PR
   assert.match(guide, /Só o merge na `master` publica/)
   assert.match(guide, /npm run blog:check/)
 })
+
+import { validateTranslation } from "../../scripts/validate-content"
+
+function tree(files: Record<string, string>): string {
+  const root = mkdtempSync(path.join(tmpdir(), "blog-translation-"))
+  for (const [rel, body] of Object.entries(files)) {
+    mkdirSync(path.dirname(path.join(root, rel)), { recursive: true })
+    writeFileSync(path.join(root, rel), body)
+  }
+  return root
+}
+
+test("I18N-07 a translation pointing to a missing file fails naming both files", () => {
+  const root = tree({ "pt/posts/a.md": "---\ntranslation: posts/nao-existe\n---\n" })
+  const src = path.join(root, "pt/posts/a.md")
+  const problems = validateTranslation(src, "pt", { translation: "posts/nao-existe" }, root)
+  assert.equal(problems.length, 1)
+  assert.equal(problems[0].file, src)
+  assert.equal(problems[0].field, "translation")
+  assert.match(problems[0].message, new RegExp(path.join(root, "en/posts/nao-existe.md").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+  assert.match(problems[0].message, /does not exist/)
+})
+
+test("I18N-07 a published page may not point to a draft translation; existing targets pass", () => {
+  const root = tree({
+    "en/posts/draft.md": "---\ndraft: true\n---\n",
+    "en/posts/ok.md": "---\ntitle: ok\n---\n",
+  })
+  const draftTarget = validateTranslation("pt/posts/a.md", "pt", { translation: "posts/draft" }, root)
+  assert.equal(draftTarget.length, 1)
+  assert.match(draftTarget[0].message, /is a draft/)
+  assert.deepEqual(validateTranslation("pt/posts/a.md", "pt", { translation: "posts/ok" }, root), [])
+  assert.deepEqual(validateTranslation("pt/posts/a.md", "pt", { translation: "posts/draft", draft: true }, root), [])
+})
+
+test("I18N-07 the CLI fails on a broken translation in any page, not only posts", () => {
+  const root = tree({ "pt/sobre.md": "---\ntitle: Sobre\ntranslation: about\n---\n" })
+  const r = spawnSync("npx", ["tsx", "scripts/validate-content.ts", root], { encoding: "utf8" })
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, /sobre\.md: translation points to .*en\/about\.md, which does not exist/)
+})
