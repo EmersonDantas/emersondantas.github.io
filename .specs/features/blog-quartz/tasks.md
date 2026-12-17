@@ -30,7 +30,7 @@ Proof: walk - em cada página e largura, `document.documentElement.scrollWidth <
 
 **Settled mid-build:** none
 **Notes:** `npm test` (suite do Quartz) fica fora da linha Build: 3 arquivos falham também no Quartz 5.5.0 intocado em Node 22.22.2 (`ERR_INVALID_RETURN_PROPERTY_VALUE` no loader do tsx).
-**Dispatched:** Verifier at d4221f7 (2026-12-17)
+**Dispatched:** Verifier at c848cf3 (2026-12-17) - returned: FAIL, 1 finding, closed by 9c379aa
 **Walked:** 2026-12-17, site de teste (conteúdo de produção + posts das fixtures) servido como o Pages (`/x` -> `x.html`) em localhost:8790.
 - C1 (UI-04): em `/`, sem tema salvo, o sistema dava `dark`; clique no botão de tema -> `light`, `localStorage.theme=light`; recarga de `/` -> `light`; clique no post "Primeiro post de teste" -> `/posts/primeiro-post` em `light`; seletor EN -> `/en/posts/first-post` em `light`.
 - C2 (UI-05): em 375px e 1280px, `scrollWidth <= clientWidth` em `/`, `/posts/primeiro-post`, `/tags/vida`, `/sobre`, `/en/`, `/en/posts/first-post`, `/en/tags/technology`, `/en/about`. A primeira passada falhou em 375px (padding duplicado em `main` e a tabela de trajetória alargando `main`); corrigido em `quartz/styles/custom.scss`, segunda passada 16/16 ok.
