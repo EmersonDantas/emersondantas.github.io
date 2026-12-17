@@ -1,6 +1,6 @@
 # blog-quartz proofs
 
-**HEAD**: 9c379aa
+**HEAD**: a13f368
 **Tree**: clean
 **Shell**: /bin/bash -o pipefail
 **Result**: 41 pass, 0 fail
@@ -54,13 +54,13 @@
 `Run blog` - exit 0
 
 ```
-✔ I18N-10 /en/about shows the about content in English (0.398833ms)
-✔ I18N-11 each of the four EN tag pages exists and lists only its EN posts (0.25325ms)
-✔ PUB-03 a pull request to master runs the build and tests (0.722583ms)
-✔ PUB-03 the build job never deploys (0.058125ms)
-✔ PUB-04 deploy runs only on a push to master (0.089875ms)
-✔ PUB-04 a pull request run never cancels a pending deploy (0.046833ms)
-✔ PUB-05 deploy waits for a green build that runs checks before uploading (0.142958ms)
+✔ I18N-10 /en/about shows the about content in English (0.328875ms)
+✔ I18N-11 each of the four EN tag pages exists and lists only its EN posts (0.263084ms)
+✔ PUB-03 a pull request to master runs the build and tests (0.738709ms)
+✔ PUB-03 the build job never deploys (0.064167ms)
+✔ PUB-04 deploy runs only on a push to master (0.101375ms)
+✔ PUB-04 a pull request run never cancels a pending deploy (0.050416ms)
+✔ PUB-05 deploy waits for a green build that runs checks before uploading (0.137208ms)
 ℹ tests 46
 ℹ suites 0
 ℹ pass 46
@@ -68,5 +68,5 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4903.71575
+ℹ duration_ms 7764.0035
 ```
