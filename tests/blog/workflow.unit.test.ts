@@ -41,3 +41,9 @@ test("PUB-05 deploy waits for a green build that runs checks before uploading", 
   assert.ok(check >= 0 && check < build && build < upload)
   assert.ok(!steps.some((s: any) => s["continue-on-error"]))
 })
+
+test("PUB-03 the pull request build job holds no permission to publish", () => {
+  assert.deepEqual(wf.permissions, { contents: "read" })
+  assert.equal(wf.jobs.build.permissions, undefined)
+  assert.deepEqual(wf.jobs.deploy.permissions, { pages: "write", "id-token": "write" })
+})

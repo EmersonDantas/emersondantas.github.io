@@ -21,6 +21,8 @@ Nunca faça push direto na `master`.
 
 O `<slug>` usa letras minúsculas sem acento, números e hífens: `ia-no-dia-a-dia.md`.
 
+O frontmatter é sempre YAML, aberto com `---`. Frontmatter em JavaScript (`---js`) é recusado.
+
 ## Frontmatter
 
 ```yaml
@@ -40,10 +42,10 @@ draft: true
 | --- | --- | --- |
 | `title` | sim | Texto não vazio. |
 | `date` | sim | Dia no formato `YYYY-MM-DD`, sem aspas. Ordena a página inicial. |
-| `description` | sim | Texto não vazio. |
+| `description` | sim | Texto não vazio, sem a sequência `]]>`. |
 | `tags` | sim | Uma ou mais tags permitidas do idioma (abaixo). |
 | `linkedin` | não | Endereço `https://` do post original no LinkedIn. Mostra "Publicado originalmente no LinkedIn". |
-| `translation` | não | Slug do mesmo post no outro idioma, sem `.md`. Liga o seletor PT/EN. O arquivo precisa existir e não pode ser rascunho. |
+| `translation` | não | Slug do mesmo post no outro idioma, sem `.md` e sem `/` no início (`posts/meu-post`). Liga o seletor PT/EN. O arquivo precisa existir e não pode ser rascunho. |
 | `draft` | não | `true` mantém o post fora do site, da busca e do RSS. |
 
 ## Tags permitidas

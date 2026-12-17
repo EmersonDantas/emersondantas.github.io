@@ -28,7 +28,7 @@ Proof: walk - em cada página e largura, `document.documentElement.scrollWidth <
 
 ## Handoff
 
-**Settled mid-build:** none
+**Settled mid-build:** após o Verifier, notas de segurança - user: "Corrija as notas"
 **Notes:** `npm test` (suite do Quartz) fica fora da linha Build: 3 arquivos falham também no Quartz 5.5.0 intocado em Node 22.22.2 (`ERR_INVALID_RETURN_PROPERTY_VALUE` no loader do tsx).
 **Dispatched:** Verifier at c848cf3 (2026-12-17) - returned: FAIL, 1 finding, closed by 9c379aa
 **Walked:** 2026-12-17, site de teste (conteúdo de produção + posts das fixtures) servido como o Pages (`/x` -> `x.html`) em localhost:8790.

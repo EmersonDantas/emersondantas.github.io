@@ -145,3 +145,29 @@ test("PUB-01 a published page may not link to a translation written as draft: \"
   assert.ok(all.includes("pt/posts/a.md translation"), all.join("; "))
   assert.ok(all.includes("en/notes/rascunho.md draft"), all.join("; "))
 })
+
+test("PUB-02 JavaScript frontmatter is refused without running it", () => {
+  const g = globalThis as { __blogFrontmatterRan?: boolean }
+  delete g.__blogFrontmatterRan
+  const root = tree({
+    "pt/posts/js.md": "---js\n{ title: (globalThis.__blogFrontmatterRan = true, 'x') }\n---\nTexto.\n",
+  })
+  const problems = validateTree(root)
+  assert.equal(g.__blogFrontmatterRan, undefined)
+  assert.deepEqual(problems.map((p) => [path.relative(root, p.file), p.field]), [["pt/posts/js.md", "frontmatter"]])
+  assert.match(problems[0].message, /must be YAML/)
+})
+
+test("PUB-02 a description containing ]]> fails, since the RSS feed wraps it in CDATA", () => {
+  assert.deepEqual(fields({ ...ok, description: "fim ]]> <script>x</script>" }), ["description"])
+})
+
+test("I18N-07 a translation must be a site slug: no leading slash, dot segments, scheme or accents", () => {
+  const root = tree({ "en/posts/ok.md": "---\ntitle: ok\n---\n" })
+  for (const bad of ["/evil.com/x", "//evil.com/x", "../posts/ok", "https://evil.com/x", "posts/Reflexão", "posts/ok/", ""]) {
+    const p = validateTranslation("pt/posts/a.md", "pt", { translation: bad }, root)
+    assert.equal(p.length, 1, bad)
+    assert.match(p[0].message, /must be a slug/, bad)
+  }
+  assert.deepEqual(validateTranslation("pt/posts/a.md", "pt", { translation: "posts/ok" }, root), [])
+})
