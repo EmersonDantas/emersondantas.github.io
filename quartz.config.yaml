@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# Site em português, servido na raiz. O build em inglês estende este arquivo.
+extends: default
+configuration:
+  pageTitle: Emerson Dantas
+  enablePopovers: false
+  analytics: null
+  locale: pt-BR
+  baseUrl: emersondantas.eti.br
+  slugs:
+    stripDiacritics: true
+  theme:
+    typography:
+      title: Inter
+      header: Inter
+      body: Source Serif 4
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#e5e7eb"
+        gray: "#6b7280"
+        darkgray: "#1f2937"
+        dark: "#0B1D32"
+        secondary: "#0B1D32"
+        tertiary: "#7a5f1c"
+        highlight: rgba(201, 168, 76, 0.12)
+        textHighlight: rgba(201, 168, 76, 0.35)
+      darkMode:
+        light: "#0f1115"
+        lightgray: "#2a2f3a"
+        gray: "#9ca3af"
+        darkgray: "#d1d5db"
+        dark: "#f3f4f6"
+        secondary: "#C9A84C"
+        tertiary: "#e0c77f"
+        highlight: rgba(201, 168, 76, 0.15)
+        textHighlight: rgba(201, 168, 76, 0.35)
+plugins:
+  - source: "@quartz-community/created-modified-date"
+    options:
+      defaultDateType: created
+  - source: "@quartz-community/table-of-contents"
+    enabled: false
+  - source: "@quartz-community/explorer"
+    enabled: false
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/backlinks"
+    enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+  - source: "@quartz-community/breadcrumbs"
+    enabled: false
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/spacer"
+    enabled: false
+  - source: "@quartz-community/footer"
+    enabled: false
+  - source: "@quartz-community/page-title"
+    layout:
+      position: header
+      priority: 10
+  - source: "@quartz-community/search"
+    layout:
+      position: header
+      priority: 80
+      group: null
+      groupOptions: null
+  - source: "@quartz-community/darkmode"
+    layout:
+      position: header
+      priority: 90
+      group: null
+  - source: "@quartz-community/tag-list"
+    enabled: true
+layout:
+  byPageType:
+    content:
+      template: full-width
+    folder:
+      template: full-width
+    tag:
+      template: full-width

@@ -1,2 +1,16 @@
 .DS_Store
 assets/.DS_Store
+__pycache__
+node_modules
+public
+public-en
+prof
+tsconfig.tsbuildinfo
+.obsidian
+.quartz-cache
+private/
+.replit
+replit.nix
+.quartz/
+quartz/cli/tui/dist/
+.turbo/
