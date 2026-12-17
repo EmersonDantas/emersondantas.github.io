@@ -13,7 +13,7 @@
   Where: `plugins/site-nav/`, `plugins/post-list/`, `content/pt/index.md`, `content/pt/tags/*.md` (4 stubs), tema no `quartz.config.yaml`. Testes incluem: post sem lista (`is-index`), RSS só com posts, quatro tag pages sem posts.
 - [x] **S3** Contrato editorial: validador, nota do LinkedIn, guia do Grok Bot - PUB-02, POST-02, PUB-07
   Where: `scripts/validate-content.ts`, `plugins/linkedin-note/`, `EDITORIAL.md`.
-- [ ] **S4** Página "Sobre" PT com foto e PDF - ABOUT-01..03, UI-05
+- [x] **S4** Página "Sobre" PT com foto e PDF - ABOUT-01..03, UI-05
   Where: `content/pt/sobre.md` (texto narrativo redigido a partir de `index.html`), `git mv` da foto e do PDF para `content/pt/`.
 - [ ] **S5** Inglês: build EN, seletor, hreflang, validação de tradução, About EN - I18N-01..12
   Where: `quartz.config.en.yaml`, `scripts/merge-en.mjs`, `plugins/language-switcher/` (switcher, transformer do `<head>`, `counterpartHref`), `content/en/` com stubs de tag, regra de `translation` no validador.

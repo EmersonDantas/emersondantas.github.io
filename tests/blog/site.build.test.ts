@@ -1,6 +1,8 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { read, exists, allTextFiles } from "./helpers/build"
+import { readFileSync } from "node:fs"
+import path from "node:path"
+import { read, exists, allTextFiles, builtSite } from "./helpers/build"
 
 test("POST-01 post page shows title, date, reading time, tag and body in one column", () => {
   const html = read("posts/primeiro-post.html")
@@ -122,4 +124,50 @@ test("POST-02 a post with linkedin shows the note at the end; a post without it 
   const note = html.search(/<p class="linkedin-note[^"]*"[^>]*><a href="https:\/\/www\.linkedin\.com\/posts\/dantasemerson_teste-activity-1"[^>]*>Publicado originalmente no LinkedIn<\/a><\/p>/)
   assert.ok(note > article && article > 0)
   assert.doesNotMatch(read("posts/segundo-post.html"), /linkedin-note/)
+})
+
+const ROLES: [string, string, string][] = [
+  ["Mai 2026 - atual", "Senior Backend Software Engineer", "Banco Inter, via act digital"],
+  ["Out 2025 - Abr 2026", "Engenheiro de Software Full Stack Sênior", "Asaas"],
+  ["Ago 2022 - Set 2025", "Engenheiro de Software Pleno", "Strada"],
+  ["Ago 2023 - Mar 2024", "Arquiteto e Engenheiro de Software", "Seu Stand"],
+  ["Mar 2022 - Ago 2022", "Líder Técnico", "Phoebus Tecnologia"],
+  ["Dez 2021 - Jul 2022", "Desenvolvedor Full Stack", "Shaders Design"],
+  ["Ago 2021 - Mar 2022", "Engenheiro de Software Pleno II", "Phoebus Tecnologia"],
+  ["Jan 2021 - Ago 2021", "Engenheiro de Software Júnior IV", "Phoebus Tecnologia"],
+  ["Ago 2020 - Jan 2021", "Desenvolvedor Backend Java, Trainee Pleno", "Phoebus Tecnologia"],
+  ["Fev 2020 - Mai 2021", "Desenvolvedor Full Stack e Líder de Equipe", "myfastsurvey.com.br"],
+  ["Dez 2019 - Ago 2020", "Desenvolvedor Full Stack, Angular e Spring", "ayty.org, laboratório de pesquisa da UFPB"],
+  ["Mar 2019 - Dez 2019", "Diretor de Projetos", "Eagle Soluções Digitais, empresa júnior da UFPB"],
+  ["Dez 2018 - Mar 2019", "Desenvolvedor Full Stack", "Eagle Soluções Digitais, empresa júnior da UFPB"],
+  ["Dez 2018 - Dez 2019", "Desenvolvedor e Pesquisador", "Projeto Apps4Society, UFPB"],
+  ["Mar 2019 - Nov 2019", "Tutor Java", "UFPB, Campus IV"],
+  ["Mar 2018 - Nov 2018", "Monitor Python", "UFPB, Campus IV"],
+]
+
+const cells = (row: string) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim())
+
+test("ABOUT-01 /sobre shows photo, first-person narrative, timeline of every position and education", () => {
+  const html = read("sobre.html")
+  assert.match(html, /<img[^>]+src="\.\/assets\/emerson-profile-portrait\.jpg"[^>]*alt="Emerson Dantas"|<img[^>]+alt="Emerson Dantas"[^>]+src="\.\/assets\/emerson-profile-portrait\.jpg"/)
+  assert.ok(exists("assets/emerson-profile-portrait.jpg"))
+  assert.match(html, /Sou Emerson Dantas, engenheiro de software sênior e arquiteto de soluções\./)
+  const rows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => cells(m[1])).filter((c) => c.length === 3)
+  assert.deepEqual(rows, ROLES)
+  assert.match(html, /MBA em Arquitetura de Software e Soluções, XP Educação/)
+  assert.match(html, /Bacharelado em Sistemas de Informação, Universidade Federal da Paraíba \(UFPB\)/)
+})
+
+test("ABOUT-02 /sobre links to the PDF, LinkedIn and GitHub", () => {
+  const html = read("sobre.html")
+  assert.match(html, /<a href="\.\/download\/curriculo_emerson_ruan_dantas_silva\.pdf"[^>]*>Baixar currículo \(PDF\)<\/a>/)
+  assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/dantasemerson\/"[^>]*>LinkedIn(<svg[\s\S]*?<\/svg>)?<\/a>/)
+  assert.match(html, /<a href="https:\/\/github\.com\/emersondantas"[^>]*>GitHub(<svg[\s\S]*?<\/svg>)?<\/a>/)
+})
+
+test("ABOUT-03 the resume PDF is served at /download/curriculo_emerson_ruan_dantas_silva.pdf", () => {
+  const built = readFileSync(path.join(builtSite(), "download/curriculo_emerson_ruan_dantas_silva.pdf"))
+  const source = readFileSync("content/pt/download/curriculo_emerson_ruan_dantas_silva.pdf")
+  assert.ok(built.length > 0 && built.equals(source))
+  assert.equal(built.subarray(0, 5).toString(), "%PDF-")
 })
