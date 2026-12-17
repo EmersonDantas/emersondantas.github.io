@@ -66,6 +66,9 @@ export function validatePost(file: string, lang: string, data: Record<string, un
 
 const OTHER: Record<string, string> = { pt: "en", en: "pt" }
 
+// Same rule as Quartz's draft filter (quartz/plugins/builtins/drafts.ts).
+const isDraft = (data: Record<string, unknown>) => data.draft === true || data.draft === "true"
+
 // A translation must exist and, from a published page, must not be a draft: the link and
 // hreflang would point to a 404 and reveal the draft's slug.
 export function validateTranslation(file: string, lang: string, data: Record<string, unknown>, root: string): Problem[] {
@@ -75,7 +78,7 @@ export function validateTranslation(file: string, lang: string, data: Record<str
   if (typeof t !== "string" || t.trim() === "") return add("must be a slug such as posts/my-post")
   const target = path.join(root, OTHER[lang], `${t}.md`)
   if (!existsSync(target)) return add(`points to ${target}, which does not exist`)
-  if (data.draft !== true && matter(readFileSync(target, "utf8")).data.draft === true)
+  if (!isDraft(data) && isDraft(matter(readFileSync(target, "utf8")).data))
     return add(`points to ${target}, which is a draft`)
   return []
 }
@@ -87,6 +90,8 @@ export function validateTree(root: string): Problem[] {
     for (const file of markdownFiles(path.join(root, lang))) {
       const { data } = matter(readFileSync(file, "utf8"))
       if (file.startsWith(postsDir + path.sep)) problems.push(...validatePost(file, lang, data))
+      else if (data.draft !== undefined && typeof data.draft !== "boolean")
+        problems.push({ file, field: "draft", message: "must be true or false" })
       problems.push(...validateTranslation(file, lang, data, root))
     }
   }

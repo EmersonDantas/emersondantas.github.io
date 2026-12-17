@@ -132,3 +132,16 @@ test("I18N-07 the CLI fails on a broken translation in any page, not only posts"
   assert.equal(r.status, 1)
   assert.match(r.stderr, /sobre\.md: translation points to .*en\/about\.md, which does not exist/)
 })
+
+test("PUB-01 a published page may not link to a translation written as draft: \"true\" (Quartz treats it as a draft)", () => {
+  const root = tree({
+    "pt/posts/a.md": "---\ntitle: a\ntranslation: notes/rascunho\n---\n",
+    "en/notes/rascunho.md": '---\ntitle: r\ndraft: "true"\n---\n',
+  })
+  const t = validateTranslation(path.join(root, "pt/posts/a.md"), "pt", { translation: "notes/rascunho" }, root)
+  assert.equal(t.length, 1)
+  assert.match(t[0].message, /is a draft/)
+  const all = validateTree(root).map((p) => `${path.relative(root, p.file)} ${p.field}`)
+  assert.ok(all.includes("pt/posts/a.md translation"), all.join("; "))
+  assert.ok(all.includes("en/notes/rascunho.md draft"), all.join("; "))
+})
