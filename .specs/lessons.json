@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 2,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "ac_gap::when a validator guards what a framework filters drafts unlisted reuse the framework s exact predicate and apply type rules to every content file not only one folder",
+      "text": "When a validator guards what a framework filters (drafts, unlisted), reuse the framework's exact predicate and apply type rules to every content file, not only one folder.",
+      "signal": "ac_gap",
+      "scope": "scripts/validate-content",
+      "status": "candidate",
+      "features": [
+        "blog-quartz"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "scripts/validate-content.ts validateTranslation; PUB-01/N2 (scripts/validate-content)"
+      ],
+      "created": "2026-12-17T20:38:07Z",
+      "last_seen": "2026-12-17T20:38:07Z"
+    }
+  ]
+}
