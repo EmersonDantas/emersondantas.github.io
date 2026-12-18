@@ -6,7 +6,7 @@ tags:
   - tecnologia
 ---
 
-Em 11 de dezembro de 2026, Atila Iamarino publicou o vídeo [Se prepare para ficar offline](https://youtu.be/roBT2QJt7eY). Ele fala das panes de serviços de novembro daquele ano, e de uma dependência que a gente carrega sem perceber: o quanto a rotina está pendurada em infraestrutura crítica, muitas vezes cuidada por equipes pequenas. Quando esse pedaço sai do ar, leva muita coisa junto.
+Em 11 de dezembro de 2026, Atila Iamarino publicou o vídeo [Se prepare para ficar offline](https://youtu.be/roBT2QJt7eY). Ele fala das panes de serviços de novembro, e de uma dependência que a gente carrega sem perceber: o quanto a rotina está pendurada em infraestrutura crítica, muitas vezes cuidada por equipes pequenas. Quando esse pedaço sai do ar, leva muita coisa junto.
 
 O vídeo não fala do Project NOMAD, nem de IA local, nem de RAG. A ponte é minha. O que ele acendeu foi uma pergunta bem humana: quanto da nossa memória, e do jeito de raciocinar com ela, hoje depende de a nuvem estar de pé? A receita, o mapa, o manual, o verbete que a gente ia abrir daqui a pouco. Não é só um aplicativo que some. É o acesso ao que as pessoas já escreveram.
 
