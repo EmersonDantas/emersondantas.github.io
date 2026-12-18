@@ -31,7 +31,7 @@ Para o estoicismo, o tempo bem vivido tende a repousar na autossuficiência mora
 
 O versículo 11 aprofunda isso de um modo belíssimo: "Deus fez tudo formoso no seu devido tempo. Também pôs a eternidade no coração do ser humano, sem que este possa descobrir as obras que Deus fez desde o princípio até o fim."
 
-Eu não abarço a obra. Recebo um trecho dela, com a eternidade no coração e sem o quadro inteiro, do princípio ao fim.
+Eu não abarco a obra. Recebo um trecho dela, com a eternidade no coração e sem o quadro inteiro, do princípio ao fim.
 
 Isso me liberta de dois extremos. De um lado, o desperdício descuidado, que Sêneca denuncia com razão. Do outro, a ansiedade produtivista de quem tenta controlar o futuro inteiro, como se fosse dono do relógio. Um despreza o dia. O outro tenta possuí-lo. Os dois esquecem que o dia foi dado.
 
