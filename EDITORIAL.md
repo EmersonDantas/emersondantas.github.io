@@ -43,7 +43,7 @@ draft: true
 | `title` | sim | Texto não vazio. |
 | `date` | sim | Dia no formato `YYYY-MM-DD`, sem aspas. Ordena a página inicial. |
 | `description` | sim | Texto não vazio, sem a sequência `]]>`. |
-| `tags` | sim | Uma ou mais tags permitidas do idioma (abaixo). |
+| `tags` | sim | Uma ou mais tags permitidas do idioma (abaixo), incluindo subtag de livro. |
 | `linkedin` | não | Endereço `https://` do post original no LinkedIn. Mostra "Publicado originalmente no LinkedIn". |
 | `translation` | não | Slug do mesmo post no outro idioma, sem `.md` e sem `/` no início (`posts/meu-post`). Liga o seletor PT/EN. O arquivo precisa existir e não pode ser rascunho. |
 | `draft` | não | `true` mantém o post fora do site, da busca e do RSS. |
@@ -56,6 +56,18 @@ draft: true
 | `vida` | `life` |
 | `filosofia` | `philosophy` |
 | `livros` | `books` |
+
+Uma subtag hierárquica organiza o post por livro. Em português o prefixo é `livros/<slug>`; em inglês, `books/<slug>`. O `<slug>` é um único segmento em letras minúsculas sem acento, números e hífens: `livros/licoes-sobre-a-brevidade-da-vida`. Outros prefixos, como `tecnologia/ia`, e slugs com maiúscula, espaço ou acento, como `livros/Com Acento`, são recusados.
+
+O Quartz trata a barra como hierarquia. Um post etiquetado só com `livros/licoes-sobre-a-brevidade-da-vida` aparece na página dessa subtag e também na de `livros`. Repetir `livros` ao lado da subtag acrescenta um segundo rótulo no post; a listagem continua com uma entrada só.
+
+Quando uma tag passa a ter subtag, a nota dela fica em `content/<idioma>/tags/<tag>/index.md` (hoje, `content/pt/tags/livros/index.md`). O Quartz então publica uma única página em `/tags/livros`. Com a nota solta em `tags/livros.md`, a página gerada em `tags/livros/index` sairia duplicada.
+
+```yaml
+tags:
+  - filosofia
+  - livros/licoes-sobre-a-brevidade-da-vida
+```
 
 ## Antes de abrir o pull request
 
