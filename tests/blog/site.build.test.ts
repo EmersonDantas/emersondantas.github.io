@@ -48,9 +48,10 @@ test("HOME-01 home shows tagline, link to /sobre and published posts newest firs
   assert.match(html, /Escrevo sobre engenharia de software, IA e a vida/)
   assert.match(html, /<a href="[^"]*sobre"[^>]*>Conheça minha trajetória<\/a>/)
   const items = postItems(html)
-  assert.equal(items.length, 2)
+  assert.equal(items.length, 3)
   assert.match(items[0], /Segundo post de teste/)
   assert.match(items[1], /Primeiro post de teste/)
+  assert.match(items[2], /Lição de teste sobre a brevidade/)
   const [first] = items
   assert.match(first, /<time datetime="2026-12-0[45]T[^"]*">0?5 de dez\. de 2026<\/time>/)
   assert.match(first, /Leitura de 1 min/)
@@ -119,6 +120,7 @@ test("FEED-01 /index.xml lists only published PT posts", () => {
   const xml = read("index.xml")
   const links = [...xml.matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1])
   assert.deepEqual(links.sort(), [
+    "https://emersondantas.eti.br/posts/licao-de-teste",
     "https://emersondantas.eti.br/posts/primeiro-post",
     "https://emersondantas.eti.br/posts/segundo-post",
   ])
@@ -290,6 +292,167 @@ test("I18N-10 /en/about shows the about content in English", () => {
   assert.match(html, /<a href="https:\/\/emersondantas\.eti\.br\/download\/curriculo_emerson_ruan_dantas_silva\.pdf"[^>]*>Download resume \(PDF, Portuguese\)/)
   assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/dantasemerson\/"[^>]*>LinkedIn/)
   assert.match(html, /<a href="https:\/\/github\.com\/emersondantas"[^>]*>GitHub/)
+})
+
+const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])
+
+const hasPath = (urls: string[], pathname: string) => {
+  const want = pathname.replace(/\/$/, "") || "/"
+  return urls.some((loc) => (new URL(loc).pathname.replace(/\/$/, "") || "/") === want)
+}
+
+const locToFile = (loc: string) => {
+  let pathname = decodeURI(new URL(loc).pathname)
+  if (pathname.endsWith("/")) pathname += "index.html"
+  else pathname += ".html"
+  return pathname.replace(/^\//, "")
+}
+
+const jsonLd = (html: string) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+
+const headingLevels = (html: string) => [...html.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]))
+
+test("SEO-01 /robots.txt allows indexing and points at the site sitemap", () => {
+  const robots = read("robots.txt")
+  assert.match(robots, /^User-agent: \*$/m)
+  assert.match(robots, /^Allow: \/$/m)
+  assert.match(robots, /^Sitemap: https:\/\/emersondantas\.eti\.br\/sitemap\.xml$/m)
+  assert.doesNotMatch(robots, /Disallow/)
+  assert.equal(exists("en/robots.txt"), false)
+})
+
+test("SEO-02 home has one h1 and internal pages do not put a heading before it", () => {
+  for (const page of ["index.html", "en/index.html"]) {
+    const html = read(page)
+    const header = html.match(/<header>[\s\S]*?<\/header>/)?.[0] ?? ""
+    assert.match(header, /<h1 class="page-title"[^>]*>[\s\S]*Emerson Dantas/, page)
+    assert.doesNotMatch(header, /<h2\b/, page)
+    assert.equal(headingLevels(html).filter((n) => n === 1).length, 1, page)
+    assert.equal(headingLevels(html)[0], 1, page)
+  }
+  const pages = [
+    "posts/primeiro-post.html",
+    "posts/licao-de-teste.html",
+    "en/posts/first-post.html",
+    "sobre.html",
+    "en/about.html",
+    tagPagePath("", "vida"),
+    tagPagePath("", "livros"),
+    "tags/livros/licoes-sobre-a-brevidade-da-vida.html",
+    tagPagePath("en/", "books"),
+  ]
+  for (const page of pages) {
+    const html = read(page)
+    const header = html.match(/<header>[\s\S]*?<\/header>/)?.[0] ?? ""
+    assert.match(header, /<div class="page-title"/, page)
+    assert.doesNotMatch(header, /<h[1-6]\b/, page)
+    const h1At = html.search(/<h1\b/)
+    const h2At = html.search(/<h2\b/)
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1, page)
+    assert.ok(h1At > html.indexOf("</header>"), page)
+    if (h2At !== -1) assert.ok(h1At < h2At, page)
+  }
+})
+
+test("SEO-03 sitemap lists home, about, tags, book subtags and posts once, and every URL exists", () => {
+  const urls = locs(read("sitemap.xml"))
+  assert.equal(new Set(urls).size, urls.length)
+  for (const pathname of [
+    "/",
+    "/en",
+    "/sobre",
+    "/en/about",
+    "/tags/tecnologia",
+    "/tags/vida",
+    "/tags/filosofia",
+    "/tags/livros",
+    "/tags/livros/licoes-sobre-a-brevidade-da-vida",
+    "/posts/primeiro-post",
+    "/posts/segundo-post",
+    "/posts/licao-de-teste",
+    "/en/posts/first-post",
+    "/en/tags/technology",
+    "/en/tags/life",
+    "/en/tags/philosophy",
+    "/en/tags/books",
+  ]) {
+    assert.ok(hasPath(urls, pathname), pathname)
+  }
+  for (const loc of urls) assert.ok(exists(locToFile(loc)), `${loc} -> ${locToFile(loc)}`)
+  const en = locs(read("en/sitemap.xml"))
+  assert.equal(new Set(en).size, en.length)
+  assert.ok(hasPath(en, "/en") && hasPath(en, "/en/about") && hasPath(en, "/en/posts/first-post"))
+  assert.ok(en.every((loc) => new URL(loc).pathname === "/en" || new URL(loc).pathname.startsWith("/en/")))
+})
+
+test("SEO-04 JSON-LD parses and describes the site and each post", () => {
+  const pt = jsonLd(read("index.html"))
+  assert.equal(pt.length, 1)
+  const graph = (pt[0] as { "@graph": Record<string, unknown>[] })["@graph"]
+  const website = graph.find((node) => node["@type"] === "WebSite")
+  const person = graph.find((node) => node["@type"] === "Person")
+  assert.ok(website && person)
+  assert.equal(website.name, "Emerson Dantas")
+  assert.equal(website.url, "https://emersondantas.eti.br")
+  assert.equal(website.inLanguage, "pt-BR")
+  assert.match(String(website.description), /engenharia de software/)
+  const sameAs = person.sameAs as string[]
+  assert.equal(person.name, "Emerson Dantas")
+  assert.equal(person.url, "https://emersondantas.eti.br")
+  assert.deepEqual(sameAs, [
+    "https://www.linkedin.com/in/dantasemerson/",
+    "https://github.com/emersondantas",
+  ])
+
+  const enHome = jsonLd(read("en/index.html"))
+  const enSite = (enHome[0] as { "@graph": Record<string, unknown>[] })["@graph"].find(
+    (node) => node["@type"] === "WebSite",
+  )
+  assert.equal(enSite?.inLanguage, "en-US")
+  assert.match(String(enSite?.description), /software engineering/)
+
+  const about = jsonLd(read("sobre.html"))
+  assert.ok(
+    (about[0] as { "@graph": { "@type": string }[] })["@graph"].some((node) => node["@type"] === "Person"),
+  )
+
+  const post = jsonLd(read("posts/primeiro-post.html"))[0] as Record<string, unknown>
+  assert.equal(post["@type"], "BlogPosting")
+  assert.equal(post.headline, "Primeiro post de teste")
+  assert.equal(post.description, "Resumo do primeiro post de teste.")
+  assert.match(String(post.datePublished), /^2026-12-01T/)
+  assert.equal(post.inLanguage, "pt-BR")
+  assert.equal(post.url, "https://emersondantas.eti.br/posts/primeiro-post")
+  assert.equal((post.mainEntityOfPage as { "@id": string })["@id"], post.url)
+  const author = post.author as { "@type": string; name: string }
+  assert.equal(author["@type"], "Person")
+  assert.equal(author.name, "Emerson Dantas")
+  assert.ok((post.keywords as string[]).includes("tecnologia"))
+
+  const enPost = jsonLd(read("en/posts/first-post.html"))[0] as Record<string, unknown>
+  assert.equal(enPost["@type"], "BlogPosting")
+  assert.equal(enPost.inLanguage, "en-US")
+  assert.equal(enPost.url, "https://emersondantas.eti.br/en/posts/first-post")
+  assert.match(String(enPost.datePublished), /^2026-12-01T/)
+})
+
+test("SEO-05 RSS is not truncated at 10 items", () => {
+  const pt = read("index.xml")
+  const en = read("en/index.xml")
+  assert.match(pt, /Últimas 1000 notas/)
+  assert.match(en, /Last 1000 notes/)
+  assert.doesNotMatch(pt, /Últimas 10 notas/)
+  assert.doesNotMatch(en, /Last 10 notes/)
+  const ptLinks = [...pt.matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1])
+  const enLinks = [...en.matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1])
+  assert.deepEqual(
+    ptLinks.map((link) => new URL(link).pathname).sort(),
+    ["/posts/licao-de-teste", "/posts/primeiro-post", "/posts/segundo-post"],
+  )
+  assert.deepEqual(enLinks.map((link) => new URL(link).pathname), ["/en/posts/first-post"])
+  assert.ok(ptLinks.length > 0 && ptLinks.length < 1000)
+  assert.ok(enLinks.length > 0 && enLinks.length < 1000)
 })
 
 test("I18N-11 each of the four EN tag pages exists and lists only its EN posts", () => {

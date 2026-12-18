@@ -1,7 +1,7 @@
 // Builds the site: <contentRoot>/pt into <outDir>, and <contentRoot>/en into <outDir>/en.
 // Usage: node scripts/build-site.mjs <contentRoot> <outDir>
 import { spawnSync } from "node:child_process"
-import { existsSync, renameSync, rmSync } from "node:fs"
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 const [contentRoot, outDir] = process.argv.slice(2)
@@ -25,4 +25,33 @@ renameSync(enOut, path.join(outDir, "en"))
 if (!existsSync(path.join(outDir, "en", "index.html"))) {
   console.error("EN build produced no index.html")
   process.exit(1)
+}
+
+// Each Quartz build only sees its own language. The canonical sitemap is the union,
+// which /robots.txt points at. /en/sitemap.xml stays the English subset.
+mergeSitemaps(outDir)
+
+function mergeSitemaps(dir) {
+  const root = path.join(dir, "sitemap.xml")
+  const en = path.join(dir, "en", "sitemap.xml")
+  if (!existsSync(root)) {
+    console.error("PT build produced no sitemap.xml")
+    process.exit(1)
+  }
+  const blocks = new Map()
+  for (const file of [root, en].filter((f) => existsSync(f))) {
+    const xml = readFileSync(file, "utf8")
+    for (const match of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const loc = match[1].match(/<loc>([^<]*)<\/loc>/)?.[1]
+      if (loc && !blocks.has(loc)) blocks.set(loc, match[0].trim())
+    }
+  }
+  const urls = [...blocks.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([, block]) => block)
+    .join("\n")
+  writeFileSync(
+    root,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+  )
 }

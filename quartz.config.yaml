@@ -9,9 +9,12 @@ configuration:
   baseUrl: emersondantas.eti.br
   slugs:
     stripDiacritics: true
-  # Generated folder and tag listings have no body text; keep them out of RSS, sitemap and search.
+  # Folder and tag listings have no body text. Keep them out of RSS and search.
+  # plugins/seo writes sitemap.xml (home, about, tags and posts) and ignores this flag.
   contentIndex:
     includeEmptyFiles: false
+    enableSiteMap: false
+    rssLimit: 1000
   theme:
     typography:
       title: Inter
@@ -62,6 +65,16 @@ plugins:
   - source: "@quartz-community/footer"
     enabled: false
   - source: "@quartz-community/page-title"
+    enabled: false
+  # Site name: h1 on the home page, a non-heading everywhere else. Same class as page-title.
+  - source: ./plugins/seo
+    enabled: true
+    options:
+      siteUrl: "https://emersondantas.eti.br"
+      sameAs:
+        - "https://www.linkedin.com/in/dantasemerson/"
+        - "https://github.com/emersondantas"
+    order: 40
     layout:
       position: header
       priority: 10
