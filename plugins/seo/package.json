@@ -1,0 +1,56 @@
+{
+  "name": "seo",
+  "version": "1.0.0",
+  "description": "robots.txt, sitemap, JSON-LD and the site-name heading for emersondantas.eti.br",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "seo",
+    "displayName": "SEO",
+    "category": [
+      "component",
+      "transformer",
+      "emitter"
+    ],
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultOrder": 40,
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "siteUrl": "https://emersondantas.eti.br",
+      "sameAs": [
+        "https://www.linkedin.com/in/dantasemerson/",
+        "https://github.com/emersondantas"
+      ]
+    },
+    "components": {
+      "SiteTitle": {
+        "displayName": "Site title",
+        "defaultPosition": "header",
+        "defaultPriority": 10
+      }
+    },
+    "optionSchema": {
+      "siteUrl": {
+        "type": "string"
+      },
+      "sameAs": {
+        "type": "array"
+      }
+    }
+  }
+}
