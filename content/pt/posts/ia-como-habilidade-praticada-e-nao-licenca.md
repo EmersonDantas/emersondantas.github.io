@@ -21,6 +21,8 @@ Ferramentas e agentes de codificação rendem mais como habilidade praticada do 
 
 Um detalhe relevante da pesquisa reforça essa leitura: o ganho de vazão foi estatisticamente semelhante entre diferentes níveis de senioridade. Quem ganhou mais não foi apenas um perfil específico de engenheiro, mas quem manteve uso contínuo ao longo do tempo — especialmente em repositórios mais recentes (criados a partir de 2022), enquanto bases legadas responderam bem menos. Além disso, o aumento não foi explicado apenas por jornadas mais longas nem por fatiamento artificial de tarefas: dias extras de trabalho responderam por no máximo um quinto do avanço, e os PRs adicionais ficaram maiores e mais concentrados em funcionalidades e correções de bugs.
 
+É também por isso que distribuir licenças sem criar espaço para prática gera tanta frustração precoce. Quando uma equipe recebe acesso às ferramentas sob a mesma pressão de entrega de sempre, sem tempo para experimentar fluxos, ajustar instruções do repositório ou trocar aprendizados entre colegas, muita gente testa dois ou três comandos, obtém respostas medianas e conclui que "aqui não funciona". A curva de ganho simplesmente não chega a acontecer porque o uso nunca passa da fase inicial de atrito.
+
 ## Duas ressalvas metodológicas que não podem sumir da conversa
 
 Antes de transformar qualquer número desses em promessa gerencial, duas ressalvas precisam ficar em primeiro plano — e os próprios autores do estudo são explícitos sobre elas.
