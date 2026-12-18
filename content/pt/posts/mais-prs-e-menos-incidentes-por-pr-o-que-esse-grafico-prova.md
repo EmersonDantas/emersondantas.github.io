@@ -1,14 +1,14 @@
 ---
-title: "Mais PRs e menos incidentes por PR: o que o gráfico da Shopify prova — e o que ele ainda não mostra"
+title: O gráfico dos sonhos da engenharia tem um denominador
 date: 2026-12-18
-description: "O gráfico da Shopify mostra mais PRs e menos incidentes graves por 10 mil PRs. Veja o que essa métrica prova, o efeito do denominador e por que DORA, Faros e DX divergem."
+description: "Um ex-CTO da Shopify disse ter sonhado 35 anos com um gráfico de mais PRs e menos incidentes. O sonho pode ser real — ou efeito do denominador. Os estudos divergem."
 tags:
   - tecnologia
 ---
 
 Na noite de 15 de dezembro de 2026, no horário de Brasília — já 16 de dezembro em UTC —, Jean-Michel Lemieux (`@jmwind`), ex-CTO da Shopify que retornou à empresa em dezembro de 2026, publicou um [post no X](https://x.com/jmwind/status/2133007274528379291) com um gráfico da `@ShopifyEng`. O título é *"Bad + worst incidents per 10,000 merged PRs, 4-week rolling"*. O escopo é *"Shopify + shop orgs, GitHub/Gitstream/Delta; incidents by created week"*, de maio de 2025 a novembro de 2026.
 
-Leio a figura como um dado parcial, divulgado por um executivo, sem dados brutos. Não há post oficial da Shopify Engineering explicando o gráfico.
+Leio a figura como um dado parcial, divulgado por um executivo, sem dados brutos. Não há post oficial da Shopify Engineering explicando o gráfico. Lemieux escreveu que passou 35 anos em software sonhando com esse gráfico — o de mais PRs e menos incidentes graves. Na minha leitura, falta saber se a curva realiza o sonho ou se o denominador a produz.
 
 ## O que as curvas registram
 
