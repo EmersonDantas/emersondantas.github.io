@@ -87,16 +87,22 @@ test("NAV-01 every PT page has a header with site name, six links, search and th
   }
 })
 
+// A tag with child tags is emitted as tags/<tag>/index.html; a tag without them stays tags/<tag>.html.
+const tagPagePath = (prefix: string, tag: string) => {
+  const flat = `${prefix}tags/${tag}.html`
+  return exists(flat) ? flat : `${prefix}tags/${tag}/index.html`
+}
+
 test("NAV-02 each of the four PT tag pages exists and lists only its posts", () => {
-  for (const tag of ["tecnologia", "vida", "filosofia", "livros"]) assert.ok(exists(`tags/${tag}.html`), tag)
-  const tec = read("tags/tecnologia.html")
+  for (const tag of ["tecnologia", "vida", "filosofia", "livros"]) assert.ok(exists(tagPagePath("", tag)), tag)
+  const tec = read(tagPagePath("", "tecnologia"))
   assert.match(tec, /Primeiro post de teste/)
   assert.doesNotMatch(tec, /Segundo post de teste/)
-  const vida = read("tags/vida.html")
+  const vida = read(tagPagePath("", "vida"))
   assert.match(vida, /Segundo post de teste/)
   assert.doesNotMatch(vida, /Primeiro post de teste/)
   for (const tag of ["filosofia", "livros"]) {
-    const html = read(`tags/${tag}.html`)
+    const html = read(tagPagePath("", tag))
     assert.doesNotMatch(html, /Primeiro post de teste|Segundo post de teste/, tag)
   }
 })

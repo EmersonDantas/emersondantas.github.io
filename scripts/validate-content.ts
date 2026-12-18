@@ -10,6 +10,19 @@ export const TAGS: Record<string, string[]> = {
   en: ["technology", "life", "philosophy", "books"],
 }
 
+// Quartz nests tags on "/". A book subtag (livros/<slug>, books/<slug>) is allowed on top of
+// TAGS; the slug is one lowercase ASCII kebab-case segment, so tecnologia/ia stays refused.
+const BOOK_ROOT: Record<string, string> = { pt: "livros", en: "books" }
+const BOOK_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+export function isBookSubtag(lang: string, tag: string): boolean {
+  const root = BOOK_ROOT[lang]
+  if (!root) return false
+  const prefix = `${root}/`
+  if (!tag.startsWith(prefix)) return false
+  return BOOK_SLUG_RE.test(tag.slice(prefix.length))
+}
+
 export interface Problem {
   file: string
   field: string
@@ -31,7 +44,8 @@ const refuseJs = (): never => {
   throw new Error("must be YAML; JavaScript frontmatter (---js) is not allowed")
 }
 export function readFrontmatter(file: string): Record<string, unknown> {
-  return matter(readFileSync(file, "utf8"), { engines: { js: refuseJs, javascript: refuseJs } }).data
+  return matter(readFileSync(file, "utf8"), { engines: { js: refuseJs, javascript: refuseJs } })
+    .data
 }
 
 // A translation is a slug inside the other build: lowercase ASCII words joined by "-" and "/".
@@ -52,7 +66,10 @@ function isLinkedin(v: unknown): boolean {
   if (typeof v !== "string") return false
   try {
     const u = new URL(v)
-    return u.protocol === "https:" && (u.hostname === "linkedin.com" || u.hostname.endsWith(".linkedin.com"))
+    return (
+      u.protocol === "https:" &&
+      (u.hostname === "linkedin.com" || u.hostname.endsWith(".linkedin.com"))
+    )
   } catch {
     return false
   }
@@ -68,14 +85,21 @@ export function validatePost(file: string, lang: string, data: Record<string, un
   if (data.date === undefined) add("date", "is required")
   else if (!isDay(data.date)) add("date", "must be a day as YYYY-MM-DD")
   const allowed = TAGS[lang] ?? []
+  const root = BOOK_ROOT[lang]
+  const tagHint = root ? `${allowed.join(", ")}, or ${root}/<slug>` : allowed.join(", ")
   const tags = data.tags
-  if (!Array.isArray(tags) || tags.length === 0) add("tags", `needs at least one of: ${allowed.join(", ")}`)
+  if (!Array.isArray(tags) || tags.length === 0)
+    add("tags", `needs at least one of: ${allowed.join(", ")}`)
   else
-    for (const t of tags)
-      if (!allowed.includes(String(t))) add("tags", `"${t}" is not allowed; use: ${allowed.join(", ")}`)
+    for (const t of tags) {
+      const tag = String(t)
+      if (allowed.includes(tag) || isBookSubtag(lang, tag)) continue
+      add("tags", `"${tag}" is not allowed; use: ${tagHint}`)
+    }
   if (data.linkedin !== undefined && !isLinkedin(data.linkedin))
     add("linkedin", "must be an https:// URL on linkedin.com")
-  if (data.draft !== undefined && typeof data.draft !== "boolean") add("draft", "must be true or false")
+  if (data.draft !== undefined && typeof data.draft !== "boolean")
+    add("draft", "must be true or false")
   return out
 }
 
@@ -86,7 +110,12 @@ const isDraft = (data: Record<string, unknown>) => data.draft === true || data.d
 
 // A translation must exist and, from a published page, must not be a draft: the link and
 // hreflang would point to a 404 and reveal the draft's slug.
-export function validateTranslation(file: string, lang: string, data: Record<string, unknown>, root: string): Problem[] {
+export function validateTranslation(
+  file: string,
+  lang: string,
+  data: Record<string, unknown>,
+  root: string,
+): Problem[] {
   const t = data.translation
   if (t === undefined) return []
   const add = (message: string) => [{ file, field: "translation", message }]
@@ -99,8 +128,7 @@ export function validateTranslation(file: string, lang: string, data: Record<str
   } catch {
     return add(`points to ${target}, whose frontmatter is not valid YAML`)
   }
-  if (!isDraft(data) && isDraft(targetData))
-    return add(`points to ${target}, which is a draft`)
+  if (!isDraft(data) && isDraft(targetData)) return add(`points to ${target}, which is a draft`)
   return []
 }
 

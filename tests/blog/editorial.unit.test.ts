@@ -5,6 +5,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { spawnSync } from "node:child_process"
 import { validatePost, validateTree, TAGS } from "../../scripts/validate-content"
+import { counterpartHref, selfHref } from "../../plugins/language-switcher/dist/lib.js"
 import { h } from "preact"
 import { render } from "preact-render-to-string"
 import { LinkedinNote } from "../../plugins/linkedin-note/dist/components/index.js"
@@ -47,6 +48,16 @@ test("PUB-02 a tag outside the language's set fails, and so does a post with no 
   })
 })
 
+test("PUB-02 a book subtag is allowed under livros/ or books/ when the slug is kebab-case", () => {
+  assert.deepEqual(fields({ ...ok, tags: ["filosofia", "livros/licoes-sobre-a-brevidade-da-vida"] }), [])
+  assert.deepEqual(fields({ ...ok, tags: ["livros/a1"] }), [])
+  assert.deepEqual(fields({ ...ok, tags: ["books/on-the-shortness-of-life"] }, "en"), [])
+  for (const bad of ["tecnologia/ia", "livros/Com Acento", "livros/com acento", "livros/", "livros/a/b", "books/on-the-shortness-of-life"]) {
+    assert.deepEqual(fields({ ...ok, tags: [bad] }), ["tags"], bad)
+  }
+  assert.deepEqual(fields({ ...ok, tags: ["livros/On-The-Shortness"] }, "en"), ["tags"])
+})
+
 test("PUB-02 linkedin must be https on linkedin.com; draft must be a boolean", () => {
   assert.deepEqual(fields({ ...ok, linkedin: "https://www.linkedin.com/posts/x" }), [])
   assert.deepEqual(fields({ ...ok, linkedin: "javascript:alert(1)" }), ["linkedin"])
@@ -78,6 +89,20 @@ test("POST-02 the LinkedIn note links to the frontmatter URL with the configured
   assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/posts\/x"[^>]*>Publicado originalmente no LinkedIn<\/a>/)
   assert.equal(render(h(C, { fileData: { frontmatter: {} } })), "")
   assert.equal(render(h(C, { fileData: { frontmatter: { linkedin: "javascript:alert(1)" } } })), "")
+})
+
+test("I18N a tag page emitted as tags/<tag>/index still switches on the parent tag", () => {
+  const opts = {
+    otherBase: "/en/",
+    selfBase: "/",
+    tagMap: { livros: "books", filosofia: "philosophy" },
+  }
+  assert.equal(counterpartHref("tags/livros", {}, opts), "/en/tags/books")
+  assert.equal(counterpartHref("tags/livros/index", {}, opts), "/en/tags/books")
+  assert.equal(counterpartHref("tags/livros/licoes-sobre-a-brevidade-da-vida", {}, opts), null)
+  assert.equal(selfHref("tags/livros/index", opts), "/tags/livros")
+  assert.equal(selfHref("index", opts), "/")
+  assert.equal(selfHref("posts/o-tempo", opts), "/posts/o-tempo")
 })
 
 test("PUB-07 the editorial guide documents frontmatter, folders, tags and the PR flow", () => {
