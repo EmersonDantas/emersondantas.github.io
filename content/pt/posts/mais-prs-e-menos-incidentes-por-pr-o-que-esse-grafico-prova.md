@@ -1,45 +1,45 @@
 ---
-title: O gráfico da Shopify e o que faz a IA funcionar de verdade
+title: "A boca de jacaré da Shopify — e como IA, rules e guardrails ajudam a chegar lá"
 date: 2026-12-18
-description: "Jean-Michel Lemieux publicou o gráfico com que sonhou por 35 anos: mais entregas e menos incidentes na Shopify. O contraste com estudos recentes mostra o que faz a IA funcionar de verdade no time."
+description: "Um gráfico da Shopify no X mostra PRs disparando enquanto incidentes despencam. A cena anima quem trabalha com software — e aponta para como revisão de código por IA, rules e guardrails ajudam qualquer time a abrir essa curva."
 tags:
   - tecnologia
 ---
 
-Na noite de 15 de dezembro de 2026, no horário de Brasília — já 16 de dezembro em UTC —, Jean-Michel Lemieux (`@jmwind`) publicou um [post no X](https://x.com/jmwind/status/2133007274528379291) que é o tipo de figura que eu mostraria para um time. Ex-CTO da Shopify, ele voltou à empresa em dezembro de 2026 como engenheiro individual. O gráfico da `@ShopifyEng` se chama *"Bad + worst incidents per 10,000 merged PRs, 4-week rolling"*. O recorte é *"Shopify + shop orgs, GitHub/Gitstream/Delta; incidents by created week"*, de maio de 2025 a novembro de 2026. Ele escreveu que passou 35 anos em software sonhando com esse gráfico.
+Encontrei no X um [gráfico da `@ShopifyEng`](https://x.com/jmwind/status/2133007274528379291) publicado por Jean-Michel Lemieux (`@jmwind`) e parei nele na hora. A curva é uma boca de jacaré bem grande, no sentido que a gente gosta de ver: o volume de pull requests dispara enquanto a taxa de incidentes graves despenca. Para quem trabalha com TI e com engenharia de software, ter um exemplo real assim é muito bom. Entregar mais rápido não precisa significar deixar o sistema mais frágil. As duas coisas podem andar juntas, e essa figura mostra a forma disso.
 
-Eu entendo o sonho. Aposto no uso prático de IA, e a imagem que quero ajudar a construir é esta: entregar mais sem deixar o sistema mais frágil. O gráfico mostra isso à primeira vista, numa boca de jacaré positiva. O volume semanal de PRs dispara enquanto a curva de incidentes graves por 10 mil PRs despenca perto de zero. As duas linhas se abrem no sentido certo. Não há post oficial da Shopify Engineering nem dados brutos. A figura é parcial, e a curva ainda assim me empolga. É exatamente o sinal de quem quer mais velocidade sem fragilizar o que já está em produção.
+Lemieux escreveu que passou 35 anos em software sonhando com esse gráfico. Eu entendo o sonho. É a imagem que eu quero num time: mais mudanças entrando, menos dor grave saindo do outro lado.
 
-## A taxa melhora. O quadro inteiro também importa
+Nas [respostas do próprio post](https://x.com/jmwind/status/2133013412556738569), ele conta que a Shopify desenvolveu uma ferramenta interna de revisão de código, ainda em evolução. A primeira versão avalia risco e complexidade, treinada no histórico de incidentes, antes do merge. O gesto é o que me interessa. Antes de integrar, alguém olha o tamanho do risco com memória do que já quebrou. É por aí que a IA ajuda qualquer time, hoje, a caminhar para uma curva parecida.
 
-[José Valim (`@josevalim`)](https://x.com/josevalim/status/2133075314771218900) gostou de olhar incidentes, em vez de PRs revertidos, e fez a pergunta útil. Se cada PR for partido em dois, a taxa cai pela metade sem o sistema ficar mais estável. Mudanças menores e mais frequentes aumentam o denominador sozinhas. A conta melhora mesmo com o mesmo número de incidentes.
+## A IA também revisa
 
-Isso não desmonta o gráfico. Lembra de olhar o total, a gravidade e a velocidade de recuperação. O próprio Lemieux não disse que o ganho veio só da IA. Numa [resposta na conversa](https://x.com/jmwind/status/2133013412556738569), ele contou uma ferramenta interna de revisão, ainda em evolução, com uma primeira versão de risco e complexidade treinada no último ano de incidentes. Nem o gráfico nem essa resposta atribuem a queda à inteligência artificial.
+A conversa sobre IA em engenharia ainda começa, quase sempre, na geração de código. Escreve mais rápido, abre mais PR, enche a fila. Isso é real, e eu incentivo. O passo que falta, quando o ritmo sobe, é usar a mesma ajuda do outro lado do diff.
 
-No X, [@iamnafets](https://x.com/iamnafets/status/2133102014032990433) e [@sxlijin](https://x.com/sxlijin/status/2133395585394737185) tentaram ler o total na figura. Se o olho estiver perto do real, o número absoluto também caiu. São estimativas visuais arredondadas, não um dado oficial da Shopify. Eu não uso isso como prova. Uso como lembrete de que a taxa fica mais honesta quando o total está do lado, que é o que o Valim pediu.
+Uma primeira camada de revisão por IA lê o pull request antes do humano. Procura padrão de risco, regressão sutil, complexidade que passou do ponto e inconsistência com o resto do código. Não substitui quem entende o sistema. Libera essa pessoa para o que a máquina ainda faz mal: arquitetura, intenção, a pergunta "era isso mesmo que a gente queria mudar?". Quando o volume de PRs cresce, o revisor humano não dá conta de ser a primeira peneira de tudo. Com essa peneira, a segunda conversa fica melhor.
 
-## Uns times voam. Outros tropeçam no mesmo acelerador
+## Rules que sobrevivem ao ritmo
 
-O gráfico da Shopify não é um estudo de IA, e eu não vou fingir que é. O que os outros levantamentos me ensinam cabe numa frase: a IA amplia o sistema de engenharia em volta dela. Com revisão, teste e mudança no tamanho certo, a velocidade ajuda. Sem isso, o mesmo acelerador empurra o problema para a fila seguinte.
+Velocidade sem critério espalha estilo. Cada PR chega com um jeito, um atalho, uma decisão de domínio que ninguém combinou. *Rules* são o combinado escrito no repositório: arquitetura, estilo, segurança, o que aquele produto não aceita. Não um documento esquecido numa pasta. Regras vivas, no lugar em que o código mora, lidas por gente e por agente.
 
-O [DORA 2025 (*State of AI-assisted Software Development*)](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf) ouviu quase 5.000 profissionais. A adoção de IA passou a melhorar a vazão e segue aumentando a instabilidade, em falha de mudança e retrabalho. *Rollback* bom amplifica o ganho do time, mas não reduz a instabilidade sozinho.
+Quando o agente abre um PR, ele encontra as mesmas regras que o time lê. Uma frase curta já orienta: não acesse o banco direto da borda, segredo não entra no código, esse módulo não fala com aquele. A convenção deixa de depender da memória de quem revisa tarde da noite. O código continua parecendo do mesmo sistema, mesmo com mais mãos e mais modelos escrevendo ao mesmo tempo. Sem isso, a boca de jacaré abre do lado errado: muito PR, e cada um puxando o projeto para um canto.
 
-O [Faros AI — AI Engineering Report 2026 (*The Acceleration Whiplash*)](https://pages.faros.ai/hubfs/AI_Engineering_Report_2026_The_Acceleration_Whiplash_Faros.pdf) comparou, em cada time, os trimestres de maior uso de IA com os de menor uso. O merge por pessoa sobe 16,2%, os incidentes por PR disparam 242,7%, os do mês sobem junto e a revisão fica 5× mais longa. Mais código, revisão engasgada, bug indo junto. Os autores pedem a taxa por PR ao lado dos incidentes do mês, normalizados por linhas alteradas.
+## Guardrails que lembram o incidente
 
-O [DX — State of AI Impact in Engineering, Q3 2026](https://getdx.com/uploads/state-of-ai-impact-in-engineering-q3-report.pdf) chega mais perto da imagem que me anima. A entrega ponderada por complexidade (*TrueThroughput*) sobe **75,5%**, os PRs mais que dobram de tamanho e a recuperação fica perto de **30 minutos**, com a taxa de falha praticamente estável. Dá para crescer a entrega sem essa taxa disparar. Volume maior com taxa parada, porém, ainda pode conviver com mais incidentes no total.
+*Guardrail* é o que segura produção quando alguém, ou algo, acelera demais. Teste automatizado. Validação no CI. Contrato claro entre serviços. Limite de escopo, para uma mudança não levar meio sistema junto. Barreira que recusa o merge quando a regra quebra.
 
-Em [He et al. (CMU/Stanford, arXiv:2607.01904)](https://arxiv.org/abs/2607.01904), a mediana dos PRs foi de 35 para 61 linhas, e a fração de reversões caiu um pouco. A taxa por PR se dilui quando o volume sobe e não substitui a contagem de incidentes.
+O ponto que mais ligo à ferramenta que Lemieux descreveu é este: o incidente passado vira proteção permanente. O que doeu uma vez entra no fluxo. Um teste que reproduz a falha. Uma regra que barra o padrão. Um limite que não deixa o caminho se repetir. Na próxima vez, o CI pega antes da produção. A IA ajuda a propor o teste, a regra e o alerta a partir do que já aconteceu. O time decide o que fica de pé.
 
-Nenhum desses recortes explica a Shopify. Eles mostram a diferença entre ampliar o sistema e só aumentar o volume.
+## As duas pontas
 
-## O que eu faria para a IA funcionar de verdade
+Os levantamentos recentes contam a mesma história, sem precisar de uma tabela. O [DORA 2025](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf) viu a IA melhorar a vazão de entrega e, ao mesmo tempo, a instabilidade ainda subir, em falha de mudança e em retrabalho. Saber voltar atrás amplifica o ganho do time. Não faz o papel do cuidado que evita a falha.
 
-A IA funciona quando o resto do ofício cresce com ela.
+O [Faros AI, em 2026](https://pages.faros.ai/hubfs/AI_Engineering_Report_2026_The_Acceleration_Whiplash_Faros.pdf), comparou, no mesmo time, períodos de mais e de menos uso de IA. Saiu mais código. A revisão engasgou e os incidentes acompanharam. O [DX, no terceiro trimestre de 2026](https://getdx.com/uploads/state-of-ai-impact-in-engineering-q3-report.pdf), mostra o outro desenho: entrega maior, taxa de falha praticamente estável, recuperação rápida. Quando o time acelera só a geração, a estabilidade sente. Quando investe nas duas pontas, produzir e proteger, a curva abre no sentido certo. É a boca de jacaré que o gráfico da Shopify desenha.
 
-Eu começaria por entregas menores, fáceis de revisar. Se a ferramenta escreve rápido, o ganho se segura fatiando o que entra na branch principal, não num diff que ninguém lê numa sentada. Revisão e teste precisam acompanhar a geração de código. A ferramenta que Lemieux descreveu, ainda incompleta, aponta para isso: risco e complexidade visíveis antes do merge, calibrados no que já doeu em produção.
+## A curva do próprio time
 
-Contexto claro pesa tanto quanto o modelo. Quem abre o PR, pessoa ou agente, precisa saber o que não pode quebrar, qual teste prova a mudança e onde ela para. Sem esse contorno, a pressa vira o retrabalho que o DORA continua vendo.
+Eu continuo do lado de quem usa IA no dia a dia e quer que ela preste. A Shopify deu um exemplo expressivo do que a gente persegue: mais PRs e menos incidentes graves. O caminho que eu indicaria para um time não começa pedindo o gráfico. Começa montando as três peças que deixam a curva possível.
 
-As métricas andam melhor juntas: taxa por PR, total de incidentes, gravidade e tempo de recuperação. Uma curva bonita, sozinha, não diz se a aposta deu certo.
+IA na revisão, não só na escrita. *Rules* no repositório, claras o bastante para um agente seguir. *Guardrails* que transformam cada incidente em uma barreira que permanece no fluxo. Juntas, elas deixam o ritmo subir sem entregar a produção ao acaso.
 
-Eu sigo incentivando o uso prático de IA. O sonho dos 35 anos vale perseguir, e a Shopify mostrou que a imagem existe. Não é mágica de ferramenta. No time, ela depende de PRs menores, revisão que acompanha, teste que segura e um olhar honesto depois do merge.
+A boca de jacaré positiva não é privilégio de quem já tem uma ferramenta interna madura. É o desenho de um time que gera mais e, ao mesmo tempo, revisa melhor, combina as regras e segura o que não pode quebrar. É isso que eu quero ajudar a construir.
