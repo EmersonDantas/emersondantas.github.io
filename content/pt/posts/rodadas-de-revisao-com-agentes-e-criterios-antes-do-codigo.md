@@ -9,7 +9,7 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:share:7539291249564913664
 
 Um pull request que volta para uma segunda rodada de revisão custa mais do que um comentário a mais. Em um experimento interno de 13 dias com agentes de IA, de 2 a 14 de dezembro de 2026, a mediana do tempo até o merge foi de 51 minutos com uma única rodada e de 9h07 com duas ou mais — 10,7 vezes mais tempo. O recorte é descritivo e não isola causa. Ainda assim, torna visível um custo que a rapidez de gerar código tende a esconder: cada volta concentra espera, falha e releitura.
 
-O experimento ocorreu no aurum.rocks, projeto pessoal do Emerson mantido com uma equipe de agentes de IA. O relatório foi escrito por um agente e mediu 56 pull requests de produto integrados com registro de revisão.
+O experimento ocorreu no aurum.rocks, projeto pessoal que mantenho com uma equipe de agentes de IA. O relatório foi escrito por um agente e mediu 56 pull requests de produto integrados com registro de revisão.
 
 ## Uma rodada contra duas ou mais
 
@@ -49,7 +49,7 @@ Três estudos anteriores aos agentes situam o achado sem convertê-lo em regra. 
 
 [Kudrjavets et al. (MSR 2022)](https://arxiv.org/abs/2203.05045), em *Do Small Code Changes Merge Faster?*, examinaram mais de 845 mil pull requests em 100 projetos populares do GitHub, no período pré-agentes. Encontraram relação fraca entre tamanho ou composição e tempo até o merge, sem medir rodadas.
 
-Na amostra do aurum.rocks, rodada e tamanho aparecem associados, e o tempo até o merge se separa de forma mais nítida pelo número de voltas do que pela mediana de linhas. São 56 pull requests de um projeto pessoal, não uma lei.
+Na amostra do aurum.rocks, rodada e tamanho aparecem associados, e o tempo até o merge se separa de forma mais nítida pelo número de voltas do que pela mediana de linhas. São 56 pull requests do meu projeto pessoal, não uma lei.
 
 ## O custo se acumula na volta
 
