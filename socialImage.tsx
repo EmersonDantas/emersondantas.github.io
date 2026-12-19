@@ -1,4 +1,4 @@
-import type { SocialImageOptions } from "./.quartz/plugins"
+import type { SocialImageOptions } from "@quartz-community/og-image"
 
 // Social preview with a wide side margin. LinkedIn and other apps crop the
 // edges of the 1200x630 image on mobile, so text stays inside a centered area.
