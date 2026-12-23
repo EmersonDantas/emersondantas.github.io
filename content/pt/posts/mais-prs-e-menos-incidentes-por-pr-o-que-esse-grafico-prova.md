@@ -8,6 +8,10 @@ tags:
 
 Encontrei no X um [gráfico da `@ShopifyEng`](https://x.com/jmwind/status/2133007274528379291) publicado por Jean-Michel Lemieux (`@jmwind`) e parei nele na hora. A curva é uma boca de jacaré bem grande, no sentido que a gente gosta de ver: o volume de pull requests dispara enquanto a taxa de incidentes graves despenca. Para quem trabalha com TI e com engenharia de software, ter um exemplo real assim é muito bom. Entregar mais rápido não precisa significar deixar o sistema mais frágil. As duas coisas podem andar juntas, e essa figura mostra a forma disso.
 
+![Gráfico da Shopify mostrando o volume semanal de pull requests mesclados em alta (linha laranja pontilhada) enquanto a taxa de incidentes graves a cada 10 mil PRs despenca (linha azul), entre maio de 2025 e dezembro de 2026.](./images/shopify-boca-de-jacare-prs-incidentes.jpg)
+
+*Gráfico publicado por Jean-Michel Lemieux (@jmwind) no [X](https://x.com/jmwind/status/2133007274528379291), comparando volume semanal de PRs mesclados (laranja) e incidentes graves a cada 10 mil PRs na Shopify (azul).*
+
 Lemieux escreveu que passou 35 anos em software sonhando com esse gráfico. Eu entendo o sonho. É a imagem que eu quero num time: mais mudanças entrando, menos dor grave saindo do outro lado.
 
 Nas [respostas do próprio post](https://x.com/jmwind/status/2133013412556738569), ele conta que a Shopify desenvolveu uma ferramenta interna de revisão de código, ainda em evolução. A primeira versão avalia risco e complexidade, treinada no histórico de incidentes, antes do merge. O gesto é o que me interessa. Antes de integrar, alguém olha o tamanho do risco com memória do que já quebrou. É por aí que a IA ajuda qualquer time, hoje, a caminhar para uma curva parecida.
