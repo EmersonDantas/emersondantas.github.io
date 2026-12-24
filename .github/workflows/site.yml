@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - run: npm run blog:check
       - run: npm run blog:build
+        env:
+          BLOG_ENV: production
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public

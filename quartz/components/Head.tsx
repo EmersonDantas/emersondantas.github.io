@@ -55,9 +55,25 @@ export default (() => {
     const coreScript = js.find(
       (r) => r.loadTime === "beforeDOMReady" && r.contentType === "external",
     )
+    // Official gtag.js snippet. CI sets BLOG_ENV=production for the published build;
+    // local `blog:build` and `quartz build --serve` leave it unset so preview stays untracked.
+    const enableGoogleAnalytics = process.env.BLOG_ENV === "production" && !ctx.argv?.serve
 
     return (
       <head>
+        {enableGoogleAnalytics && (
+          <>
+            <script async src="https://www.googletagmanager.com/gtag/js?id=G-26D6G44GQ4"></script>
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-26D6G44GQ4');`,
+              }}
+            />
+          </>
+        )}
         <title>{title}</title>
         <meta charSet="utf-8" />
         {coreStylesheet && <link rel="preload" href={coreStylesheet} as="style" />}
