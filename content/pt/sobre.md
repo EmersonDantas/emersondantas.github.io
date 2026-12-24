@@ -47,3 +47,7 @@ Este blog é onde escrevo sobre tecnologia, filosofia, livros e a vida.
 - [Baixar currículo (PDF)](download/curriculo_emerson_ruan_dantas_silva.pdf)
 - [LinkedIn](https://www.linkedin.com/in/dantasemerson/)
 - [GitHub](https://github.com/emersondantas)
+
+## Privacidade
+
+Uso o Google Analytics só para ver estatísticas agregadas das visitas: quais páginas são lidas, quanto tempo a leitura dura e a região aproximada de onde vêm os acessos. Não identifico ninguém e não cruzo esses dados com nada. Se você preferir ficar de fora, dá para bloquear o rastreamento com um bloqueador de anúncios ou uma extensão do navegador.
