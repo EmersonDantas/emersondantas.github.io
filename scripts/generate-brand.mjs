@@ -28,9 +28,35 @@ process.env.FONTCONFIG_FILE = fontconfig
 const markSvg = readFileSync(path.join(brand, "mark.svg"))
 const ogSvg = readFileSync(path.join(brand, "og-image.svg"))
 
-async function raster(svg, size) {
-  return sharp(svg, { density: Math.max(72, Math.round((72 * size) / 32)) })
-    .resize(size, size)
+async function rasterMark16() {
+  const raw = await sharp(markSvg, { density: 72 })
+    .resize(16, 16, { kernel: "nearest" })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  const { data, info } = raw
+  for (let i = 0; i < data.length; i += info.channels) {
+    const white = data[i] > 127
+    data[i] = white ? 255 : 17
+    data[i + 1] = white ? 255 : 17
+    data[i + 2] = white ? 255 : 17
+    data[i + 3] = 255
+  }
+  return sharp(data, { raw: { width: 16, height: 16, channels: info.channels } })
+    .png()
+    .toBuffer()
+}
+
+async function scaleNearest(png16, size) {
+  return sharp(png16).resize(size, size, { kernel: "nearest" }).png().toBuffer()
+}
+
+async function appleTouch(png16) {
+  const inner = await scaleNearest(png16, 176)
+  return sharp({
+    create: { width: 180, height: 180, channels: 3, background: { r: 17, g: 17, b: 17 } },
+  })
+    .composite([{ input: inner, left: 2, top: 2 }])
     .png()
     .toBuffer()
 }
@@ -63,11 +89,12 @@ function encodeIco(images) {
   return out
 }
 
-const icon192 = await raster(markSvg, 192)
-const apple180 = await raster(markSvg, 180)
+const mark16 = await rasterMark16()
+const icon192 = await scaleNearest(mark16, 192)
+const apple180 = await appleTouch(mark16)
 const icoImages = []
 for (const size of [16, 32, 48]) {
-  icoImages.push({ size, buffer: await raster(markSvg, size) })
+  icoImages.push({ size, buffer: size === 16 ? mark16 : await scaleNearest(mark16, size) })
 }
 
 writeFileSync(path.join(staticDir, "icon.png"), icon192)

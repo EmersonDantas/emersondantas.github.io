@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="ED">
-  <!-- Monograma ED: quadrado preto e letras brancas, legível em 16px e em aba clara ou escura. -->
-  <rect width="32" height="32" fill="#111111"/>
-  <path fill="#ffffff" d="M4 6h11v4H8v4h6v4H8v4h7v4H4V6z"/>
-  <path fill="#ffffff" fill-rule="evenodd" d="M17 6h6c4.4 0 7 3.2 7 10s-2.6 10-7 10h-6V6zm4 4v12h1.6c2.2 0 3.4-2 3.4-6s-1.2-6-3.4-6H21z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" role="img" aria-label="ED">
+  <!-- Pixel grid 16×16: only #111111 and #ffffff. One black column separates E and D. -->
+  <rect width="16" height="16" fill="#111111"/>
+  <rect x="1" y="3" width="6" height="2" fill="#ffffff"/>
+  <rect x="1" y="3" width="2" height="10" fill="#ffffff"/>
+  <rect x="1" y="7" width="5" height="2" fill="#ffffff"/>
+  <rect x="1" y="11" width="6" height="2" fill="#ffffff"/>
+  <rect x="8" y="3" width="5" height="2" fill="#ffffff"/>
+  <rect x="8" y="3" width="2" height="10" fill="#ffffff"/>
+  <rect x="8" y="11" width="5" height="2" fill="#ffffff"/>
+  <rect x="12" y="4" width="2" height="2" fill="#ffffff"/>
+  <rect x="13" y="5" width="2" height="6" fill="#ffffff"/>
+  <rect x="12" y="10" width="2" height="2" fill="#ffffff"/>
 </svg>
