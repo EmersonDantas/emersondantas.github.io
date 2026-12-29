@@ -4,6 +4,7 @@ date: 2026-12-26
 description: Cory Zue viu a receita do seu principal produto cair 80% em dois anos. O relato dele ajuda a pensar o que mantém valor quando construir software fica rápido.
 tags:
   - tecnologia
+translation: posts/when-code-gets-cheap-what-still-sells
 ---
 
 Imagine passar quase dez anos construindo pequenos negócios de software sozinho, bater mais de um milhão de dólares em vendas acumuladas e, de repente, abrir o painel do Stripe e ver o gráfico do seu principal produto despencar até sobrar um quinto do que era.
