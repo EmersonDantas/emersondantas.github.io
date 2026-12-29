@@ -5,6 +5,7 @@ description: "A METR precisou redesenhar seu estudo de produtividade com IA porq
 tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7538264581996105728
+translation: posts/measuring-ai-gains-when-nobody-works-without-it
 ---
 
 Em fevereiro de 2026, a organização de pesquisa METR publicou uma nota explicando por que precisou redesenhar seu experimento de produtividade de desenvolvedores com inteligência artificial ([We are Changing our Developer Productivity Experiment Design](https://metr.org/blog/2026-02-24-uplift-update)). O motivo não foi falta de infraestrutura nem defeito na instrumentação: os desenvolvedores simplesmente não queriam mais trabalhar sem IA.
