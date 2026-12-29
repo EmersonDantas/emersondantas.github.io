@@ -5,6 +5,7 @@ description: "O relatório DORA 2025 mostra que a IA amplifica o sistema onde el
 tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7537116721992888320
+translation: posts/ai-amplifies-the-architecture-you-already-have
 ---
 
 A inteligência artificial amplifica a arquitetura que uma equipe já tem — para o que é bom e para o que não é.

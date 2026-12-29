@@ -5,6 +5,7 @@ description: "Estudo com mais de 5 mil empresas mostra queda de cerca de 40% na 
 tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7538203934625103873
+translation: posts/the-junior-on-ramp-has-moved
 ---
 
 Tem se tornado comum ouvir a afirmação taxativa de que a inteligência artificial acabou com a vaga de desenvolvedor júnior. Os dados mais recentes sobre o mercado de trabalho em tecnologia contam uma história mais específica — e mais útil para quem está tentando entrar ou contratar hoje.

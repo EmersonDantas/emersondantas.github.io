@@ -5,6 +5,7 @@ description: "Com agentes no fluxo, entregar mais rápido virou rotina. O experi
 tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7538928830430949377
+translation: posts/who-will-review-the-agents-code
 ---
 
 Com agentes de codificação no fluxo de trabalho, já é comum entregar em horas o que antes consumia dias inteiros. Esse ganho de velocidade é concreto e não tem volta. O problema não está em usar a ferramenta — está numa pergunta menos barulhenta, mas decisiva para qualquer equipe de engenharia: quem vai revisar o código dos agentes daqui a alguns anos?

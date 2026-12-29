@@ -4,6 +4,7 @@ date: 2026-12-18
 description: "Quando a nuvem cai, quanto da nossa memória cai junto? O Project NOMAD junta Wikipedia, manuais, mapas e seus documentos com IA local e RAG — um retrato concreto do que já cabe na sua máquina."
 tags:
   - tecnologia
+translation: posts/your-own-offline-ai-library-project-nomad
 ---
 
 Em 11 de dezembro de 2026, Atila Iamarino publicou o vídeo [Se prepare para ficar offline](https://youtu.be/roBT2QJt7eY). Ele fala das panes de serviços de novembro, e de uma dependência que a gente carrega sem perceber: o quanto a rotina está pendurada em infraestrutura crítica, muitas vezes cuidada por equipes pequenas. Quando esse pedaço sai do ar, leva muita coisa junto.
