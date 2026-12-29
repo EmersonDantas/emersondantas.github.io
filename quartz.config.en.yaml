@@ -9,6 +9,7 @@ plugins:
     enabled: false
   - source: ./plugins/site-nav
     options:
+      ariaLabel: Navigation
       links:
         - { label: Home, href: "" }
         - { label: Technology, href: tags/technology }

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { spawnSync } from "node:child_process"
 import { validatePost, validateTree, TAGS } from "../../scripts/validate-content"
-import { counterpartHref, selfHref } from "../../plugins/language-switcher/dist/lib.js"
+import { counterpartHref, selfHref, switcherHref } from "../../plugins/language-switcher/dist/lib.js"
 import { h } from "preact"
 import { render } from "preact-render-to-string"
 import { LinkedinNote } from "../../plugins/linkedin-note/dist/components/index.js"
@@ -103,6 +103,20 @@ test("I18N a tag page emitted as tags/<tag>/index still switches on the parent t
   assert.equal(selfHref("tags/livros/index", opts), "/tags/livros")
   assert.equal(selfHref("index", opts), "/")
   assert.equal(selfHref("posts/o-tempo", opts), "/posts/o-tempo")
+})
+
+test("I18N switcher falls back to the other language home when there is no counterpart", () => {
+  const opts = {
+    otherBase: "/en/",
+    selfBase: "/",
+    tagMap: { livros: "books", filosofia: "philosophy" },
+  }
+  assert.equal(switcherHref("index", {}, opts), "/en/")
+  assert.equal(switcherHref("tags/livros", {}, opts), "/en/tags/books")
+  assert.equal(switcherHref("tags/livros/licoes-sobre-a-brevidade-da-vida", {}, opts), "/en/")
+  assert.equal(switcherHref("tags", {}, opts), "/en/")
+  assert.equal(switcherHref("posts/segundo-post", {}, opts), "/en/")
+  assert.equal(switcherHref("posts/primeiro-post", { translation: "posts/first-post" }, opts), "/en/posts/first-post")
 })
 
 test("PUB-07 the editorial guide documents frontmatter, folders, tags and the PR flow", () => {
