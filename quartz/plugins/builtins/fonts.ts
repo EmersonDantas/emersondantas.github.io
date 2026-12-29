@@ -146,6 +146,42 @@ export function resolveFontSpecs(options: FontsConfig, typography: ConfiguredTyp
 
 const fontName = (spec: FontSpecification) => (typeof spec === "string" ? spec : spec.name)
 
+/** CSS generic families and system keywords; quoting them would look up a font of that name. */
+const CSS_GENERIC_FAMILIES = new Set([
+  "serif",
+  "sans-serif",
+  "monospace",
+  "cursive",
+  "fantasy",
+  "system-ui",
+  "ui-serif",
+  "ui-sans-serif",
+  "ui-monospace",
+  "ui-rounded",
+  "emoji",
+  "math",
+  "fangsong",
+])
+
+/**
+ * A CSS `font-family` value. Unquoted names are identifier sequences, so `Source Serif 4` is
+ * invalid (`4` is not an identifier) and the browser drops the declaration. Stacks already
+ * contain commas and stay as they are.
+ */
+export function cssFontFamily(value: string): string {
+  const trimmed = value.trim()
+  if (
+    trimmed.length === 0 ||
+    trimmed.includes(",") ||
+    trimmed.startsWith('"') ||
+    trimmed.startsWith("'") ||
+    CSS_GENERIC_FAMILIES.has(trimmed.toLowerCase())
+  ) {
+    return trimmed
+  }
+  return `"${trimmed.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`
+}
+
 // ---- Google Fonts --------------------------------------------------------------
 
 interface MergedFont {
@@ -324,13 +360,13 @@ export function buildLayeredCSS(fonts: ResolvedFonts, options: FontsConfig, them
   return [
     "@layer quartz-fonts {",
     "  :root {",
-    `    --titleFont: ${fonts.title};`,
-    `    --bodyFont: ${fonts.body};`,
-    `    --headerFont: ${fonts.header};`,
-    `    --codeFont: ${fonts.code};`,
+    `    --titleFont: ${cssFontFamily(fonts.title)};`,
+    `    --bodyFont: ${cssFontFamily(fonts.body)};`,
+    `    --headerFont: ${cssFontFamily(fonts.header)};`,
+    `    --codeFont: ${cssFontFamily(fonts.code)};`,
     ...obsidianVars
       .filter(([, , key]) => !themeActive || isExplicit(options, key))
-      .map(([name, value]) => `    ${name}: ${value};`),
+      .map(([name, value]) => `    ${name}: ${cssFontFamily(value)};`),
     "  }",
     "}",
   ].join("\n")
@@ -360,10 +396,10 @@ export function buildUnlayeredCSS(
   themeActive: boolean,
 ) {
   const rules = HEADING_LEVELS.filter((l) => !themeActive || isExplicit(options, l)).map(
-    (l) => `${l} { font-family: ${fonts[l]}; }`,
+    (l) => `${l} { font-family: ${cssFontFamily(fonts[l])}; }`,
   )
   const overrides = OBSIDIAN_OVERRIDES.filter(([, key]) => options[key] !== undefined).map(
-    ([name, key]) => `  ${name}: ${fonts[key]};`,
+    ([name, key]) => `  ${name}: ${cssFontFamily(fonts[key])};`,
   )
   if (overrides.length > 0) rules.push(["html body {", ...overrides, "}"].join("\n"))
   return rules.join("\n")
