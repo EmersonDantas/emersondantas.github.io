@@ -23,7 +23,7 @@ For many years, the standard way to absorb someone early in a career was to hand
 
 With coding assistants and agents integrated into the daily flow, generating a first working implementation became cheap and fast. When the economic value of merely translating a simple instruction into syntax drops sharply, the job that existed almost exclusively to fill that role shrinks.
 
-In parallel, what got expensive is the work that surrounds the generated code: understanding the problem before asking for a change, evaluating with judgment what the tool returns, and answering for how that change actually behaves after it enters the system. I have already written elsewhere about the [formative role of the cheap mistake](/posts/erro-barato-junior-ia) early in a career; here, the point is what the market starts requiring as evidence in selection itself.
+In parallel, what got expensive is the work that surrounds the generated code: understanding the problem before asking for a change, evaluating with judgment what the tool returns, and answering for how that change actually behaves after it enters the system. I have already written elsewhere about the [formative role of the cheap mistake](/posts/juniors-were-never-hired-to-write-code-fast) early in a career; here, the point is what the market starts requiring as evidence in selection itself.
 
 ## What people starting out need to show now
 
