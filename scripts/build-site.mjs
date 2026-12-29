@@ -1,7 +1,7 @@
 // Builds the site: <contentRoot>/pt into <outDir>, and <contentRoot>/en into <outDir>/en.
 // Usage: node scripts/build-site.mjs <contentRoot> <outDir>
 import { spawnSync } from "node:child_process"
-import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs"
+import { copyFileSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 const [contentRoot, outDir] = process.argv.slice(2)
@@ -16,12 +16,14 @@ function quartzBuild(args) {
 }
 
 quartzBuild(["-d", path.join(contentRoot, "pt"), "-o", outDir])
+publishRootIcons(outDir)
 
 // `quartz build -o` empties its output folder, so EN is built beside PT and moved in after.
 const enOut = `${outDir}-en`
 quartzBuild(["-C", "quartz.config.en.yaml", "-d", path.join(contentRoot, "en"), "-o", enOut])
 rmSync(path.join(outDir, "en"), { recursive: true, force: true })
 renameSync(enOut, path.join(outDir, "en"))
+publishRootIcons(path.join(outDir, "en"))
 if (!existsSync(path.join(outDir, "en", "index.html"))) {
   console.error("EN build produced no index.html")
   process.exit(1)
@@ -30,6 +32,13 @@ if (!existsSync(path.join(outDir, "en", "index.html"))) {
 // Each Quartz build only sees its own language. The canonical sitemap is the union,
 // which /robots.txt points at. /en/sitemap.xml stays the English subset.
 mergeSitemaps(outDir)
+
+// Browsers request /favicon.ico and iOS requests /apple-touch-icon.png at the site root.
+function publishRootIcons(dir) {
+  for (const name of ["favicon.ico", "apple-touch-icon.png"]) {
+    copyFileSync(path.join("quartz", "static", name), path.join(dir, name))
+  }
+}
 
 function mergeSitemaps(dir) {
   const root = path.join(dir, "sitemap.xml")

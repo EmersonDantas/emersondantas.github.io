@@ -461,3 +461,36 @@ test("I18N-11 each of the four EN tag pages exists and lists only its EN posts",
   for (const tag of ["life", "philosophy", "books"]) assert.doesNotMatch(read(tagPagePath("en/", tag)), /First test post/, tag)
   assert.doesNotMatch(read("en/tags/technology.html"), /Primeiro post de teste/)
 })
+
+const pngSize = (rel: string) => {
+  const buf = readFileSync(path.join(builtSite(), rel))
+  assert.equal(buf.subarray(1, 4).toString(), "PNG", rel)
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) }
+}
+
+test("BRAND-01 pages link favicon.ico, PNG icon and apple-touch-icon", () => {
+  for (const [page, root] of [["index.html", "."], ["posts/primeiro-post.html", ".."], ["en/index.html", "."], ["en/posts/first-post.html", ".."]]) {
+    const html = read(page)
+    assert.match(html, new RegExp(`<link rel="icon" href="${root}/favicon\\.ico" sizes="any"/>`), page)
+    assert.match(html, new RegExp(`<link rel="icon" type="image/png" href="${root}/static/icon\\.png"/>`), page)
+    assert.match(html, new RegExp(`<link rel="apple-touch-icon" href="${root}/apple-touch-icon\\.png" sizes="180x180"/>`), page)
+  }
+  for (const rel of ["favicon.ico", "apple-touch-icon.png", "en/favicon.ico", "en/apple-touch-icon.png"]) {
+    assert.ok(exists(rel), rel)
+  }
+  assert.deepEqual(pngSize("static/icon.png"), { width: 192, height: 192 })
+  assert.deepEqual(pngSize("apple-touch-icon.png"), { width: 180, height: 180 })
+  assert.deepEqual(pngSize("static/og-image.png"), { width: 1200, height: 630 })
+  const ico = readFileSync(path.join(builtSite(), "favicon.ico"))
+  assert.equal(ico.readUInt16LE(2), 1)
+  assert.ok(ico.readUInt16LE(4) >= 3)
+})
+
+test("BRAND-02 fallback OG and generated previews stay on the personal brand", () => {
+  assert.equal(read("404.html").includes("https://emersondantas.eti.br/static/og-image.png"), true)
+  const fallback = readFileSync(path.join(builtSite(), "static/og-image.png"))
+  assert.equal(fallback.includes(Buffer.from("Quartz")), false)
+  const social = readFileSync("socialImage.tsx", "utf8")
+  assert.doesNotMatch(social, /#C9A84C|#c9a84c/)
+  assert.match(readFileSync("quartz/components/Head.tsx", "utf8"), /G-26D6G44GQ4/)
+})

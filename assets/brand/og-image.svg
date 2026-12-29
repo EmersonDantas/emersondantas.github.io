@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect width="1200" height="10" fill="#111111"/>
+  <g transform="translate(120 168) scale(2.75)">
+    <rect width="32" height="32" fill="#111111"/>
+    <path fill="#ffffff" d="M4 6h11v4H8v4h6v4H8v4h7v4H4V6z"/>
+    <path fill="#ffffff" fill-rule="evenodd" d="M17 6h6c4.4 0 7 3.2 7 10s-2.6 10-7 10h-6V6zm4 4v12h1.6c2.2 0 3.4-2 3.4-6s-1.2-6-3.4-6H21z"/>
+  </g>
+  <text x="232" y="226" font-family="Inter" font-weight="700" font-size="72" fill="#111111">Emerson Dantas</text>
+  <text x="232" y="278" font-family="Inter" font-weight="400" font-size="28" fill="#444444">emersondantas.eti.br</text>
+</svg>
