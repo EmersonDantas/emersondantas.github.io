@@ -1,6 +1,6 @@
 ---
 title: O editor de código vai sumir? A JetBrains responde
-date: 2026-12-26
+date: 2026-12-30
 description: Depois de 26 anos fazendo IDEs, a JetBrains diz que o editor está saindo do centro. Mas o motor que entende o código ficou ainda mais útil para os agentes.
 tags:
   - tecnologia
