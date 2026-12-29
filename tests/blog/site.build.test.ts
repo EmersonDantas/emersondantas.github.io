@@ -15,6 +15,19 @@ test("POST-01 post page shows title, date, reading time, tag and body in one col
   assert.doesNotMatch(html, /<aside/)
 })
 
+test("UI-04 the fonts plugin quotes Source Serif 4 so body text can use it", () => {
+  const fontsCss = [...allTextFiles()]
+    .filter(([file, css]) => file.endsWith(".css") && css.includes("quartz-fonts"))
+    .map(([, css]) => css)
+  assert.ok(fontsCss.length > 0, "built site is missing the fonts plugin stylesheet")
+  for (const css of fontsCss) {
+    assert.match(css, /--bodyFont:\s*"Source Serif 4"/)
+    assert.doesNotMatch(css, /--bodyFont:\s*Source Serif 4/)
+    assert.match(css, /--headerFont:\s*"?Inter"?/)
+    assert.match(css, /--codeFont:\s*"IBM Plex Mono"/)
+  }
+})
+
 test("UI-01 no page renders graph view, explorer or backlinks", () => {
   const pages = [...allTextFiles()].filter(([f]) => f.endsWith(".html"))
   assert.ok(pages.length > 0)
