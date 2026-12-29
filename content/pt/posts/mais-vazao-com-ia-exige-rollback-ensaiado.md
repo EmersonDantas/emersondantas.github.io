@@ -5,6 +5,7 @@ description: "Quando a IA aumenta o volume de código e o tamanho dos lotes, rev
 tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7538626915088400384
+translation: posts/more-ai-throughput-requires-a-rehearsed-rollback
 ---
 
 Mais vazão de código com inteligência artificial pede um botão de desfazer bem afiado. Quando o ritmo de geração sobe, a pergunta operacional mais relevante não é apenas o quanto o time consegue colocar em produção por semana, mas em quanto tempo — e com que segurança — consegue voltar atrás quando uma mudança se comporta mal.
