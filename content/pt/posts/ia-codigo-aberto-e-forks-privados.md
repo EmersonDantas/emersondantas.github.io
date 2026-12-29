@@ -1,5 +1,5 @@
 ---
-title: A IA fez os times usarem mais código aberto. E os forks privados?
+title: A IA contribuiu para os times usarem mais código aberto?
 date: 2027-01-05
 description: Com assistentes de IA, 59% das organizações passaram a usar mais código aberto, mas 53% mantêm forks privados. Esse atalho cobra horas a cada release.
 tags:
