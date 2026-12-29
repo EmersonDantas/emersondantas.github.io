@@ -27,6 +27,8 @@ export default (() => {
     const path = url.pathname as FullSlug
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
     const iconPath = joinSegments(baseDir, "static/icon.png")
+    const faviconPath = joinSegments(baseDir, "favicon.ico")
+    const appleIconPath = joinSegments(baseDir, "apple-touch-icon.png")
 
     // The page's public URL, as the sitemap lists it: `folder/` for `folder/index`,
     // no `index` for the home page, encoded.
@@ -125,7 +127,9 @@ export default (() => {
           </>
         )}
 
-        <link rel="icon" href={iconPath} />
+        <link rel="icon" href={faviconPath} sizes="any" />
+        <link rel="icon" type="image/png" href={iconPath} />
+        <link rel="apple-touch-icon" href={appleIconPath} sizes="180x180" />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 

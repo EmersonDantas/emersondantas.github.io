@@ -7,7 +7,6 @@ type ImageProps = Parameters<NonNullable<SocialImageOptions["imageStructure"]>>[
 const SIDE = 120
 
 type Theme = {
-  colors: Record<string, Record<string, string>>
   typography: { body: string | { name: string }; header: string | { name: string } }
 }
 
@@ -24,17 +23,9 @@ function readingMinutes(text: string): number {
   return Math.max(1, Math.ceil(words / 200))
 }
 
-export const socialImage = ({
-  cfg,
-  userOpts,
-  title,
-  description,
-  fileData,
-  iconBase64,
-}: ImageProps) => {
+export const socialImage = ({ cfg, title, description, fileData, iconBase64 }: ImageProps) => {
   const theme = cfg.theme as Theme
   const locale = cfg.locale ?? "pt-BR"
-  const colors = theme.colors[userOpts.colorScheme]
   const bodyFont = fontName(theme.typography.body)
   const headerFont = fontName(theme.typography.header)
   const post = isPost(fileData.slug)
@@ -55,17 +46,15 @@ export const socialImage = ({
         justifyContent: "center",
         height: "100%",
         width: "100%",
-        backgroundColor: colors.light,
+        backgroundColor: "#ffffff",
         padding: `56px ${SIDE}px`,
         fontFamily: bodyFont,
-        borderTop: "10px solid #C9A84C",
+        borderTop: "10px solid #111111",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "20px" }}>
-        {iconBase64 && (
-          <img src={iconBase64} alt="" width={48} height={48} style={{ borderRadius: "50%" }} />
-        )}
-        <div style={{ display: "flex", fontSize: 28, color: colors.gray }}>{cfg.baseUrl}</div>
+        {iconBase64 && <img src={iconBase64} alt="" width={48} height={48} />}
+        <div style={{ display: "flex", fontSize: 28, color: "#4b5563" }}>{cfg.baseUrl}</div>
       </div>
       <div style={{ display: "flex", marginBottom: "24px" }}>
         <h1
@@ -74,7 +63,7 @@ export const socialImage = ({
             fontSize: title.length > 32 ? 58 : 68,
             fontFamily: headerFont,
             fontWeight: 700,
-            color: colors.dark,
+            color: "#111111",
             lineHeight: 1.15,
             display: "-webkit-box",
             WebkitBoxOrient: "vertical",
@@ -85,7 +74,7 @@ export const socialImage = ({
           {title}
         </h1>
       </div>
-      <div style={{ display: "flex", fontSize: 32, color: colors.darkgray, lineHeight: 1.4 }}>
+      <div style={{ display: "flex", fontSize: 32, color: "#1f2937", lineHeight: 1.4 }}>
         <p
           style={{
             margin: 0,
@@ -105,7 +94,7 @@ export const socialImage = ({
             gap: "32px",
             marginTop: "32px",
             fontSize: 26,
-            color: colors.gray,
+            color: "#4b5563",
           }}
         >
           <div style={{ display: "flex" }}>{date}</div>
