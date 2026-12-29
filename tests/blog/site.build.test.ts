@@ -58,7 +58,7 @@ const postItems = (html: string) =>
 
 test("HOME-01 home shows tagline, link to /sobre and published posts newest first", () => {
   const html = read("index.html")
-  assert.match(html, /Escrevo sobre engenharia de software, IA e a vida/)
+  assert.match(html, /Escrevo sobre o que acontece entre um deploy e outro\./)
   assert.match(html, /<a href="[^"]*sobre"[^>]*>Conheça minha trajetória<\/a>/)
   const items = postItems(html)
   assert.equal(items.length, 3)
@@ -300,7 +300,7 @@ test("I18N-05 listing pages and subtags without a counterpart switch to the othe
 
 test("I18N-06 / serves the PT home with no language redirect", () => {
   const html = read("index.html")
-  assert.match(html, /Escrevo sobre engenharia de software/)
+  assert.match(html, /Escrevo sobre o que acontece entre um deploy e outro/)
   assert.doesNotMatch(html, /http-equiv="refresh"/i)
   const inline = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n")
   assert.doesNotMatch(inline, /navigator\.languages?|location\.(replace|assign|href\s*=)/)
@@ -437,7 +437,7 @@ test("SEO-04 JSON-LD parses and describes the site and each post", () => {
   assert.equal(website.name, "Emerson Dantas")
   assert.equal(website.url, "https://emersondantas.eti.br")
   assert.equal(website.inLanguage, "pt-BR")
-  assert.match(String(website.description), /engenharia de software/)
+  assert.match(String(website.description), /Escrevo sobre o que acontece entre um deploy e outro/)
   const sameAs = person.sameAs as string[]
   assert.equal(person.name, "Emerson Dantas")
   assert.equal(person.url, "https://emersondantas.eti.br")
