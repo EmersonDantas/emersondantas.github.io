@@ -5,6 +5,7 @@ description: "Em 13 dias de experimento com agentes de IA, PRs com uma revisão 
 tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7539291249564913664
+translation: posts/the-hidden-cost-of-review-rounds-with-ai-agents
 ---
 
 Um pull request que volta para uma segunda rodada de revisão custa mais do que um comentário a mais. Em um experimento interno de 13 dias com agentes de IA, de 2 a 14 de dezembro de 2026, a mediana do tempo até o merge foi de 51 minutos com uma única rodada e de 9h07 com duas ou mais — 10,7 vezes mais tempo. O recorte é descritivo e não isola causa. Ainda assim, torna visível um custo que a rapidez de gerar código tende a esconder: cada volta concentra espera, falha e releitura.
