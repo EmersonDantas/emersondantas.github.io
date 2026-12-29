@@ -5,6 +5,7 @@ description: "Na ação de quatro estados americanos contra empresas de IA, o pe
 tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7539441911317594113
+translation: posts/what-engineering-can-take-from-the-ai-incident-lawsuit
 ---
 
 Em 16 de dezembro de 2026, procuradores-gerais de quatro estados americanos — Rhode Island, Kentucky, Novo México e New Hampshire — entraram com uma ação federal na Corte Distrital dos EUA para o Distrito de Rhode Island. A petição nomeia entidades ligadas a Alphabet, Anthropic, Google, OpenAI, Meta e SpaceX, além de empresas chinesas como Alibaba, DeepSeek, Moonshot AI e Z.ai. É uma ação em andamento, num tema politizado nos Estados Unidos. As alegações ainda serão julgadas. Não as trato como fatos decididos, nem tomo partido sobre o acerto jurídico do pedido.
