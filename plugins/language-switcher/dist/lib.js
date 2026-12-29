@@ -21,5 +21,10 @@ export function counterpartHref(slug, frontmatter, opts) {
   return null
 }
 
+/** Switcher target: the counterpart when it exists, otherwise the other language's home. */
+export function switcherHref(slug, frontmatter, opts) {
+  return counterpartHref(slug, frontmatter, opts) ?? opts.otherBase
+}
+
 /** Path of this page in its own build. */
 export const selfHref = (slug, opts) => join(opts.selfBase, publicSlug(slug))

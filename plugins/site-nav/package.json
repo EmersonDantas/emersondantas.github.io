@@ -23,6 +23,6 @@
     "components": {
       "SiteNav": { "displayName": "Site navigation", "defaultPosition": "header", "defaultPriority": 20 }
     },
-    "optionSchema": { "links": { "type": "array" } }
+    "optionSchema": { "links": { "type": "array" }, "ariaLabel": { "type": "string" } }
   }
 }
