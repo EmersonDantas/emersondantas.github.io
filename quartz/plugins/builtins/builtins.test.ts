@@ -24,6 +24,7 @@ import {
 import {
   buildLayeredCSS,
   buildUnlayeredCSS,
+  cssFontFamily,
   fontOriginOf,
   Fonts,
   googleFontHref,
@@ -1110,8 +1111,8 @@ describe("fonts built-in", () => {
     delete (globalThis as Record<string, unknown>).__quartzFonts
     const opts = { header: "Lora" }
     const fonts = resolveFonts(opts, {})
-    assert.match(buildLayeredCSS(fonts, opts, false), /--h1-font: Lora;/)
-    assert.match(buildUnlayeredCSS(fonts, opts, false), /h1 \{ font-family: Lora; \}/)
+    assert.match(buildLayeredCSS(fonts, opts, false), /--h1-font: "Lora";/)
+    assert.match(buildUnlayeredCSS(fonts, opts, false), /h1 \{ font-family: "Lora"; \}/)
   })
 
   test("with a theme, its fonts are left alone unless configured explicitly", () => {
@@ -1126,7 +1127,7 @@ describe("fonts built-in", () => {
       assert.strictEqual(buildUnlayeredCSS(fonts, {}, true), "")
       assert.match(
         buildUnlayeredCSS(resolveFonts({ h2: "Lora" }, {}), { h2: "Lora" }, true),
-        /^h2 \{ font-family: Lora; \}$/,
+        /^h2 \{ font-family: "Lora"; \}$/,
       )
     } finally {
       delete (globalThis as Record<string, unknown>).__quartzFonts
@@ -1193,6 +1194,28 @@ describe("fonts built-in", () => {
     assert.match(selfHosted, /static\/fonts\/quartz-fonts\.css/)
   })
 
+  test("font names that are not CSS identifiers are quoted", () => {
+    assert.strictEqual(cssFontFamily("Source Serif 4"), '"Source Serif 4"')
+    assert.strictEqual(cssFontFamily("IBM Plex Mono"), '"IBM Plex Mono"')
+    assert.strictEqual(cssFontFamily("Inter"), '"Inter"')
+    assert.strictEqual(cssFontFamily("sans-serif"), "sans-serif")
+    const stack =
+      'ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif'
+    assert.strictEqual(cssFontFamily(stack), stack)
+
+    const fonts = resolveFonts(
+      {},
+      { body: "Source Serif 4", header: "Inter", title: "Inter", code: "IBM Plex Mono" },
+    )
+    const layered = buildLayeredCSS(fonts, {}, false)
+    assert.match(layered, /--bodyFont: "Source Serif 4";/)
+    assert.match(layered, /--headerFont: "Inter";/)
+    assert.match(layered, /--codeFont: "IBM Plex Mono";/)
+    assert.match(layered, /--font-text: "Source Serif 4";/)
+    assert.doesNotMatch(layered, /--bodyFont: Source Serif 4;/)
+    assert.match(buildUnlayeredCSS(fonts, {}, false), /h1 \{ font-family: "Inter"; \}/)
+  })
+
   test("explicit body/interface/code fonts set Obsidian's overrides on body", () => {
     ;(globalThis as Record<string, unknown>).__quartzFonts = {
       themeName: "Things",
@@ -1201,13 +1224,13 @@ describe("fonts built-in", () => {
     try {
       const opts = { body: "Lora", code: "Fira Code" }
       const css = buildUnlayeredCSS(resolveFonts(opts, {}), opts, true)
-      assert.match(css, /html body \{[^}]*--font-text-override: Lora;/)
-      assert.match(css, /html body \{[^}]*--font-monospace-override: Fira Code;/)
+      assert.match(css, /html body \{[^}]*--font-text-override: "Lora";/)
+      assert.match(css, /html body \{[^}]*--font-monospace-override: "Fira Code";/)
       assert.doesNotMatch(css, /--font-interface-override/)
       // a theme with themeFonts: false registers no fonts, but still reads the overrides
       assert.match(
         buildUnlayeredCSS(resolveFonts({ interface: "Inter" }, {}), { interface: "Inter" }, false),
-        /html body \{\n  --font-interface-override: Inter;\n\}/,
+        /html body \{\n  --font-interface-override: "Inter";\n\}/,
       )
       assert.doesNotMatch(buildUnlayeredCSS(resolveFonts({}, {}), {}, true), /override/)
     } finally {
