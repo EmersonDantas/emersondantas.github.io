@@ -101,6 +101,7 @@ plugins:
   - source: ./plugins/site-nav
     enabled: true
     options:
+      ariaLabel: Navegação
       links:
         - { label: Início, href: "" }
         - { label: Tecnologia, href: tags/tecnologia }

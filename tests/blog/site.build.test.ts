@@ -15,6 +15,19 @@ test("POST-01 post page shows title, date, reading time, tag and body in one col
   assert.doesNotMatch(html, /<aside/)
 })
 
+test("UI-04 the fonts plugin quotes Source Serif 4 so body text can use it", () => {
+  const fontsCss = [...allTextFiles()]
+    .filter(([file, css]) => file.endsWith(".css") && css.includes("quartz-fonts"))
+    .map(([, css]) => css)
+  assert.ok(fontsCss.length > 0, "built site is missing the fonts plugin stylesheet")
+  for (const css of fontsCss) {
+    assert.match(css, /--bodyFont:\s*"Source Serif 4"/)
+    assert.doesNotMatch(css, /--bodyFont:\s*Source Serif 4/)
+    assert.match(css, /--headerFont:\s*"?Inter"?/)
+    assert.match(css, /--codeFont:\s*"IBM Plex Mono"/)
+  }
+})
+
 test("UI-01 no page renders graph view, explorer or backlinks", () => {
   const pages = [...allTextFiles()].filter(([f]) => f.endsWith(".html"))
   assert.ok(pages.length > 0)
@@ -251,10 +264,38 @@ test("I18N-04 pages with a counterpart emit hreflang alternates for both languag
   ])
 })
 
-test("I18N-05 a post without a counterpart has no switcher and no hreflang", () => {
+test("I18N-05 a post without a counterpart still shows the switcher, pointing at the other home, and no hreflang", () => {
   const html = read("posts/segundo-post.html")
-  assert.equal(switcher(html), undefined)
+  const a = switcher(html)
+  assert.ok(a)
+  assert.match(a!, /href="\/en\/"/)
+  assert.match(a!, /data-router-ignore/)
+  assert.match(a!, />EN<\/a>$/)
   assert.deepEqual(alternates(html), [])
+})
+
+test("I18N-05 listing pages and subtags without a counterpart switch to the other language home", () => {
+  const cases: [string, string, string][] = [
+    ["tags.html", "/en/", "EN"],
+    ["posts.html", "/en/", "EN"],
+    ["tags/livros/licoes-sobre-a-brevidade-da-vida.html", "/en/", "EN"],
+    ["en/tags.html", "/", "PT"],
+    ["en/posts.html", "/", "PT"],
+  ]
+  for (const [page, href, label] of cases) {
+    if (!exists(page) && page.endsWith(".html")) {
+      const folder = page.replace(/\.html$/, "/index.html")
+      assert.ok(exists(folder), page)
+    }
+    const file = exists(page) ? page : page.replace(/\.html$/, "/index.html")
+    const html = read(file)
+    const a = switcher(html)
+    assert.ok(a, file)
+    assert.match(a!, new RegExp(`href="${href.replace(/\//g, "\\/")}"`), file)
+    assert.match(a!, /data-router-ignore/, file)
+    assert.match(a!, new RegExp(`>${label}</a>$`), file)
+    assert.deepEqual(alternates(html), [], file)
+  }
 })
 
 test("I18N-06 / serves the PT home with no language redirect", () => {

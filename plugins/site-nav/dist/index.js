@@ -16,7 +16,7 @@ export const SiteNav = (opts) => {
   const Component = ({ fileData, displayClass }) =>
     h(
       "nav",
-      { class: `site-nav ${displayClass ?? ""}`.trim() },
+      { class: `site-nav ${displayClass ?? ""}`.trim(), "aria-label": opts?.ariaLabel },
       h(
         "ul",
         null,
@@ -37,10 +37,11 @@ export const SiteNav = (opts) => {
       ),
     )
   Component.css = `
-.site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin: 0; padding: 0; }
-.site-nav a { font-family: var(--titleFont); font-size: 0.95rem; color: var(--darkgray); background: none; }
+.site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.15rem 0.7rem; margin: 0; padding: 0; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 24px; font-family: var(--titleFont); font-size: 0.9rem; color: var(--darkgray); background: none; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--secondary); }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: #C9A84C; text-underline-offset: 6px; }
+.site-nav a:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
 `
   return Component
 }
