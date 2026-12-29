@@ -5,6 +5,7 @@ description: "Os GitHub Agentic Workflows aplicam permissão mínima e saídas s
 tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7537177255781879808
+translation: posts/an-agent-in-the-repo-without-handing-over-the-keys
 ---
 
 É possível colocar um agente para trabalhar dentro de um repositório sem entregar a ele permissão irrestrita sobre o código, o histórico ou as entregas.
