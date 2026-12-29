@@ -2,18 +2,10 @@
   <rect width="1200" height="630" fill="#ffffff"/>
   <rect width="1200" height="10" fill="#111111"/>
   <!-- Identity block sits on the optical center; the domain closes the lower third. -->
-  <g transform="translate(120 214) scale(6)" shape-rendering="crispEdges">
-    <rect width="16" height="16" fill="#111111"/>
-    <rect x="1" y="3" width="6" height="2" fill="#ffffff"/>
-    <rect x="1" y="3" width="2" height="10" fill="#ffffff"/>
-    <rect x="1" y="7" width="5" height="2" fill="#ffffff"/>
-    <rect x="1" y="11" width="6" height="2" fill="#ffffff"/>
-    <rect x="8" y="3" width="5" height="2" fill="#ffffff"/>
-    <rect x="8" y="3" width="2" height="10" fill="#ffffff"/>
-    <rect x="8" y="11" width="5" height="2" fill="#ffffff"/>
-    <rect x="12" y="4" width="2" height="2" fill="#ffffff"/>
-    <rect x="13" y="5" width="2" height="6" fill="#ffffff"/>
-    <rect x="12" y="10" width="2" height="2" fill="#ffffff"/>
+  <g transform="translate(120 214) scale(1.5)">
+    <rect width="64" height="64" fill="#111111"/>
+    <path fill="#ffffff" d="M4 12h24v8H12v8h12v8H12v8h16v8H4V12z"/>
+    <path fill="#ffffff" fill-rule="evenodd" d="M32 12h14c8.8 0 14 8.2 14 20s-5.2 20-14 20H32V12zm8 8v24h5.2c4.6 0 7.6-4.8 7.6-12s-3-12-7.6-12H40z"/>
   </g>
   <text x="244" y="278" font-family="Inter" font-weight="700" font-size="72" fill="#111111">Emerson Dantas</text>
   <rect x="120" y="500" width="960" height="2" fill="#111111"/>

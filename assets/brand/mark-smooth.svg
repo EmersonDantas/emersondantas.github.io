@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ED">
+  <!-- Smooth monogram for large sizes. Same box as the 16px grid, scaled 4×. -->
+  <rect width="64" height="64" fill="#111111"/>
+  <path fill="#ffffff" d="M4 12h24v8H12v8h12v8H12v8h16v8H4V12z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M32 12h14c8.8 0 14 8.2 14 20s-5.2 20-14 20H32V12zm8 8v24h5.2c4.6 0 7.6-4.8 7.6-12s-3-12-7.6-12H40z"/>
+</svg>
