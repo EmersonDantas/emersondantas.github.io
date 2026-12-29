@@ -4,6 +4,7 @@ date: 2026-12-18
 description: "Um gráfico da Shopify no X mostra PRs disparando enquanto incidentes despencam. A cena anima quem trabalha com software — e aponta para como revisão de código por IA, rules e guardrails ajudam qualquer time a abrir essa curva."
 tags:
   - tecnologia
+translation: posts/shopifys-alligator-jaws-ai-rules-and-guardrails
 ---
 
 Encontrei no X um [gráfico da `@ShopifyEng`](https://x.com/jmwind/status/2133007274528379291) publicado por Jean-Michel Lemieux (`@jmwind`) e parei nele na hora. A curva é uma boca de jacaré bem grande, no sentido que a gente gosta de ver: o volume de pull requests dispara enquanto a taxa de incidentes graves despenca. Para quem trabalha com TI e com engenharia de software, ter um exemplo real assim é muito bom. Entregar mais rápido não precisa significar deixar o sistema mais frágil. As duas coisas podem andar juntas, e essa figura mostra a forma disso.

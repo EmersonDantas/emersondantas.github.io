@@ -228,7 +228,7 @@ test("I18N-03 pages with a counterpart show a switcher to it, outside the SPA ro
     ["sobre.html", "/en/about", "EN"],
     ["en/about.html", "/sobre", "PT"],
     ["tags/vida.html", "/en/tags/life", "EN"],
-    ["en/tags/books.html", "/tags/livros", "PT"],
+    [tagPagePath("en/", "books"), "/tags/livros", "PT"],
   ]
   for (const [page, href, label] of cases) {
     const a = switcher(read(page))
@@ -456,8 +456,8 @@ test("SEO-05 RSS is not truncated at 10 items", () => {
 })
 
 test("I18N-11 each of the four EN tag pages exists and lists only its EN posts", () => {
-  for (const tag of ["technology", "life", "philosophy", "books"]) assert.ok(exists(`en/tags/${tag}.html`), tag)
+  for (const tag of ["technology", "life", "philosophy", "books"]) assert.ok(exists(tagPagePath("en/", tag)), tag)
   assert.match(read("en/tags/technology.html"), /First test post/)
-  for (const tag of ["life", "philosophy", "books"]) assert.doesNotMatch(read(`en/tags/${tag}.html`), /First test post/, tag)
+  for (const tag of ["life", "philosophy", "books"]) assert.doesNotMatch(read(tagPagePath("en/", tag)), /First test post/, tag)
   assert.doesNotMatch(read("en/tags/technology.html"), /Primeiro post de teste/)
 })
