@@ -78,3 +78,7 @@ npm run blog:build
 ```
 
 `blog:check` aponta cada problema como `<arquivo>: <campo> <problema>`.
+
+## Identidade visual e capas
+
+Regras fixas de identidade visual ("Margem & Grifo"), geração local de capas OG (`npm run brand:cover`) e checklist visual estão em `GUIA-IDENTIDADE-AGENTE.md`.

@@ -1,5 +1,23 @@
 @use "./variables.scss" as *;
 
+// Emerson Dantas — Identidade "Margem & Grifo" (tokens semânticos)
+:root {
+  --brand-ink: #0f2236;
+  --brand-paper: #f8f7f4;
+  --brand-ochre: #b8923a;
+  --brand-ochre-dark: #7a5d18;
+  --brand-ochre-light: #d4b15f;
+  --brand-graphite: #272c33;
+  --brand-slate: #525d6a;
+  --brand-border-light: #e2dfd7;
+  --brand-steel: #afbecc;
+  --brand-night: #0b1622;
+  --brand-night-surface: #132233;
+  --brand-night-border: #24374d;
+  --brand-rule-width: 3px;
+  --uiFont: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
 // emersondantas.eti.br: single reading column, quiet header.
 .page[data-frame="full-width"] main.center {
   box-sizing: border-box;
@@ -19,14 +37,20 @@
 
   .page-title {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
     flex: 0 0 auto;
     white-space: nowrap;
+    border-left: var(--brand-rule-width) solid var(--brand-ochre);
+    padding-left: 0.55rem;
+    line-height: 1.15;
   }
 
   .site-nav {
     flex: 1 1 auto;
     min-width: 0;
+    font-family: var(--uiFont);
   }
 
   .site-nav ul {
@@ -38,6 +62,7 @@
     margin-left: auto;
     flex: 0 0 auto;
     max-width: none;
+    font-family: var(--uiFont);
   }
 
   .search > .search-button {
@@ -52,6 +77,7 @@
   .language-switcher,
   .darkmode {
     flex: 0 0 auto;
+    font-family: var(--uiFont);
   }
 
   .darkmode {
@@ -116,20 +142,49 @@
 }
 
 .article-title {
-  font-size: 2rem;
-  line-height: 1.25;
+  font-size: 2.125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+
+@media (max-width: 799px) {
+  .article-title {
+    font-size: 1.75rem;
+  }
+}
+
+article {
+  line-height: 1.7;
+
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.014em;
+  }
+
+  blockquote {
+    border-left: var(--brand-rule-width) solid var(--brand-ochre);
+    padding-left: 1rem;
+    color: var(--gray);
+  }
 }
 
 .content-meta,
 .tags {
-  font-family: var(--titleFont);
+  font-family: var(--codeFont);
+  font-size: 0.85rem;
 }
 
 a.internal {
   background: none;
   text-decoration: underline;
-  text-decoration-color: rgba(201, 168, 76, 0.6);
+  text-decoration-color: rgba(184, 146, 58, 0.55);
   text-underline-offset: 3px;
+}
+
+:root[saved-theme="dark"] a.internal {
+  text-decoration-color: rgba(212, 177, 95, 0.55);
 }
 
 // afterBody already draws its own dividers
@@ -144,11 +199,12 @@ img[src$="emerson-profile-portrait.jpg"] {
   object-fit: cover;
   object-position: center 20%;
   border-radius: 50%;
+  border: 2px solid var(--lightgray);
   margin: 0 0 1.5rem;
 }
 
 table {
-  font-family: var(--titleFont);
+  font-family: var(--uiFont);
   font-size: 0.9rem;
 
   td {

@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#ffffff"/>
-  <rect width="1200" height="10" fill="#111111"/>
-  <!-- Identity block sits on the optical center; the domain closes the lower third. -->
-  <g transform="translate(120 214) scale(1.5)">
-    <rect width="64" height="64" fill="#111111"/>
-    <path fill="#ffffff" d="M4 12h24v8H12v8h12v8H12v8h16v8H4V12z"/>
-    <path fill="#ffffff" fill-rule="evenodd" d="M32 12h14c8.8 0 14 8.2 14 20s-5.2 20-14 20H32V12zm8 8v24h5.2c4.6 0 7.6-4.8 7.6-12s-3-12-7.6-12H40z"/>
-  </g>
-  <text x="244" y="278" font-family="Inter" font-weight="700" font-size="72" fill="#111111">Emerson Dantas</text>
-  <rect x="120" y="500" width="960" height="2" fill="#111111"/>
-  <text x="120" y="548" font-family="Inter" font-weight="400" font-size="28" fill="#444444">emersondantas.eti.br</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Emerson Dantas — emersondantas.eti.br">
+  <rect width="1200" height="630" fill="#0F2236"/>
+  <rect x="80" y="68" width="5" height="494" fill="#B8923A"/>
+  <text x="124" y="132" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="34" fill="#F8F7F4">Emerson Dantas</text>
+  <text x="124" y="295" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="54" fill="#F8F7F4">Escrevo sobre o que acontece</text>
+  <text x="124" y="362" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="54" fill="#F8F7F4">entre um deploy e outro.</text>
+  <line x1="124" y1="498" x2="1120" y2="498" stroke="#AFBECC" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="124" y="544" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="18" letter-spacing="2" fill="#D4B15F">TECNOLOGIA · FILOSOFIA · LIVROS · VIDA</text>
+  <text x="1120" y="544" text-anchor="end" font-family="IBM Plex Mono, monospace" font-weight="400" font-size="18" fill="#F8F7F4">emersondantas.eti.br</text>
 </svg>
