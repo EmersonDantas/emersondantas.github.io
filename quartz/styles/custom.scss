@@ -566,8 +566,13 @@ img[src$="emerson-profile-portrait.jpg"] {
   object-fit: cover;
   object-position: center 20%;
   border-radius: 50%;
-  border: 2px solid var(--lightgray);
+  border: 2px solid var(--brand-ink);
+  filter: none;
   margin: 0 0 1.5rem;
+}
+
+:root[saved-theme="dark"] img[src$="emerson-profile-portrait.jpg"] {
+  border-color: var(--brand-paper);
 }
 
 table {

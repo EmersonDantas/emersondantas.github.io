@@ -681,6 +681,19 @@ test("BRAND-07 posts render the Margem & Grifo margin note while home and about 
   assert.doesNotMatch(read("sobre.html"), /class="margin-note"/)
 })
 
+test("BRAND-12 home and post pages emit Open Graph preview images", () => {
+  for (const rel of [
+    "index-og-image.webp",
+    "en/index-og-image.webp",
+    "posts/primeiro-post-og-image.webp",
+    "en/posts/first-post-og-image.webp",
+  ]) {
+    assert.ok(exists(rel), rel)
+  }
+  assert.match(read("index.html"), /index-og-image\.webp/)
+  assert.match(read("en/index.html"), /index-og-image\.webp/)
+})
+
 test("BRAND-08 Google Fonts requests Newsreader 400/500/600 and IBM Plex Sans for navigation", () => {
   const html = read("index.html")
   const href = html.match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/)?.[0] ?? ""

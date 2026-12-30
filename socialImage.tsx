@@ -102,6 +102,36 @@ function isPost(slug: string | undefined): boolean {
   return !!slug && /^(en\/)?posts\/.+/.test(slug)
 }
 
+/** Home PT e EN: cada idioma é um build Quartz separado, então o slug da capa é `index`. */
+export function isHomeSlug(slug: string | undefined): boolean {
+  return slug === "index" || slug === "en/index"
+}
+
+/** Primeira frase da description gerada (a abertura da home), sem o restante do parágrafo. */
+export function firstSentence(text: string): string {
+  const clean = text.trim().replace(/\s+/g, " ")
+  if (!clean) return ""
+  const match = clean.match(/^[\s\S]+?[.!?…](?=\s|$)/)
+  return (match?.[0] ?? clean).trim()
+}
+
+/**
+ * Destaque da capa: posts e demais páginas usam o título; só a home troca o título
+ * (nome do site) pela frase de abertura, para o nome aparecer uma vez, no rodapé.
+ */
+export function resolveCoverHeadline({
+  title,
+  description,
+  slug,
+}: {
+  title: string
+  description?: string
+  slug?: string
+}): string {
+  if (!isHomeSlug(slug)) return title
+  return firstSentence(description ?? "") || title
+}
+
 function baseTag(tag: string): string {
   return tag.trim().toLowerCase().split("/")[0] ?? ""
 }
@@ -205,7 +235,7 @@ function formatCoverDate(rawDate: Date | undefined, locale: string): string | nu
   })
 }
 
-export const socialImage = ({ cfg, title, fileData, fonts }: ImageProps) => {
+export const socialImage = ({ cfg, title, description, fileData, fonts }: ImageProps) => {
   // Garante que o Satori do build use exatamente Newsreader 500 + IBM Plex Mono 400/500 (F7).
   ensureBrandFonts(fonts)
 
@@ -218,7 +248,7 @@ export const socialImage = ({ cfg, title, fileData, fonts }: ImageProps) => {
     ? (fileData.frontmatter?.tags as string[])
     : []
   const editorial = resolveCoverEditorial(tags, locale)
-  const fitted = fitCoverTitle(title)
+  const fitted = fitCoverTitle(resolveCoverHeadline({ title, description, slug: fileData.slug }))
 
   const dateType = (fileData as { defaultDateType?: string }).defaultDateType ?? "created"
   const rawDate = (fileData.dates as Record<string, Date> | undefined)?.[dateType]

@@ -25,6 +25,7 @@ Guia operacional curto para aplicar a identidade visual e verbal **Direção 01 
    - **Regra de prioridade de editoria:** `tecnologia` / `technology` (mesmo combinada com outras tags) e artigos **sem tag** geram capa **escura** (`#0F2236`, texto `#F8F7F4`, kicker `#D4B15F`); `vida`, `filosofia`, `livros` / `livros/*` (e equivalentes EN, sem `tecnologia`) geram capa **clara** (`#F8F7F4`, texto `#0F2236`, kicker `#7A5D18`).
    - **Fonte única entre build e demo:** `socialImage.tsx` (Satori do build `.webp`) e `scripts/generate-cover.ts` (CLI `.png`) usam os mesmos arquivos TTF locais (`assets/brand/fonts/Newsreader-Medium.ttf`, `IBMPlexMono-Regular.ttf`, `IBMPlexMono-Medium.ttf`), com editoria, data e domínio em `IBM Plex Mono`.
    - **Títulos longos:** `fitCoverTitle` ajusta automaticamente em até 3 linhas (`54 → 48 → 42 → 38 px`) e, só se ultrapassar 3 linhas em `38 px`, corta na fronteira de palavra com `…`.
+   - **Capa da home (PT e EN):** o destaque é a primeira frase da description gerada (a abertura da home); o nome `Emerson Dantas` fica só no rodapé. Posts e demais páginas continuam com o título da página.
 6. **Estética proibida:** sem robôs, cérebros digitais, circuitos decorativos, terminais falsos, gradientes neon ou stock genérico de IA.
 7. **Preservação técnica:** nunca alterar URLs existentes, traduções (`translation:`), metadados SEO ou o bloco de Google Analytics (`G-26D6G44GQ4`) em `quartz/components/Head.tsx`.
 8. **Separação de marcas:** o **Aurum** tem identidade própria; não migrar a estética do Aurum para o blog pessoal.
