@@ -4,6 +4,7 @@ date: 2026-12-30
 description: Depois de 26 anos fazendo IDEs, a JetBrains diz que o editor está saindo do centro. Mas o motor que entende o código ficou ainda mais útil para os agentes.
 tags:
   - tecnologia
+translation: posts/will-the-code-editor-disappear-jetbrains-answers
 ---
 
 Se você programa com agentes de IA no dia a dia, já deve ter passado por um dia assim: você abre o computador, descreve a tarefa para o agente, acompanha o resultado, revisa o diff e só abre o editor de código para conferir um arquivo ou acertar três linhas. Tem gente que já passa dias inteiros sem nem abrir a IDE.
