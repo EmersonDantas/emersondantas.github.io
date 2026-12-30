@@ -218,6 +218,10 @@ plugins:
       priority: 20
 layout:
   byPageType:
+    "404":
+      template: full-width
+      exclude:
+        - article-title
     content:
       template: full-width
     folder:
