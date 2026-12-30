@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import os from "node:os"
 import path from "node:path"
 import matter from "gray-matter"
-import { fitCoverTitle, resolveCoverEditorial } from "../socialImage"
+import { firstSentence, fitCoverTitle, resolveCoverEditorial } from "../socialImage"
 
 function parseArgs(argv: string[]) {
   const opts: {
@@ -67,8 +67,17 @@ let rawDate: unknown = args.date
 
 if (args.file) {
   const raw = readFileSync(args.file, "utf8")
-  const { data } = matter(raw)
+  const { data, content } = matter(raw)
   title = title || String(data.title ?? "")
+  // Home: o título do frontmatter é o nome do site; a capa usa a frase de abertura.
+  if (!args.title && path.basename(args.file) === "index.md") {
+    const opening = firstSentence(
+      (content.trim().split(/\n\s*\n/)[0] ?? "")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/\s+/g, " "),
+    )
+    if (opening) title = opening
+  }
   if (tags.length === 0 && Array.isArray(data.tags)) {
     tags = data.tags.map(String)
   }
