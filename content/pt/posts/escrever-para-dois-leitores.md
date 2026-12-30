@@ -1,7 +1,7 @@
 ---
 title: "Escrever para dois leitores: a pessoa que abre a página e o agente que ela mandou"
 date: 2027-01-12
-description: Sites já publicam um llms.txt pensado para agentes, mas a adoção medida em 2025 ainda era pequena. O que muda quando a mesma página passa a ter dois leitores.
+description: Alguns sites já publicam um llms.txt pensado para agentes, mas publicar o arquivo não garante que alguém o leia. O que ajuda quando a mesma página passa a ter dois leitores.
 tags:
   - tecnologia
 ---
@@ -10,7 +10,7 @@ Tem um tipo novo de conteúdo aparecendo na web, e ele não foi escrito para a g
 
 Faz sentido. Quando alguém pede a um agente para usar uma biblioteca nova, ele vai atrás da documentação antes de escrever a primeira linha. E encontra uma página feita para quem olha a tela, com a informação de que precisa cercada de menus e seletores que não servem para ele.
 
-Aí a mesma página passa a ter dois leitores: o agente e a pessoa que o mandou, que depois abre a página para conferir a resposta. Uma proposta pensada para o leitor que é agente é o [llms.txt](https://llmstxt.org/), publicada por Jeremy Howard, da Answer.AI, em 3 de setembro de 2024. A ideia me parece boa e prática. Mas publicar o arquivo não garante que alguém vá lê-lo.
+Aí a mesma página passa a ter dois leitores: o agente e a pessoa que o mandou, que depois abre a página para conferir a resposta. Para esse leitor que é agente, Jeremy Howard, da Answer.AI, publicou em 3 de setembro de 2024 a proposta do [llms.txt](https://llmstxt.org/). A ideia me parece boa e prática. Mas publicar o arquivo não garante que alguém vá lê-lo.
 
 ## Um índice em Markdown
 
@@ -24,17 +24,19 @@ A proposta foi revista em agosto e em novembro de 2026, e o próprio site diz qu
 
 ## Publicar não garante leitura
 
-A pergunta que interessa é outra: quantos sites fazem isso, e quem lê?
+A pergunta que interessa é outra: quantos sites fazem isso, e quem busca o arquivo?
 
-O [capítulo de SEO do Web Almanac 2025](https://almanac.httparchive.org/en/2025/seo), publicado pelo HTTP Archive em janeiro de 2026, encontrou arquivos llms.txt válidos em 2,13% dos sites na versão desktop e em 2,10% na mobile, o que deu 324.184 arquivos entre os sites mobile. São dados de 2025, e a foto pode ter mudado, mas naquele momento a adoção era pequena.
+Em 31 de agosto de 2026, a [Common Crawl](https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive), que mantém um arquivo aberto da web, publicou uma análise do seu crawl de julho de 2026. Ela pediu o `/llms.txt` de uma amostra aleatória de sites que consegue acessar, e 11,72% devolveram um arquivo de texto. Dos 584.107 arquivos analisados, 68,27% foram gerados por template ou plugin, e só a Wix responde por 41,34%. Ou seja, boa parte dos arquivos existe porque uma plataforma ou um plugin os cria.
 
-Também tem o jeito como esses arquivos chegaram lá. Pelos comentários que alguns plugins deixam nos arquivos que geram, 39,6% dos arquivos llms.txt estavam ligados ao All in One SEO e 3,6% ao Yoast SEO, dois plugins de SEO para WordPress. Nesses casos, não dá para saber se o dono do site escolheu publicar o arquivo ou se ele veio com o plugin.
+O [capítulo de SEO do Web Almanac 2025](https://almanac.httparchive.org/en/2025/seo), do HTTP Archive, tinha encontrado arquivos llms.txt válidos em cerca de 2% dos sites. Só que as duas medições olham grupos diferentes e usam critérios diferentes, então não dá para ler os números como um antes e depois.
 
-Do outro lado, a [documentação do Google sobre os recursos de IA da Busca](https://developers.google.com/search/docs/appearance/ai-features) afirma que esse tipo de arquivo "will neither harm nor help your site's visibility or rankings in Google Search, as Google Search ignores them". Para a Busca, o arquivo não ajuda nem atrapalha.
+E publicar não mostra quem busca o arquivo. A [Ahrefs](https://ahrefs.com/blog/llmstxt-study/), empresa de SEO, analisou os registros de acesso de cerca de 38 mil domínios com llms.txt válido e viu que 97% desses arquivos não receberam nenhum pedido em maio de 2026. A própria Ahrefs lembra que buscar o arquivo não quer dizer que ele foi lido.
 
-Isso não quer dizer que ninguém lê. Na mesma página, o Google diz que tudo bem criar esses arquivos para outros serviços que os usem. E o [Lighthouse](https://developer.chrome.com/docs/lighthouse/agentic-browsing), ferramenta de auditoria do Chrome, ganhou uma categoria experimental para agentes que verifica se há um llms.txt na raiz do domínio. Se ele não existir, a [auditoria](https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt) fica como não aplicável, porque por enquanto o arquivo é opcional. E verificar se o arquivo existe ainda não mostra quem o abre.
+Do outro lado, a [documentação do Google sobre os recursos de IA da Busca](https://developers.google.com/search/docs/appearance/ai-features), atualizada em 2 de dezembro de 2026, afirma que esse tipo de arquivo "will neither harm nor help your site's visibility or rankings in Google Search, as Google Search ignores them". Para a Busca, o arquivo não ajuda nem atrapalha.
 
-E Jeremy Howard, como autor, tem interesse em que a proposta dê certo. Na página de [mudanças](https://llmstxt.org/changes.html), ele escreve que milhares de sites publicam o arquivo e que agentes de código o usam de forma confiável. A medição independente do HTTP Archive mostra que, em 2025, era uma fatia pequena da web.
+Isso não quer dizer que ninguém lê. Na mesma página, o Google diz que tudo bem criar esses arquivos para outros serviços que os usem. E o [Lighthouse](https://developer.chrome.com/docs/lighthouse/agentic-browsing), ferramenta de auditoria do Chrome, ganhou uma categoria experimental para agentes que verifica se há um llms.txt na raiz do domínio. Se ele não existir, a [auditoria](https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt) fica como não aplicável, porque por enquanto o arquivo é opcional. E verificar se o arquivo existe não mostra quem o abre.
+
+E Jeremy Howard, como autor, tem interesse em que a proposta dê certo. Na página de [mudanças](https://llmstxt.org/changes.html), ele escreve que milhares de sites publicam o arquivo e que agentes de código o usam de forma confiável. As medições independentes do HTTP Archive e da Common Crawl mostram que o arquivo ainda está em uma minoria dos sites.
 
 ## O que ajuda os dois leitores
 
@@ -50,10 +52,10 @@ Se você mantém um site, uma documentação ou um blog, isto ajuda os dois leit
 - **O mesmo conteúdo nas duas versões.** Se elas divergem, alguém sai com a informação errada.
 - **O teste com um agente.** Perguntas reais sobre o seu conteúdo, para ver se ele chega às respostas certas.
 
-Eu incentivo experimentar. É um arquivo de texto, custa pouco e o teste mostra rápido se ajuda. Só não vale tratá-lo como atalho para a busca. O ganho possível é ajudar quem chega ao seu conteúdo por meio de um agente a encontrar a informação certa.
+Eu incentivo experimentar. É um arquivo de texto, custa pouco e o teste mostra rápido se ajuda. Só não vale tratá-lo como atalho para a busca, que o Google diz ignorar. O ganho possível é ajudar quem chega ao seu conteúdo por meio de um agente a encontrar a informação certa.
 
 ## A página continua sendo para pessoas
 
 Volto ao agente que foi atrás da documentação. Ele trouxe uma resposta, e a pessoa abriu a página para conferir. Se as duas leituras contam a mesma história, o trabalho de escrever valeu para os dois.
 
-O llms.txt ainda é uma proposta, com adoção pequena em 2025 e ignorado pela Busca do Google. Mesmo assim, ele deixa uma pergunta boa para quem publica na web: se um agente vai ler isto por alguém, o texto ajuda a encontrar o que importa? Para mim, a resposta começa pelo cuidado de sempre, escrever com clareza para quem vai ler.
+O llms.txt ainda é uma proposta, presente em uma minoria dos sites em 2026 e ignorado pela Busca do Google. Mesmo assim, ele deixa uma pergunta boa para quem publica na web: se um agente vai ler isto por alguém, o texto ajuda a encontrar o que importa? Para mim, a resposta começa pelo cuidado de sempre, escrever com clareza para quem vai ler.
