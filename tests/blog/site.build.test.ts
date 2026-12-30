@@ -910,3 +910,58 @@ test("UI-05 PT and EN pages show a discrete accessible RSS link for the page lan
     assert.match(html, />RSS<\/span>/)
   }
 })
+
+test("NOTFOUND-01 the 404 page uses the site header and offers PT and EN recovery links", () => {
+  const html = read("404.html")
+  assert.match(html, /<html lang="pt"/)
+  assert.match(html, /<title>Página não encontrada<\/title>/)
+  assert.match(html, /data-frame="full-width"/)
+  assert.match(html, /data-slug="404"/)
+  const header = html.match(/<header>([\s\S]*?)<\/header>/)?.[1]
+  assert.ok(header, "404.html is missing the site header")
+  assert.match(header, /class="page-title"[^>]*><a href="\/">Emerson Dantas<\/a>/)
+  assert.match(header, /aria-label="Navegação"/)
+  for (const [label, href] of [
+    ["Início", "/"],
+    ["Tecnologia", "/tags/tecnologia"],
+    ["Vida", "/tags/vida"],
+    ["Filosofia", "/tags/filosofia"],
+    ["Livros", "/tags/livros"],
+    ["Sobre", "/sobre"],
+  ] as const) {
+    assert.ok(header.includes(`href="${href}"`) && header.includes(`>${label}</a>`), label)
+  }
+  assert.match(header, /data-quartz-plugin="search"/)
+  assert.match(header, /data-quartz-plugin="darkmode"/)
+  assert.match(html, /<h1>Página não encontrada<\/h1>/)
+  assert.match(html, /Esta página não existe ou o endereço mudou\./)
+  assert.match(html, /<a href="\/">Início<\/a>/)
+  assert.match(html, /<a href="\/tags\/">Tags<\/a>/)
+  assert.match(html, /data-open-search[^>]*>\s*Busca\s*</)
+  assert.match(html, /<h1>Page not found<\/h1>/)
+  assert.match(html, /This page does not exist, or the address has changed\./)
+  assert.match(html, /<a href="\/en\/">Home<\/a>/)
+  assert.match(html, /<a href="\/en\/tags\/">Tags<\/a>/)
+  assert.match(html, /data-open-search[^>]*>\s*Search\s*</)
+  assert.match(html, /location\.pathname/)
+  const scripts = [...allTextFiles()].filter(([file]) => file.endsWith(".js"))
+  assert.ok(
+    scripts.some(([, js]) => js.includes("data-not-found-lang") && js.includes("Page not found")),
+    "404 language switch script",
+  )
+  assert.match(
+    html,
+    /fetch\(\(location\.pathname==="\/en"\|\|location\.pathname\.startsWith\("\/en\/"\)\)\?"\/en\/static\/contentIndex\.json":"\/static\/contentIndex\.json"\)/,
+  )
+  assert.doesNotMatch(html, /Esta página é privada ou não existe/)
+  assert.doesNotMatch(html, /<h1>404<\/h1>/)
+  assert.doesNotMatch(html, /data-frame="minimal"/)
+  assert.doesNotMatch(html, /class="article-title/)
+
+  const enHtml = read("en/404.html")
+  assert.match(enHtml, /<html lang="en"/)
+  assert.match(enHtml, /<title>Page not found<\/title>/)
+  assert.match(enHtml, /data-frame="full-width"/)
+  assert.match(enHtml, /<a href="\/en\/">Home<\/a>/)
+  assert.match(enHtml, /href="\/en\/tags\/technology"/)
+})
