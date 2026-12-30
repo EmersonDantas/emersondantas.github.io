@@ -58,7 +58,10 @@ const postItems = (html: string) =>
 
 test("HOME-01 home shows tagline, link to /sobre and published posts newest first", () => {
   const html = read("index.html")
-  assert.match(html, /Escrevo sobre o que acontece entre um deploy e outro\./)
+  assert.match(
+    html,
+    /Escrevo sobre engenharia de software, IA, livros e a vida que acontece entre um deploy e outro\./,
+  )
   assert.match(html, /<a href="[^"]*sobre"[^>]*>Conheça minha trajetória<\/a>/)
   const items = postItems(html)
   assert.equal(items.length, 3)
@@ -253,7 +256,10 @@ test("I18N-01 PT is served from / and EN from /en, each with interface text in i
   assert.match(en, /aria-label="Search"/)
   assert.match(read("posts/primeiro-post.html"), /Leitura de 1 min/)
   assert.match(read("en/posts/first-post.html"), /1 min read/)
-  assert.match(en, /I write about software engineering, AI, and the life/)
+  assert.match(
+    en,
+    /I write about software engineering, AI, books, and the life that happens between one deploy and the next/,
+  )
 })
 
 const NAV_EN: [string, string][] = [
@@ -363,7 +369,10 @@ test("I18N-05 listing pages and subtags without a counterpart switch to the othe
 
 test("I18N-06 / serves the PT home with no language redirect", () => {
   const html = read("index.html")
-  assert.match(html, /Escrevo sobre o que acontece entre um deploy e outro/)
+  assert.match(
+    html,
+    /Escrevo sobre engenharia de software, IA, livros e a vida que acontece entre um deploy e outro/,
+  )
   assert.doesNotMatch(html, /http-equiv="refresh"/i)
   const inline = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)]
     .map((m) => m[1])
@@ -527,7 +536,10 @@ test("SEO-04 JSON-LD parses and describes the site and each post", () => {
   assert.equal(website.name, "Emerson Dantas")
   assert.equal(website.url, "https://emersondantas.eti.br")
   assert.equal(website.inLanguage, "pt-BR")
-  assert.match(String(website.description), /Escrevo sobre o que acontece entre um deploy e outro/)
+  assert.match(
+    String(website.description),
+    /Escrevo sobre engenharia de software, IA, livros e a vida que acontece entre um deploy e outro/,
+  )
   const sameAs = person.sameAs as string[]
   assert.equal(person.name, "Emerson Dantas")
   assert.equal(person.url, "https://emersondantas.eti.br")

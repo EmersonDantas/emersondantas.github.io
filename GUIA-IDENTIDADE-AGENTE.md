@@ -28,6 +28,19 @@ Guia operacional curto para aplicar a identidade visual e verbal **Direção 01 
 6. **Estética proibida:** sem robôs, cérebros digitais, circuitos decorativos, terminais falsos, gradientes neon ou stock genérico de IA.
 7. **Preservação técnica:** nunca alterar URLs existentes, traduções (`translation:`), metadados SEO ou o bloco de Google Analytics (`G-26D6G44GQ4`) em `quartz/components/Head.tsx`.
 8. **Separação de marcas:** o **Aurum** tem identidade própria; não migrar a estética do Aurum para o blog pessoal.
+9. **Textos de abertura e apresentação aprovados (29/12/2026):** usar exatamente os textos abaixo, sem misturar com as alternativas descartadas.
+   - **Frase de abertura do blog:**
+     - PT-BR: Escrevo sobre engenharia de software, IA, livros e a vida que acontece entre um deploy e outro.
+     - EN: I write about software engineering, AI, books, and the life that happens between one deploy and the next.
+   - **Apresentação de uma linha:**
+     - PT-BR: Engenheiro de software sênior e arquiteto de soluções; escrevo sobre tecnologia, filosofia, livros e vida.
+     - EN: Senior software engineer and solutions architect; I write about technology, philosophy, books, and life.
+   - **Bio curta:**
+     - PT-BR: Sou Emerson Dantas, engenheiro de software sênior e arquiteto de soluções, com foco em backend, arquitetura e uso prático de agentes de IA. Também pesquisei priorização de dívida técnica baseada em risco e mantenho o Aurum, meu projeto pessoal de organização financeira. Escrevo em emersondantas.eti.br sobre o que testo no código, os livros que leio, filosofia, fé e a vida fora da tela.
+     - EN: I'm Emerson Dantas, a senior software engineer and solutions architect focused on backend systems, architecture, and practical work with AI agents. I have also researched risk-based technical debt prioritization and maintain Aurum, my personal finance project. At emersondantas.eti.br, I write about what I test in code, the books I read, philosophy, faith, and life away from the screen.
+   - **Bio para eventos e palestras:**
+     - PT-BR: Emerson Dantas é engenheiro de software sênior e arquiteto de soluções, atualmente no Banco Inter (via act digital), com formação em Sistemas de Informação pela UFPB e MBA em Arquitetura de Software e Soluções. Ao longo da carreira em logística, serviços financeiros e plataformas digitais — além da pesquisa sobre priorização de dívida técnica baseada em risco e dos experimentos com agentes de IA no projeto pessoal Aurum —, desenvolveu o hábito de confrontar ideias com a prática e documentar o raciocínio por escrito. Esse mesmo olhar aparece no blog bilíngue emersondantas.eti.br, onde escreve sobre tecnologia, livros, filosofia e a vida, incluindo reflexões a partir da fé cristã.
+     - EN: Emerson Dantas is a senior software engineer and solutions architect, currently at Banco Inter (through act digital), with a degree in Information Systems from UFPB and an MBA in Software and Solutions Architecture. Across roles in logistics, financial services, and digital platforms — alongside research on risk-based technical debt prioritization and experiments with AI agents in his personal project Aurum — he built a habit of testing ideas against practice and writing out the reasoning. The same lens shapes his bilingual blog emersondantas.eti.br, where he writes about technology, books, philosophy, and life, including reflections grounded in Christian faith.
 
 ---
 
