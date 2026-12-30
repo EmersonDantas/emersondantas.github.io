@@ -12,7 +12,7 @@ let out: string | undefined
  * assets) with the fixture posts in place of the real ones, so assertions do not depend on
  * what the editorial team publishes.
  */
-function testContentRoot(base: string): string {
+export function testContentRoot(base: string): string {
   const root = path.join(base, "content")
   for (const lang of readdirSync("content")) {
     cpSync(path.join("content", lang), path.join(root, lang), {
@@ -25,13 +25,18 @@ function testContentRoot(base: string): string {
   return root
 }
 
+/** Builds a site from a content root, with the same script production uses. */
+export function buildSite(contentRoot: string, outDir: string): void {
+  const r = spawnSync("node", ["scripts/build-site.mjs", contentRoot, outDir], { encoding: "utf8" })
+  if (r.status !== 0) throw new Error(`build failed:\n${r.stdout}\n${r.stderr}`)
+}
+
 /** Builds the test site once per test process, with the same script production uses. */
 export function builtSite(): string {
   if (out) return out
   const base = mkdtempSync(path.join(tmpdir(), "blog-site-"))
   const dir = path.join(base, "public")
-  const r = spawnSync("node", ["scripts/build-site.mjs", testContentRoot(base), dir], { encoding: "utf8" })
-  if (r.status !== 0) throw new Error(`build failed:\n${r.stdout}\n${r.stderr}`)
+  buildSite(testContentRoot(base), dir)
   out = dir
   return dir
 }

@@ -3,6 +3,7 @@
 import { spawnSync } from "node:child_process"
 import { copyFileSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
+import { applyOgImageVersions } from "./og-image-version.mjs"
 
 const [contentRoot, outDir] = process.argv.slice(2)
 if (!contentRoot || !outDir) {
@@ -32,6 +33,10 @@ if (!existsSync(path.join(outDir, "en", "index.html"))) {
 // Each Quartz build only sees its own language. The canonical sitemap is the union,
 // which /robots.txt points at. /en/sitemap.xml stays the English subset.
 mergeSitemaps(outDir)
+
+// HTML and OG images are emitted in parallel, so the content hash is applied after
+// both language builds, when every generated image is already on disk.
+applyOgImageVersions(outDir)
 
 // Browsers request /favicon.ico and iOS requests /apple-touch-icon.png at the site root.
 function publishRootIcons(dir) {
