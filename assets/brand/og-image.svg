@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Emerson Dantas — emersondantas.eti.br">
   <rect width="1200" height="630" fill="#0F2236"/>
   <rect x="80" y="68" width="5" height="494" fill="#B8923A"/>
-  <text x="124" y="132" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="34" fill="#F8F7F4">Emerson Dantas</text>
-  <text x="124" y="295" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="54" fill="#F8F7F4">Escrevo sobre o que acontece</text>
-  <text x="124" y="362" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="54" fill="#F8F7F4">entre um deploy e outro.</text>
-  <line x1="124" y1="498" x2="1120" y2="498" stroke="#AFBECC" stroke-opacity="0.22" stroke-width="1"/>
-  <text x="124" y="544" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="18" letter-spacing="2" fill="#D4B15F">TECNOLOGIA · FILOSOFIA · LIVROS · VIDA</text>
-  <text x="1120" y="544" text-anchor="end" font-family="IBM Plex Mono, monospace" font-weight="400" font-size="18" fill="#F8F7F4">emersondantas.eti.br</text>
+  <rect x="133" y="76" width="3" height="26" fill="#B8923A"/>
+  <text x="146" y="96" font-family="IBM Plex Sans, sans-serif" font-weight="500" font-size="17" fill="#F8F7F4">Emerson Dantas</text>
+  <text x="124" y="214" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="52" fill="#F8F7F4">Escrevo sobre engenharia de software, IA,</text>
+  <text x="124" y="274" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="52" fill="#F8F7F4">livros e a vida que acontece entre um</text>
+  <text x="124" y="334" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="52" fill="#F8F7F4">deploy e outro.</text>
+  <text x="124" y="392" font-family="Source Serif 4, Georgia, serif" font-weight="400" font-size="24" fill="#AFBECC">Engenheiro de software sênior e arquiteto de soluções; escrevo sobre tecnologia,</text>
+  <text x="124" y="428" font-family="Source Serif 4, Georgia, serif" font-weight="400" font-size="24" fill="#AFBECC">filosofia, livros e vida.</text>
+  <line x1="124" y1="514" x2="1120" y2="514" stroke="#AFBECC" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="124" y="552" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="18" letter-spacing="2" fill="#D4B15F">TECNOLOGIA · FILOSOFIA · LIVROS · VIDA</text>
+  <text x="1120" y="552" text-anchor="end" font-family="IBM Plex Mono, monospace" font-weight="400" font-size="18" fill="#F8F7F4">emersondantas.eti.br</text>
 </svg>
