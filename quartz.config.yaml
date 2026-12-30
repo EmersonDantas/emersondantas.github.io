@@ -15,12 +15,42 @@ configuration:
     includeEmptyFiles: false
     enableSiteMap: false
     rssLimit: 1000
+  fonts:
+    title:
+      name: Newsreader
+      weights: [400, 500, 600]
+      includeItalic: false
+    header:
+      name: Newsreader
+      weights: [400, 500, 600]
+      includeItalic: false
+    body:
+      name: Source Serif 4
+      weights: [400, 600]
+      includeItalic: true
+    code:
+      name: IBM Plex Mono
+      weights: [400, 500, 600]
+      includeItalic: false
+    interface:
+      name: IBM Plex Sans
+      weights: [400, 500, 600]
+      includeItalic: false
   theme:
     typography:
-      title: Newsreader
-      header: Newsreader
-      body: Source Serif 4
-      code: IBM Plex Mono
+      title:
+        name: Newsreader
+        weights: [400, 500, 600]
+      header:
+        name: Newsreader
+        weights: [400, 500, 600]
+      body:
+        name: Source Serif 4
+        weights: [400, 600]
+        includeItalic: true
+      code:
+        name: IBM Plex Mono
+        weights: [400, 500, 600]
     colors:
       lightMode:
         light: "#F8F7F4"
@@ -31,7 +61,7 @@ configuration:
         secondary: "#0F2236"
         tertiary: "#7A5D18"
         highlight: rgba(184, 146, 58, 0.12)
-        textHighlight: rgba(184, 146, 58, 0.28)
+        textHighlight: rgba(184, 146, 58, 0.24)
       darkMode:
         light: "#0B1622"
         lightgray: "#24374D"
@@ -41,7 +71,7 @@ configuration:
         secondary: "#D4B15F"
         tertiary: "#AFBECC"
         highlight: rgba(212, 177, 95, 0.16)
-        textHighlight: rgba(212, 177, 95, 0.30)
+        textHighlight: rgba(212, 177, 95, 0.24)
 plugins:
   - source: "@quartz-community/created-modified-date"
     options:
@@ -98,6 +128,15 @@ plugins:
   - source: "@quartz-community/article-title"
     layout:
       condition: not-index
+  - source: ./plugins/margin-note
+    enabled: true
+    options:
+      label: Nota de margem
+    order: 50
+    layout:
+      position: beforeBody
+      priority: 90
+      condition: has-tags
   - source: ./plugins/site-nav
     enabled: true
     options:

@@ -657,3 +657,23 @@ test("BRAND-02 fallback OG and generated previews stay on the personal brand", (
   assert.doesNotMatch(social, /#C9A84C|#c9a84c/)
   assert.match(readFileSync("quartz/components/Head.tsx", "utf8"), /G-26D6G44GQ4/)
 })
+
+test("BRAND-07 posts render the Margem & Grifo margin note while home and about do not", () => {
+  const postPt = read("posts/primeiro-post.html")
+  assert.match(postPt, /class="margin-note"/)
+  assert.match(postPt, /Nota de margem/)
+  const postEn = read("en/posts/first-post.html")
+  assert.match(postEn, /class="margin-note"/)
+  assert.match(postEn, /Margin note/)
+  assert.doesNotMatch(read("index.html"), /class="margin-note"/)
+  assert.doesNotMatch(read("sobre.html"), /class="margin-note"/)
+})
+
+test("BRAND-08 Google Fonts requests Newsreader 400/500/600 and IBM Plex Sans for navigation", () => {
+  const html = read("index.html")
+  const href = html.match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/)?.[0] ?? ""
+  const decoded = decodeURIComponent(href.replaceAll("&amp;", "&"))
+  assert.match(decoded, /Newsreader:wght@400;500;600/)
+  assert.match(decoded, /IBM Plex Sans:wght@400;500;600/)
+  assert.match(decoded, /IBM Plex Mono:wght@400;500;600/)
+})

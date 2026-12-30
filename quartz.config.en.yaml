@@ -7,6 +7,9 @@ configuration:
 plugins:
   - source: "@quartz-community/cname"
     enabled: false
+  - source: ./plugins/margin-note
+    options:
+      label: Margin note
   - source: ./plugins/site-nav
     options:
       ariaLabel: Navigation

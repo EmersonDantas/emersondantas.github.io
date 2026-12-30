@@ -57,3 +57,10 @@ test("BRAND-05 fitCoverTitle truncates at word boundary with ellipsis when excee
     assert.ok(origWords.has(w), `word "${w}" appears truncated mid-word`)
   }
 })
+
+test("BRAND-06 resolveCoverEditorial defaults to dark cover on mixed technology tags or empty tags", () => {
+  assert.equal(resolveCoverEditorial(["tecnologia", "filosofia"], "pt-BR").tone, "dark")
+  assert.equal(resolveCoverEditorial(["books", "technology"], "en-US").tone, "dark")
+  assert.equal(resolveCoverEditorial([], "pt-BR").tone, "dark")
+  assert.equal(resolveCoverEditorial(undefined, "en-US").tone, "dark")
+})

@@ -1,11 +1,21 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import type { SocialImageOptions } from "@quartz-community/og-image"
 
 // Capa Open Graph 1200×630 — Direção 01 "Margem & Grifo" (Emerson Dantas).
 // Margens amplas protegem o conteúdo contra recortes no LinkedIn, X e celular.
+// Regra de prioridade de editoria:
+//   - Tecnologia / Technology (mesmo com outras tags) -> capa escura (#0F2236)
+//   - Ausência de tags -> capa escura (#0F2236)
+//   - Vida / Life, Filosofia / Philosophy, Livros / Books (sem Tecnologia) -> capa clara (#F8F7F4)
 type ImageProps = Parameters<NonNullable<SocialImageOptions["imageStructure"]>>[0]
 
 type Theme = {
-  typography: { body: string | { name: string }; header: string | { name: string } }
+  typography: {
+    body: string | { name: string }
+    header: string | { name: string }
+    code?: string | { name: string }
+  }
 }
 
 export type CoverTone = "dark" | "light"
@@ -48,7 +58,43 @@ const TAG_LABELS_EN: Record<string, string> = {
   books: "BOOKS",
 }
 
-function fontName(font: string | { name: string }): string {
+type SatoriFont = ImageProps["fonts"][number]
+
+let cachedBrandFonts: SatoriFont[] | null = null
+
+function loadBrandSatoriFonts(): SatoriFont[] {
+  if (cachedBrandFonts) return cachedBrandFonts
+  const fontsDir = path.resolve(process.cwd(), "assets", "brand", "fonts")
+  const specs: Array<{ file: string; name: string; weight: 400 | 500 }> = [
+    { file: "Newsreader-Medium.ttf", name: "Newsreader", weight: 500 },
+    { file: "IBMPlexMono-Regular.ttf", name: "IBM Plex Mono", weight: 400 },
+    { file: "IBMPlexMono-Medium.ttf", name: "IBM Plex Mono", weight: 500 },
+  ]
+  const loaded: SatoriFont[] = []
+  for (const s of specs) {
+    try {
+      const data = readFileSync(path.join(fontsDir, s.file))
+      loaded.push({ name: s.name, data, weight: s.weight, style: "normal" })
+    } catch {
+      // Fallback gracefully if local font file is unavailable
+    }
+  }
+  cachedBrandFonts = loaded
+  return loaded
+}
+
+function ensureBrandFonts(fonts: ImageProps["fonts"] | undefined) {
+  if (!Array.isArray(fonts)) return
+  for (const bf of loadBrandSatoriFonts()) {
+    const idx = fonts.findIndex((f) => f.name === bf.name && f.weight === bf.weight)
+    if (idx === -1) {
+      fonts.push(bf)
+    }
+  }
+}
+
+function fontName(font: string | { name: string } | undefined, fallback: string): string {
+  if (!font) return fallback
   return typeof font === "string" ? font : font.name
 }
 
@@ -70,7 +116,7 @@ export function resolveCoverEditorial(
 
   const hasTech = normalized.some((t) => TECH_TAGS.has(t))
   const hasLight = normalized.some((t) => LIGHT_TAGS.has(t))
-  // Tecnologia usa capa escura (#0F2236); vida, filosofia e livros usam capa clara (#F8F7F4).
+  // Tecnologia (ou ausência de tag) usa capa escura (#0F2236); vida, filosofia e livros usam capa clara (#F8F7F4).
   const tone: CoverTone = hasTech ? "dark" : hasLight ? "light" : "dark"
 
   const map = english ? TAG_LABELS_EN : TAG_LABELS_PT
@@ -155,14 +201,18 @@ function formatCoverDate(rawDate: Date | undefined, locale: string): string | nu
     year: "numeric",
     month: "short",
     day: "2-digit",
+    timeZone: "UTC",
   })
 }
 
-export const socialImage = ({ cfg, title, fileData }: ImageProps) => {
+export const socialImage = ({ cfg, title, fileData, fonts }: ImageProps) => {
+  // Garante que o Satori do build use exatamente Newsreader 500 + IBM Plex Mono 400/500 (F7).
+  ensureBrandFonts(fonts)
+
   const theme = cfg.theme as Theme
   const locale = cfg.locale ?? "pt-BR"
-  const headerFont = fontName(theme.typography.header)
-  const bodyFont = fontName(theme.typography.body)
+  const headerFont = fontName(theme.typography.header, "Newsreader")
+  const codeFont = fontName(theme.typography.code, "IBM Plex Mono")
   const post = isPost(fileData.slug)
   const tags = Array.isArray(fileData.frontmatter?.tags)
     ? (fileData.frontmatter?.tags as string[])
@@ -194,10 +244,10 @@ export const socialImage = ({ cfg, title, fileData }: ImageProps) => {
         height: "100%",
         backgroundColor: bg,
         padding: "66px 78px",
-        fontFamily: bodyFont,
+        fontFamily: codeFont,
       }}
     >
-      {/* Filete vertical de margem (Margem & Grifo) */}
+      {/* Filete vertical único de margem (Margem & Grifo — F8) */}
       <div
         style={{
           display: "flex",
@@ -219,7 +269,7 @@ export const socialImage = ({ cfg, title, fileData }: ImageProps) => {
           paddingLeft: "42px",
         }}
       >
-        {/* Topo: editoria + data/idioma */}
+        {/* Topo: editoria + data/idioma em IBM Plex Mono */}
         <div
           style={{
             display: "flex",
@@ -231,8 +281,9 @@ export const socialImage = ({ cfg, title, fileData }: ImageProps) => {
           <div
             style={{
               display: "flex",
+              fontFamily: codeFont,
               fontSize: 18,
-              fontWeight: 600,
+              fontWeight: 500,
               letterSpacing: "0.1em",
               color: kickerColor,
             }}
@@ -242,7 +293,9 @@ export const socialImage = ({ cfg, title, fileData }: ImageProps) => {
           <div
             style={{
               display: "flex",
-              fontSize: 18,
+              fontFamily: codeFont,
+              fontSize: 17,
+              fontWeight: 400,
               color: mutedColor,
             }}
           >
@@ -277,7 +330,7 @@ export const socialImage = ({ cfg, title, fileData }: ImageProps) => {
           ))}
         </div>
 
-        {/* Rodapé: assinatura tipográfica + domínio */}
+        {/* Rodapé: assinatura tipográfica (sem filete duplicado) + domínio em IBM Plex Mono */}
         <div
           style={{
             display: "flex",
@@ -288,32 +341,24 @@ export const socialImage = ({ cfg, title, fileData }: ImageProps) => {
             borderTop: `1px solid ${dividerColor}`,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div
-              style={{
-                display: "flex",
-                width: "4px",
-                height: "28px",
-                backgroundColor: ruleColor,
-              }}
-            />
-            <div
-              style={{
-                display: "flex",
-                fontFamily: headerFont,
-                fontSize: 28,
-                fontWeight: 500,
-                letterSpacing: "-0.012em",
-                color: titleColor,
-              }}
-            >
-              Emerson Dantas
-            </div>
+          <div
+            style={{
+              display: "flex",
+              fontFamily: headerFont,
+              fontSize: 28,
+              fontWeight: 500,
+              letterSpacing: "-0.012em",
+              color: titleColor,
+            }}
+          >
+            Emerson Dantas
           </div>
           <div
             style={{
               display: "flex",
+              fontFamily: codeFont,
               fontSize: 18,
+              fontWeight: 400,
               color: mutedColor,
             }}
           >

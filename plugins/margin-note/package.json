@@ -1,0 +1,44 @@
+{
+  "name": "margin-note",
+  "version": "1.0.0",
+  "description": "Marginalia note from article frontmatter description (Margem & Grifo)",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "margin-note",
+    "displayName": "Margin note",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "label": "Nota de margem"
+    },
+    "components": {
+      "MarginNote": {
+        "displayName": "Margin note",
+        "defaultPosition": "beforeBody",
+        "defaultPriority": 90
+      }
+    },
+    "optionSchema": {
+      "label": {
+        "type": "string"
+      }
+    }
+  }
+}

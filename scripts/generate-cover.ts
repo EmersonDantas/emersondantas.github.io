@@ -1,5 +1,6 @@
 // Gera localmente uma capa Open Graph 1200x630 no sistema "Margem & Grifo"
-// a partir do frontmatter de um artigo Markdown (ou de flags manuais).
+// a partir do frontmatter de um artigo Markdown (ou de flags manuais),
+// usando os mesmos arquivos TTF locais e regras de socialImage.tsx.
 //
 // Uso:
 //   npm run brand:cover -- content/pt/posts/<slug>.md [saida.png]
@@ -98,6 +99,11 @@ const kickerColor = isDark ? "#D4B15F" : "#7A5D18"
 const mutedColor = isDark ? "#AFBECC" : "#525D6A"
 const dividerColor = isDark ? "rgba(175, 190, 204, 0.24)" : "#E2DFD7"
 
+const fontsDir = path.resolve(process.cwd(), "assets", "brand", "fonts")
+const fontNewsreader500 = `file://${path.join(fontsDir, "Newsreader-Medium.ttf")}`
+const fontMono400 = `file://${path.join(fontsDir, "IBMPlexMono-Regular.ttf")}`
+const fontMono500 = `file://${path.join(fontsDir, "IBMPlexMono-Medium.ttf")}`
+
 const slugBase = args.file
   ? path.basename(args.file, ".md")
   : title
@@ -112,10 +118,25 @@ mkdirSync(path.dirname(outPath), { recursive: true })
 
 const html = `<!doctype html>
 <html lang="${escapeHtml(locale)}"><head><meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: 'Newsreader';
+    font-style: normal;
+    font-weight: 500;
+    src: url('${fontNewsreader500}') format('truetype');
+  }
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 400;
+    src: url('${fontMono400}') format('truetype');
+  }
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 500;
+    src: url('${fontMono500}') format('truetype');
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; background: ${bg}; }
   .canvas {
@@ -132,7 +153,7 @@ const html = `<!doctype html>
     font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500;
     letter-spacing: 0.1em; text-transform: uppercase; color: ${kickerColor};
   }
-  .meta { font-family: 'IBM Plex Mono', monospace; font-size: 17px; color: ${mutedColor}; }
+  .meta { font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 400; color: ${mutedColor}; }
   .title {
     display: flex; flex-direction: column; gap: 6px; max-width: 960px;
     font-family: 'Newsreader', Georgia, serif; font-size: ${fitted.fontSize}px; font-weight: 500;
@@ -142,13 +163,11 @@ const html = `<!doctype html>
     display: flex; justify-content: space-between; align-items: center;
     padding-top: 24px; border-top: 1px solid ${dividerColor};
   }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-rule { width: 4px; height: 28px; background: #B8923A; }
   .brand-name {
     font-family: 'Newsreader', Georgia, serif; font-size: 28px; font-weight: 500;
     letter-spacing: -0.012em; color: ${titleColor};
   }
-  .domain { font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: ${mutedColor}; }
+  .domain { font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 400; color: ${mutedColor}; }
 </style></head>
 <body>
   <div class="canvas">
@@ -162,7 +181,7 @@ const html = `<!doctype html>
         ${fitted.lines.map((l) => `<div>${escapeHtml(l)}</div>`).join("")}
       </div>
       <div class="foot">
-        <div class="brand"><div class="brand-rule"></div><span class="brand-name">Emerson Dantas</span></div>
+        <span class="brand-name">Emerson Dantas</span>
         <span class="domain">emersondantas.eti.br</span>
       </div>
     </div>
