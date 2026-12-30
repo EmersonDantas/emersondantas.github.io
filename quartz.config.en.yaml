@@ -46,3 +46,7 @@ plugins:
   - source: ./plugins/email-subscribe-link
     options:
       label: Subscribe by email
+  - source: ./plugins/rss-link
+    options:
+      label: RSS
+      ariaLabel: RSS

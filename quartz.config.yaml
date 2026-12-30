@@ -207,6 +207,15 @@ plugins:
     layout:
       position: footer
       priority: 10
+  - source: ./plugins/rss-link
+    enabled: true
+    options:
+      label: RSS
+      ariaLabel: Assine o RSS
+    order: 70
+    layout:
+      position: afterBody
+      priority: 20
 layout:
   byPageType:
     content:

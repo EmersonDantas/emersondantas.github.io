@@ -132,6 +132,14 @@ export default (() => {
         <link rel="apple-touch-icon" href={appleIconPath} sizes="180x180" />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
+        {cfg.baseUrl && (
+          <link
+            rel="alternate"
+            type="application/rss+xml"
+            title={(cfg.locale ?? "").toLowerCase().startsWith("pt") ? "Assine o RSS" : "RSS"}
+            href={`https://${cfg.baseUrl.replace(/\/$/, "")}/index.xml`}
+          />
+        )}
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
         {js

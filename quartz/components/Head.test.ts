@@ -7,13 +7,14 @@ import type { QuartzComponentProps } from "./types"
 
 const Head = HeadConstructor()
 
-function head(fileData: Record<string, unknown>): string {
+function head(fileData: Record<string, unknown>, cfg: Record<string, unknown> = {}): string {
   const props = {
     cfg: {
       pageTitle: "Site",
       baseUrl: "example.org",
       locale: "en-US",
       theme: { cdnCaching: false, typography: {} },
+      ...cfg,
     },
     fileData: { relativePath: `${fileData.slug}.md`, frontmatter: { title: "T" }, ...fileData },
     externalResources: { css: [], js: [], additionalHead: [] },
@@ -96,5 +97,32 @@ describe("Head", () => {
     assert.strictEqual(meta(head({ slug: "notes/tags/recipes" }), "og:type"), "article")
     assert.strictEqual(meta(head({ slug: "my-tags/x" }), "og:type"), "article")
     assert.strictEqual(meta(head({ slug: "a", relativePath: undefined }), "og:type"), "website")
+  })
+
+  test("RSS autodiscovery points at the feed of the page language", () => {
+    const en = head({ slug: "index" })
+    assert.match(
+      en,
+      /<link rel="alternate" type="application\/rss\+xml" title="RSS" href="https:\/\/example.org\/index.xml"\/>/,
+    )
+    const pt = head({ slug: "posts/nota" }, { locale: "pt-BR", baseUrl: "emersondantas.eti.br" })
+    assert.match(
+      pt,
+      /<link rel="alternate" type="application\/rss\+xml" title="Assine o RSS" href="https:\/\/emersondantas.eti.br\/index.xml"\/>/,
+    )
+    const enSite = head(
+      { slug: "posts/note" },
+      { locale: "en-US", baseUrl: "emersondantas.eti.br/en" },
+    )
+    assert.match(
+      enSite,
+      /<link rel="alternate" type="application\/rss\+xml" title="RSS" href="https:\/\/emersondantas.eti.br\/en\/index.xml"\/>/,
+    )
+    const notFound = head({
+      slug: "404",
+      relativePath: "404.md",
+      frontmatter: { title: "Not Found", tags: [] },
+    })
+    assert.match(notFound, /type="application\/rss\+xml"/)
   })
 })

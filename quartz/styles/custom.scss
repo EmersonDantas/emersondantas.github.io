@@ -513,6 +513,52 @@ main.center > hr {
   display: none;
 }
 
+// Discrete RSS link at the end of the reading column.
+.page-footer .site-footer {
+  box-sizing: border-box;
+  margin: 1.75rem 0 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lightgray);
+}
+
+.site-footer .rss-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 24px;
+  font-family: var(--uiFont);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.site-footer .rss-link svg {
+  flex: 0 0 auto;
+}
+
+.site-footer .rss-link:hover,
+.site-footer .rss-link:focus-visible {
+  color: var(--brand-ochre-dark);
+}
+
+.site-footer .rss-link:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+:root[saved-theme="dark"] .site-footer .rss-link:hover,
+:root[saved-theme="dark"] .site-footer .rss-link:focus-visible {
+  color: var(--brand-ochre-light);
+}
+
+@media (max-width: 799px) {
+  .page-footer .site-footer {
+    margin-top: 1.35rem;
+  }
+}
+
 // About page portrait (PT and EN)
 img[src$="emerson-profile-portrait.jpg"] {
   width: 160px;
@@ -520,8 +566,13 @@ img[src$="emerson-profile-portrait.jpg"] {
   object-fit: cover;
   object-position: center 20%;
   border-radius: 50%;
-  border: 2px solid var(--lightgray);
+  border: 2px solid var(--brand-ink);
+  filter: none;
   margin: 0 0 1.5rem;
+}
+
+:root[saved-theme="dark"] img[src$="emerson-profile-portrait.jpg"] {
+  border-color: var(--brand-paper);
 }
 
 table {

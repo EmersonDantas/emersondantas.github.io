@@ -1,0 +1,48 @@
+{
+  "name": "rss-link",
+  "version": "1.0.0",
+  "description": "Visible RSS link at the end of pages on emersondantas.eti.br",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "rss-link",
+    "displayName": "RSS link",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "label": "RSS",
+      "ariaLabel": "RSS"
+    },
+    "components": {
+      "RssLink": {
+        "displayName": "RSS link",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 20
+      }
+    },
+    "optionSchema": {
+      "label": {
+        "type": "string"
+      },
+      "ariaLabel": {
+        "type": "string"
+      }
+    }
+  }
+}

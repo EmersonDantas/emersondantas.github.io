@@ -270,14 +270,19 @@ export function generateRSSFeed(
     .join("")
 
   const rss = i18n(cfg.locale).pages.rss
-  const description = `${limit ? rss.lastFewNotes({ count: limit }) : rss.recentNotes} on ${escapeHTML(pageTitle)}`
+  const notes = limit ? rss.lastFewNotes({ count: limit }) : rss.recentNotes
+  // Quartz joins the note count to the site title with English "on". Portuguese feeds
+  // need the same phrase entirely in Portuguese.
+  const connector = (cfg.locale ?? "").toLowerCase().startsWith("pt") ? "de" : "on"
+  const description = `${notes} ${connector} ${escapeHTML(pageTitle)}`
+  const language = cfg.locale ? `\n      <language>${escapeHTML(cfg.locale)}</language>` : ""
 
   return `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
     <channel>
       <title>${escapeHTML(pageTitle)}</title>
       <link>https://${base}</link>
-      <description>${description}</description>
+      <description>${description}</description>${language}
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       ${items}
     </channel>
