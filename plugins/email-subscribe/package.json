@@ -1,0 +1,62 @@
+{
+  "name": "email-subscribe",
+  "version": "1.0.0",
+  "description": "HTML email subscription form for posts and home pages of emersondantas.eti.br",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "email-subscribe",
+    "displayName": "Email subscribe",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "title": "Receba os novos textos por e-mail",
+      "body": "Toda semana em que houver publicação nova, envio um resumo com os textos em português e em inglês.",
+      "emailLabel": "Seu e-mail",
+      "submit": "Assinar"
+    },
+    "components": {
+      "EmailSubscribe": {
+        "displayName": "Email subscribe",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 15
+      }
+    },
+    "optionSchema": {
+      "title": {
+        "type": "string"
+      },
+      "body": {
+        "type": "string"
+      },
+      "emailLabel": {
+        "type": "string"
+      },
+      "submit": {
+        "type": "string"
+      },
+      "privacy": {
+        "type": "string"
+      },
+      "username": {
+        "type": "string"
+      }
+    }
+  }
+}
