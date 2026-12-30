@@ -1,59 +1,26 @@
-// Rasterize the black-and-white brand SVGs into the static files Quartz publishes.
+// Rasterize the Margem & Grifo brand SVGs into the static files Quartz publishes.
 // Usage: node scripts/generate-brand.mjs
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 const brand = path.join(root, "assets", "brand")
-const fonts = path.join(brand, "fonts")
 const staticDir = path.join(root, "quartz", "static")
 
 mkdirSync(staticDir, { recursive: true })
 
-const fontconfig = path.join(brand, ".fonts.conf")
-writeFileSync(
-  fontconfig,
-  `<?xml version="1.0"?>
-<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
-<fontconfig>
-  <dir>${fonts}</dir>
-  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
-</fontconfig>
-`,
-)
-process.env.FONTCONFIG_FILE = fontconfig
-
 const markSvg = readFileSync(path.join(brand, "mark.svg"))
 const markSmoothSvg = readFileSync(path.join(brand, "mark-smooth.svg"))
-const ogSvg = readFileSync(path.join(brand, "og-image.svg"))
+const ogSvgPath = path.join(brand, "og-image.svg")
 
 async function rasterMark16() {
-  const raw = await sharp(markSvg, { density: 72 })
-    .resize(16, 16, { kernel: "nearest" })
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true })
-  const { data, info } = raw
-  for (let i = 0; i < data.length; i += info.channels) {
-    const white = data[i] > 127
-    data[i] = white ? 255 : 17
-    data[i + 1] = white ? 255 : 17
-    data[i + 2] = white ? 255 : 17
-    data[i + 3] = 255
-  }
-  return sharp(data, { raw: { width: 16, height: 16, channels: info.channels } })
-    .png()
-    .toBuffer()
-}
-
-async function scaleNearest(png16, size) {
-  return sharp(png16).resize(size, size, { kernel: "nearest" }).png().toBuffer()
+  return sharp(markSvg, { density: 72 }).resize(16, 16, { kernel: "nearest" }).png().toBuffer()
 }
 
 async function rasterSmooth(size) {
-  return sharp(markSmoothSvg, { density: Math.max(72, Math.round((72 * size) / 64)) })
+  return sharp(markSmoothSvg, { density: Math.max(144, Math.round((72 * size) / 64) * 2) })
     .resize(size, size)
     .png()
     .toBuffer()
@@ -88,19 +55,28 @@ function encodeIco(images) {
 }
 
 const mark16 = await rasterMark16()
+const mark32 = await rasterSmooth(32)
+const mark48 = await rasterSmooth(48)
 const icon192 = await rasterSmooth(192)
 const apple180 = await rasterSmooth(180)
-const icoImages = []
-for (const size of [16, 32, 48]) {
-  icoImages.push({ size, buffer: size === 16 ? mark16 : await scaleNearest(mark16, size) })
-}
+const icoImages = [
+  { size: 16, buffer: mark16 },
+  { size: 32, buffer: mark32 },
+  { size: 48, buffer: mark48 },
+]
 
 writeFileSync(path.join(staticDir, "icon.png"), icon192)
 writeFileSync(path.join(staticDir, "apple-touch-icon.png"), apple180)
 writeFileSync(path.join(staticDir, "favicon.ico"), encodeIco(icoImages))
 
-const og = await sharp(ogSvg, { density: 72 }).resize(1200, 630).png().toBuffer()
-writeFileSync(path.join(staticDir, "og-image.png"), og)
+const ogPngFallback = path.join(brand, "og-image.png")
+if (existsSync(ogPngFallback)) {
+  copyFileSync(ogPngFallback, path.join(staticDir, "og-image.png"))
+} else if (existsSync(ogSvgPath)) {
+  const ogSvg = readFileSync(ogSvgPath)
+  const og = await sharp(ogSvg, { density: 72 }).resize(1200, 630).png().toBuffer()
+  writeFileSync(path.join(staticDir, "og-image.png"), og)
+}
 
 console.log("wrote quartz/static/icon.png")
 console.log("wrote quartz/static/apple-touch-icon.png")

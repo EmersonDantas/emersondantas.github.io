@@ -26,7 +26,8 @@
     "blog:build": "node scripts/build-site.mjs content public",
     "blog:test": "tsx --test --test-reporter=spec tests/blog/*.test.ts",
     "blog:check": "npm run blog:validate && npm run blog:test",
-    "blog:validate": "tsx scripts/validate-content.ts content"
+    "blog:validate": "tsx scripts/validate-content.ts content",
+    "brand:cover": "tsx scripts/generate-cover.ts"
   },
   "engines": {
     "npm": ">=10.9.2",

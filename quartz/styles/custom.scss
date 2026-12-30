@@ -1,5 +1,25 @@
 @use "./variables.scss" as *;
 
+// Emerson Dantas — Identidade "Margem & Grifo" (tokens semânticos)
+:root {
+  --brand-ink: #0f2236;
+  --brand-paper: #f8f7f4;
+  --brand-paper-tint: #f2efe8;
+  --brand-ochre: #b8923a;
+  --brand-ochre-dark: #7a5d18;
+  --brand-ochre-light: #d4b15f;
+  --brand-graphite: #272c33;
+  --brand-slate: #525d6a;
+  --brand-border-light: #e2dfd7;
+  --brand-steel: #afbecc;
+  --brand-night: #0b1622;
+  --brand-night-surface: #132233;
+  --brand-night-border: #24374d;
+  --brand-rule-width: 3px;
+  --brand-reading-measure: 600px;
+  --uiFont: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
 // emersondantas.eti.br: single reading column, quiet header.
 .page[data-frame="full-width"] main.center {
   box-sizing: border-box;
@@ -8,50 +28,104 @@
   margin: 0 auto;
 }
 
+// F4: estreitar somente a coluna de leitura para ~65–72 caracteres/linha em 18 px
+.page[data-frame="full-width"] main.center > article,
+.page[data-frame="full-width"] main.center > .page-header > .popover-hint,
+.page[data-frame="full-width"] main.center > .page-footer {
+  max-width: var(--brand-reading-measure);
+}
+
+.page-header > .popover-hint {
+  position: relative;
+}
+
+// F6: cabeçalho desktop com área de proteção clara na assinatura (≥ 1x) e menu em IBM Plex Sans
 .page-header > header {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 0.4rem 0.55rem;
-  padding: 1.15rem 0 0.85rem;
+  gap: 0.4rem 0.65rem;
+  padding: 1.15rem 0 0.9rem;
   border-bottom: 1px solid var(--lightgray);
-  margin-bottom: 2rem;
+  margin-bottom: 2.15rem;
 
   .page-title {
-    margin: 0;
-    font-size: 1.05rem;
+    margin: 0 1.75rem 0 0; // área de proteção da assinatura antes do menu
+    font-family: var(--titleFont);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
     flex: 0 0 auto;
     white-space: nowrap;
+    border-left: var(--brand-rule-width) solid var(--brand-ochre);
+    padding-left: 0.6rem;
+    line-height: 1.15;
+
+    a {
+      color: var(--dark);
+      font-weight: 500;
+      text-decoration: none;
+    }
   }
 
   .site-nav {
     flex: 1 1 auto;
     min-width: 0;
+    font-family: var(--uiFont);
   }
 
   .site-nav ul {
     flex-wrap: nowrap;
-    gap: 0.1rem 0.55rem;
+    gap: 0.1rem 0.65rem;
+  }
+
+  // F3: navegação explicitamente em IBM Plex Sans (sobrescreve --titleFont do plugin site-nav)
+  .site-nav a {
+    font-family: var(--uiFont);
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--darkgray);
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    color: var(--brand-ochre-dark);
+  }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--dark);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--brand-ochre-dark);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 
   .search {
     margin-left: auto;
     flex: 0 0 auto;
     max-width: none;
+    font-family: var(--uiFont);
   }
 
   .search > .search-button {
     height: 2rem;
-    padding: 0 0.65rem 0 0;
+    padding: 0 0.45rem 0 0.15rem;
+  }
+
+  .search > .search-button > p {
+    display: none; // ícone compacto no desktop para manter a assinatura folgada em 720 px
   }
 
   .search > .search-button svg {
-    margin: 0 0.35rem;
+    margin: 0 0.3rem;
   }
 
   .language-switcher,
   .darkmode {
     flex: 0 0 auto;
+    font-family: var(--uiFont);
+    font-size: 0.85rem;
   }
 
   .darkmode {
@@ -67,6 +141,17 @@
   }
 }
 
+:root[saved-theme="dark"] .page-header > header {
+  .site-nav a:hover {
+    color: var(--brand-ochre-light);
+  }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--dark);
+    text-decoration-color: var(--brand-ochre-light);
+  }
+}
+
 // Phone: name and tools on the first row, nav in two even rows, no orphan item.
 @media (max-width: 799px) {
   .page-header > header {
@@ -77,12 +162,13 @@
       "nav nav nav nav";
     align-items: center;
     column-gap: 0.4rem;
-    row-gap: 0.35rem;
+    row-gap: 0.45rem;
     padding: 0.75rem 0 0.65rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
 
     .page-title {
       grid-area: title;
+      margin-right: 0;
     }
 
     .search {
@@ -106,7 +192,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       flex-wrap: unset;
-      gap: 0.1rem 0.4rem;
+      gap: 0.15rem 0.4rem;
     }
 
     .site-nav a {
@@ -115,21 +201,311 @@
   }
 }
 
+// F3: escala tipográfica alinhada ao Brand Book (p. 6)
 .article-title {
-  font-size: 2rem;
-  line-height: 1.25;
+  font-family: var(--headerFont);
+  font-size: 2.125rem; // 34 px desktop
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  color: var(--dark);
+  margin: 0.25rem 0 0.5rem;
+}
+
+@media (max-width: 799px) {
+  .article-title {
+    font-size: 1.75rem; // 28 px mobile
+  }
 }
 
 .content-meta,
 .tags {
-  font-family: var(--titleFont);
+  font-family: var(--codeFont);
+  font-size: 0.8125rem; // 13 px
 }
 
-a.internal {
+// F1: gesto de Margem & Grifo dentro do artigo (nota lateral no desktop -> inline no celular)
+.margin-note {
+  margin: 1.25rem 0 1.6rem;
+  padding: 0.75rem 1rem;
+  border-left: var(--brand-rule-width) solid var(--brand-ochre);
+  background-color: var(--brand-paper-tint);
+  border-radius: 0 3px 3px 0;
+
+  .margin-note-kicker {
+    margin: 0 0 0.35rem;
+    font-family: var(--codeFont);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--brand-ochre-dark);
+    line-height: 1.3;
+  }
+
+  .margin-note-body {
+    margin: 0;
+    font-family: var(--bodyFont);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--brand-graphite);
+  }
+}
+
+:root[saved-theme="dark"] .margin-note {
+  background-color: var(--brand-night-surface);
+
+  .margin-note-kicker {
+    color: var(--brand-ochre-light);
+  }
+
+  .margin-note-body {
+    color: #e6e9ed;
+  }
+}
+
+// Comentário lateral na margem direita no desktop amplo (≥ 1140 px) sem atrapalhar a leitura
+@media (min-width: 1140px) {
+  .margin-note {
+    position: absolute;
+    top: calc(100% + 1.25rem);
+    left: calc(100% + 2.25rem);
+    width: 230px;
+    margin: 0;
+    padding: 0.15rem 0 0.15rem 0.9rem;
+    background-color: transparent;
+    border-radius: 0;
+
+    .margin-note-body {
+      font-size: 0.875rem;
+      line-height: 1.52;
+      color: var(--gray);
+    }
+  }
+
+  :root[saved-theme="dark"] .margin-note {
+    background-color: transparent;
+
+    .margin-note-body {
+      color: var(--brand-steel);
+    }
+  }
+}
+
+// F3 + F4 + F1: corpo de leitura, subtítulos, citações e grifos
+article {
+  line-height: 1.7;
+
+  p,
+  li {
+    font-family: var(--bodyFont);
+    font-size: 1.125rem; // 18 px desktop
+    line-height: 1.7;
+  }
+
+  h2 {
+    font-family: var(--headerFont);
+    font-size: 1.5rem; // 24 px desktop
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin-top: 2.2rem;
+    margin-bottom: 0.75rem;
+    color: var(--dark);
+  }
+
+  h3 {
+    font-family: var(--headerFont);
+    font-size: 1.25rem; // 20 px desktop
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    margin-top: 1.75rem;
+    margin-bottom: 0.6rem;
+    color: var(--dark);
+  }
+
+  // Citação com filete vertical ocre (Margem & Grifo)
+  blockquote {
+    border-left: var(--brand-rule-width) solid var(--brand-ochre);
+    background-color: var(--brand-paper-tint);
+    padding: 0.85rem 1.15rem;
+    margin: 1.5rem 0;
+    border-radius: 0 3px 3px 0;
+    font-style: italic;
+    color: var(--brand-graphite);
+
+    p {
+      margin: 0;
+      color: inherit;
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+  }
+
+  // Grifo em destaque (marca-texto editorial sutil)
+  mark,
+  .text-highlight,
+  .grifo {
+    background-color: rgba(184, 146, 58, 0.22);
+    border-bottom: 2px solid var(--brand-ochre);
+    padding: 0.04em 0.16em;
+    border-radius: 2px;
+    color: inherit;
+  }
+
+  // Anotação inline do autor reutilizável em artigos futuros (.nota-autor)
+  .nota-autor {
+    margin: 1.5rem 0;
+    padding: 0.8rem 1rem;
+    border-left: var(--brand-rule-width) solid var(--brand-ochre);
+    background-color: var(--brand-paper-tint);
+    border-radius: 0 3px 3px 0;
+
+    .nota-autor-rotulo {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-family: var(--codeFont);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brand-ochre-dark);
+    }
+  }
+}
+
+:root[saved-theme="dark"] article {
+  blockquote {
+    background-color: var(--brand-night-surface);
+    color: #e6e9ed;
+  }
+
+  mark,
+  .text-highlight,
+  .grifo {
+    background-color: rgba(212, 177, 95, 0.22);
+    border-bottom-color: var(--brand-ochre-light);
+  }
+
+  .nota-autor {
+    background-color: var(--brand-night-surface);
+
+    .nota-autor-rotulo {
+      color: var(--brand-ochre-light);
+    }
+  }
+}
+
+@media (max-width: 799px) {
+  article {
+    p,
+    li {
+      font-size: 1.0625rem; // 17 px mobile
+      line-height: 1.68;
+    }
+
+    h2 {
+      font-size: 1.375rem; // 22 px mobile
+      margin-top: 1.9rem;
+    }
+
+    h3 {
+      font-size: 1.125rem; // 18 px mobile
+    }
+  }
+}
+
+// F5: links do tema claro claramente distintos do texto corrido (sublinhado sólido #7A5D18, 5,75:1)
+article a:not([role="anchor"]):not(:has(> img)),
+.post-description a,
+.linkedin-note a {
   background: none;
+  padding: 0;
+  color: var(--brand-ink);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(201, 168, 76, 0.6);
+  text-decoration-color: var(--brand-ochre-dark);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--brand-ochre-dark);
+    text-decoration-thickness: 2px;
+  }
+}
+
+:root[saved-theme="dark"] {
+  article a:not([role="anchor"]):not(:has(> img)),
+  .post-description a,
+  .linkedin-note a {
+    color: var(--brand-ochre-light);
+    text-decoration-color: var(--brand-ochre-light);
+
+    &:hover,
+    &:focus-visible {
+      color: #f8f7f4;
+      text-decoration-color: #f8f7f4;
+    }
+  }
+}
+
+// Home post list: metadados em mono e títulos com sublinhado sólido no hover/foco (F3 + F5)
+.post-list {
+  .post-meta {
+    font-family: var(--codeFont);
+    font-size: 0.8rem;
+  }
+
+  .post-tag {
+    color: var(--brand-ochre-dark);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-decoration-color: var(--brand-ochre-dark);
+      text-underline-offset: 3px;
+    }
+  }
+
+  .post-title {
+    font-family: var(--headerFont);
+    font-weight: 500;
+  }
+
+  .post-title a {
+    color: var(--dark);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--brand-ochre-dark);
+      text-decoration: underline;
+      text-decoration-color: var(--brand-ochre-dark);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+:root[saved-theme="dark"] .post-list {
+  .post-tag {
+    color: var(--brand-ochre-light);
+  }
+
+  .post-title a:hover,
+  .post-title a:focus-visible {
+    color: var(--brand-ochre-light);
+    text-decoration-color: var(--brand-ochre-light);
+  }
+}
+
+.linkedin-note {
+  font-family: var(--uiFont);
 }
 
 // afterBody already draws its own dividers
@@ -144,11 +520,12 @@ img[src$="emerson-profile-portrait.jpg"] {
   object-fit: cover;
   object-position: center 20%;
   border-radius: 50%;
+  border: 2px solid var(--lightgray);
   margin: 0 0 1.5rem;
 }
 
 table {
-  font-family: var(--titleFont);
+  font-family: var(--uiFont);
   font-size: 0.9rem;
 
   td {

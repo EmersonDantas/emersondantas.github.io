@@ -23,7 +23,7 @@ test("UI-04 the fonts plugin quotes Source Serif 4 so body text can use it", () 
   for (const css of fontsCss) {
     assert.match(css, /--bodyFont:\s*"Source Serif 4"/)
     assert.doesNotMatch(css, /--bodyFont:\s*Source Serif 4/)
-    assert.match(css, /--headerFont:\s*"?Inter"?/)
+    assert.match(css, /--headerFont:\s*"?Newsreader"?/)
     assert.match(css, /--codeFont:\s*"IBM Plex Mono"/)
   }
 })
@@ -58,7 +58,10 @@ const postItems = (html: string) =>
 
 test("HOME-01 home shows tagline, link to /sobre and published posts newest first", () => {
   const html = read("index.html")
-  assert.match(html, /Escrevo sobre o que acontece entre um deploy e outro\./)
+  assert.match(
+    html,
+    /Escrevo sobre engenharia de software, IA, livros e a vida que acontece entre um deploy e outro\./,
+  )
   assert.match(html, /<a href="[^"]*sobre"[^>]*>Conheça minha trajetória<\/a>/)
   const items = postItems(html)
   assert.equal(items.length, 3)
@@ -88,13 +91,26 @@ const NAV_PT: [string, string][] = [
 ]
 
 test("NAV-01 every PT page has a header with site name, six links, search and theme toggle", () => {
-  for (const [page, root] of [["index.html", "."], ["posts/primeiro-post.html", ".."], ["tags/vida.html", ".."]]) {
+  for (const [page, root] of [
+    ["index.html", "."],
+    ["posts/primeiro-post.html", ".."],
+    ["tags/vida.html", ".."],
+  ]) {
     const header = read(page).match(/<header>([\s\S]*?)<\/header>/)![1]
-    assert.match(header, new RegExp(`class="page-title"[^>]*><a href="${root.replace(/\./g, "\\.")}">Emerson Dantas</a>`), page)
+    assert.match(
+      header,
+      new RegExp(
+        `class="page-title"[^>]*><a href="${root.replace(/\./g, "\\.")}">Emerson Dantas</a>`,
+      ),
+      page,
+    )
     const links = [...header.matchAll(/<nav class="site-nav[\s\S]*?<\/nav>/g)][0][0]
     for (const [label, target] of NAV_PT) {
       const href = target === "" ? root : `${root}/${target}`
-      assert.ok(links.includes(`href="${href}"`) && links.includes(`>${label}</a>`), `${page}: ${label}`)
+      assert.ok(
+        links.includes(`href="${href}"`) && links.includes(`>${label}</a>`),
+        `${page}: ${label}`,
+      )
     }
     assert.match(header, /data-quartz-plugin="search"/, page)
     assert.match(header, /data-quartz-plugin="darkmode"/, page)
@@ -108,7 +124,8 @@ const tagPagePath = (prefix: string, tag: string) => {
 }
 
 test("NAV-02 each of the four PT tag pages exists and lists only its posts", () => {
-  for (const tag of ["tecnologia", "vida", "filosofia", "livros"]) assert.ok(exists(tagPagePath("", tag)), tag)
+  for (const tag of ["tecnologia", "vida", "filosofia", "livros"])
+    assert.ok(exists(tagPagePath("", tag)), tag)
   const tec = read(tagPagePath("", "tecnologia"))
   assert.match(tec, /Primeiro post de teste/)
   assert.doesNotMatch(tec, /Segundo post de teste/)
@@ -142,7 +159,9 @@ test("FEED-01 /index.xml lists only published PT posts", () => {
 test("POST-02 a post with linkedin shows the note at the end; a post without it does not", () => {
   const html = read("posts/primeiro-post.html")
   const article = html.indexOf("<article")
-  const note = html.search(/<p class="linkedin-note[^"]*"[^>]*><a href="https:\/\/www\.linkedin\.com\/posts\/dantasemerson_teste-activity-1"[^>]*>Publicado originalmente no LinkedIn<\/a><\/p>/)
+  const note = html.search(
+    /<p class="linkedin-note[^"]*"[^>]*><a href="https:\/\/www\.linkedin\.com\/posts\/dantasemerson_teste-activity-1"[^>]*>Publicado originalmente no LinkedIn<\/a><\/p>/,
+  )
   assert.ok(note > article && article > 0)
   assert.doesNotMatch(read("posts/segundo-post.html"), /linkedin-note/)
 })
@@ -158,44 +177,75 @@ const ROLES: [string, string, string][] = [
   ["Jan 2021 - Ago 2021", "Engenheiro de Software Júnior IV", "Phoebus Tecnologia"],
   ["Ago 2020 - Jan 2021", "Desenvolvedor Backend Java, Trainee Pleno", "Phoebus Tecnologia"],
   ["Fev 2020 - Mai 2021", "Desenvolvedor Full Stack e Líder de Equipe", "myfastsurvey.com.br"],
-  ["Dez 2019 - Ago 2020", "Desenvolvedor Full Stack, Angular e Spring", "ayty.org, laboratório de pesquisa da UFPB"],
+  [
+    "Dez 2019 - Ago 2020",
+    "Desenvolvedor Full Stack, Angular e Spring",
+    "ayty.org, laboratório de pesquisa da UFPB",
+  ],
   ["Mar 2019 - Dez 2019", "Diretor de Projetos", "Eagle Soluções Digitais, empresa júnior da UFPB"],
-  ["Dez 2018 - Mar 2019", "Desenvolvedor Full Stack", "Eagle Soluções Digitais, empresa júnior da UFPB"],
+  [
+    "Dez 2018 - Mar 2019",
+    "Desenvolvedor Full Stack",
+    "Eagle Soluções Digitais, empresa júnior da UFPB",
+  ],
   ["Dez 2018 - Dez 2019", "Desenvolvedor e Pesquisador", "Projeto Apps4Society, UFPB"],
   ["Mar 2019 - Nov 2019", "Tutor Java", "UFPB, Campus IV"],
   ["Mar 2018 - Nov 2018", "Monitor Python", "UFPB, Campus IV"],
 ]
 
-const cells = (row: string) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim())
+const cells = (row: string) =>
+  [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim())
 
 test("ABOUT-01 /sobre shows photo, first-person narrative, timeline of every position and education", () => {
   const html = read("sobre.html")
-  assert.match(html, /<img[^>]+src="\.\/assets\/emerson-profile-portrait\.jpg"[^>]*alt="Emerson Dantas"|<img[^>]+alt="Emerson Dantas"[^>]+src="\.\/assets\/emerson-profile-portrait\.jpg"/)
+  assert.match(
+    html,
+    /<img[^>]+src="\.\/assets\/emerson-profile-portrait\.jpg"[^>]*alt="Emerson Dantas"|<img[^>]+alt="Emerson Dantas"[^>]+src="\.\/assets\/emerson-profile-portrait\.jpg"/,
+  )
   assert.ok(exists("assets/emerson-profile-portrait.jpg"))
   assert.match(html, /Sou Emerson Dantas, engenheiro de software sênior e arquiteto de soluções\./)
-  const rows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => cells(m[1])).filter((c) => c.length === 3)
+  const rows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+    .map((m) => cells(m[1]))
+    .filter((c) => c.length === 3)
   assert.deepEqual(rows, ROLES)
   assert.match(html, /MBA em Arquitetura de Software e Soluções, XP Educação/)
-  assert.match(html, /Bacharelado em Sistemas de Informação, Universidade Federal da Paraíba \(UFPB\)/)
+  assert.match(
+    html,
+    /Bacharelado em Sistemas de Informação, Universidade Federal da Paraíba \(UFPB\)/,
+  )
 })
 
 test("ABOUT-02 /sobre links to the PDF, LinkedIn and GitHub", () => {
   const html = read("sobre.html")
-  assert.match(html, /<a href="\.\/download\/curriculo_emerson_ruan_dantas_silva\.pdf"[^>]*>Baixar currículo \(PDF\)<\/a>/)
-  assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/dantasemerson\/"[^>]*>LinkedIn(<svg[\s\S]*?<\/svg>)?<\/a>/)
-  assert.match(html, /<a href="https:\/\/github\.com\/emersondantas"[^>]*>GitHub(<svg[\s\S]*?<\/svg>)?<\/a>/)
+  assert.match(
+    html,
+    /<a href="\.\/download\/curriculo_emerson_ruan_dantas_silva\.pdf"[^>]*>Baixar currículo \(PDF\)<\/a>/,
+  )
+  assert.match(
+    html,
+    /<a href="https:\/\/www\.linkedin\.com\/in\/dantasemerson\/"[^>]*>LinkedIn(<svg[\s\S]*?<\/svg>)?<\/a>/,
+  )
+  assert.match(
+    html,
+    /<a href="https:\/\/github\.com\/emersondantas"[^>]*>GitHub(<svg[\s\S]*?<\/svg>)?<\/a>/,
+  )
 })
 
 test("ABOUT-03 the resume PDF is served at /download/curriculo_emerson_ruan_dantas_silva.pdf", () => {
-  const built = readFileSync(path.join(builtSite(), "download/curriculo_emerson_ruan_dantas_silva.pdf"))
+  const built = readFileSync(
+    path.join(builtSite(), "download/curriculo_emerson_ruan_dantas_silva.pdf"),
+  )
   const source = readFileSync("content/pt/download/curriculo_emerson_ruan_dantas_silva.pdf")
   assert.ok(built.length > 0 && built.equals(source))
   assert.equal(built.subarray(0, 5).toString(), "%PDF-")
 })
 
-const switcher = (html: string) => html.match(/<a class="language-switcher[^"]*"[^>]*>[^<]*<\/a>/)?.[0]
+const switcher = (html: string) =>
+  html.match(/<a class="language-switcher[^"]*"[^>]*>[^<]*<\/a>/)?.[0]
 const alternates = (html: string) =>
-  [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/?>/g)].map((m) => `${m[1]} ${m[2]}`).sort()
+  [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/?>/g)]
+    .map((m) => `${m[1]} ${m[2]}`)
+    .sort()
 
 test("I18N-01 PT is served from / and EN from /en, each with interface text in its language", () => {
   const pt = read("index.html")
@@ -206,7 +256,10 @@ test("I18N-01 PT is served from / and EN from /en, each with interface text in i
   assert.match(en, /aria-label="Search"/)
   assert.match(read("posts/primeiro-post.html"), /Leitura de 1 min/)
   assert.match(read("en/posts/first-post.html"), /1 min read/)
-  assert.match(en, /I write about software engineering, AI, and the life/)
+  assert.match(
+    en,
+    /I write about software engineering, AI, books, and the life that happens between one deploy and the next/,
+  )
 })
 
 const NAV_EN: [string, string][] = [
@@ -219,13 +272,26 @@ const NAV_EN: [string, string][] = [
 ]
 
 test("I18N-02 every EN page has a header with site name to /en, six EN links, search and theme toggle", () => {
-  for (const [page, root] of [["en/index.html", "."], ["en/posts/first-post.html", ".."], ["en/tags/life.html", ".."]]) {
+  for (const [page, root] of [
+    ["en/index.html", "."],
+    ["en/posts/first-post.html", ".."],
+    ["en/tags/life.html", ".."],
+  ]) {
     const header = read(page).match(/<header>([\s\S]*?)<\/header>/)![1]
-    assert.match(header, new RegExp(`class="page-title"[^>]*><a href="${root.replace(/\./g, "\\.")}">Emerson Dantas</a>`), page)
+    assert.match(
+      header,
+      new RegExp(
+        `class="page-title"[^>]*><a href="${root.replace(/\./g, "\\.")}">Emerson Dantas</a>`,
+      ),
+      page,
+    )
     const nav = header.match(/<nav class="site-nav[\s\S]*?<\/nav>/)![0]
     for (const [label, target] of NAV_EN) {
       const href = target === "" ? root : `${root}/${target}`
-      assert.ok(nav.includes(`href="${href}"`) && nav.includes(`>${label}</a>`), `${page}: ${label}`)
+      assert.ok(
+        nav.includes(`href="${href}"`) && nav.includes(`>${label}</a>`),
+        `${page}: ${label}`,
+      )
     }
     assert.match(header, /data-quartz-plugin="search"/, page)
     assert.match(header, /data-quartz-plugin="darkmode"/, page)
@@ -257,7 +323,10 @@ test("I18N-04 pages with a counterpart emit hreflang alternates for both languag
     "en https://emersondantas.eti.br/en/posts/first-post",
     "pt-BR https://emersondantas.eti.br/posts/primeiro-post",
   ])
-  assert.deepEqual(alternates(read("en/posts/first-post.html")), alternates(read("posts/primeiro-post.html")))
+  assert.deepEqual(
+    alternates(read("en/posts/first-post.html")),
+    alternates(read("posts/primeiro-post.html")),
+  )
   assert.deepEqual(alternates(read("index.html")), [
     "en https://emersondantas.eti.br/en/",
     "pt-BR https://emersondantas.eti.br/",
@@ -300,9 +369,14 @@ test("I18N-05 listing pages and subtags without a counterpart switch to the othe
 
 test("I18N-06 / serves the PT home with no language redirect", () => {
   const html = read("index.html")
-  assert.match(html, /Escrevo sobre o que acontece entre um deploy e outro/)
+  assert.match(
+    html,
+    /Escrevo sobre engenharia de software, IA, livros e a vida que acontece entre um deploy e outro/,
+  )
   assert.doesNotMatch(html, /http-equiv="refresh"/i)
-  const inline = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n")
+  const inline = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((m) => m[1])
+    .join("\n")
   assert.doesNotMatch(inline, /navigator\.languages?|location\.(replace|assign|href\s*=)/)
 })
 
@@ -315,7 +389,9 @@ test("I18N-08 the EN search index holds only EN pages", () => {
 })
 
 test("I18N-09 /en/index.xml lists only published EN posts", () => {
-  const links = [...read("en/index.xml").matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1])
+  const links = [...read("en/index.xml").matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map(
+    (m) => m[1],
+  )
   assert.deepEqual(links, ["https://emersondantas.eti.br/en/posts/first-post"])
 })
 
@@ -323,14 +399,33 @@ test("I18N-10 /en/about shows the about content in English", () => {
   const html = read("en/about.html")
   assert.match(html, /<img[^>]+src="\.\/assets\/emerson-profile-portrait\.jpg"/)
   assert.ok(exists("en/assets/emerson-profile-portrait.jpg"))
-  assert.match(html, /I’m Emerson Dantas, a senior software engineer and solutions architect\.|I'm Emerson Dantas, a senior software engineer and solutions architect\./)
-  const rows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => cells(m[1])).filter((c) => c.length === 3)
+  assert.match(
+    html,
+    /I’m Emerson Dantas, a senior software engineer and solutions architect\.|I'm Emerson Dantas, a senior software engineer and solutions architect\./,
+  )
+  const rows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+    .map((m) => cells(m[1]))
+    .filter((c) => c.length === 3)
   assert.equal(rows.length, 16)
-  assert.deepEqual(rows[0], ["May 2026 - present", "Senior Backend Software Engineer", "Banco Inter, through act digital"])
-  assert.deepEqual(rows[15], ["Mar 2018 - Nov 2018", "Python Teaching Assistant", "UFPB, Campus IV"])
+  assert.deepEqual(rows[0], [
+    "May 2026 - present",
+    "Senior Backend Software Engineer",
+    "Banco Inter, through act digital",
+  ])
+  assert.deepEqual(rows[15], [
+    "Mar 2018 - Nov 2018",
+    "Python Teaching Assistant",
+    "UFPB, Campus IV",
+  ])
   assert.match(html, /MBA in Software and Solutions Architecture, XP Educação/)
-  assert.match(html, /Bachelor’s degree in Information Systems|Bachelor's degree in Information Systems/)
-  assert.match(html, /<a href="https:\/\/emersondantas\.eti\.br\/download\/curriculo_emerson_ruan_dantas_silva\.pdf"[^>]*>Download resume \(PDF, Portuguese\)/)
+  assert.match(
+    html,
+    /Bachelor’s degree in Information Systems|Bachelor's degree in Information Systems/,
+  )
+  assert.match(
+    html,
+    /<a href="https:\/\/emersondantas\.eti\.br\/download\/curriculo_emerson_ruan_dantas_silva\.pdf"[^>]*>Download resume \(PDF, Portuguese\)/,
+  )
   assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/dantasemerson\/"[^>]*>LinkedIn/)
   assert.match(html, /<a href="https:\/\/github\.com\/emersondantas"[^>]*>GitHub/)
 })
@@ -350,7 +445,9 @@ const locToFile = (loc: string) => {
 }
 
 const jsonLd = (html: string) =>
-  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
+    JSON.parse(m[1]),
+  )
 
 const headingLevels = (html: string) => [...html.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]))
 
@@ -424,7 +521,9 @@ test("SEO-03 sitemap lists home, about, tags, book subtags and posts once, and e
   const en = locs(read("en/sitemap.xml"))
   assert.equal(new Set(en).size, en.length)
   assert.ok(hasPath(en, "/en") && hasPath(en, "/en/about") && hasPath(en, "/en/posts/first-post"))
-  assert.ok(en.every((loc) => new URL(loc).pathname === "/en" || new URL(loc).pathname.startsWith("/en/")))
+  assert.ok(
+    en.every((loc) => new URL(loc).pathname === "/en" || new URL(loc).pathname.startsWith("/en/")),
+  )
 })
 
 test("SEO-04 JSON-LD parses and describes the site and each post", () => {
@@ -437,7 +536,10 @@ test("SEO-04 JSON-LD parses and describes the site and each post", () => {
   assert.equal(website.name, "Emerson Dantas")
   assert.equal(website.url, "https://emersondantas.eti.br")
   assert.equal(website.inLanguage, "pt-BR")
-  assert.match(String(website.description), /Escrevo sobre o que acontece entre um deploy e outro/)
+  assert.match(
+    String(website.description),
+    /Escrevo sobre engenharia de software, IA, livros e a vida que acontece entre um deploy e outro/,
+  )
   const sameAs = person.sameAs as string[]
   assert.equal(person.name, "Emerson Dantas")
   assert.equal(person.url, "https://emersondantas.eti.br")
@@ -455,7 +557,9 @@ test("SEO-04 JSON-LD parses and describes the site and each post", () => {
 
   const about = jsonLd(read("sobre.html"))
   assert.ok(
-    (about[0] as { "@graph": { "@type": string }[] })["@graph"].some((node) => node["@type"] === "Person"),
+    (about[0] as { "@graph": { "@type": string }[] })["@graph"].some(
+      (node) => node["@type"] === "Person",
+    ),
   )
 
   const post = jsonLd(read("posts/primeiro-post.html"))[0] as Record<string, unknown>
@@ -487,19 +591,25 @@ test("SEO-05 RSS is not truncated at 10 items", () => {
   assert.doesNotMatch(en, /Last 10 notes/)
   const ptLinks = [...pt.matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1])
   const enLinks = [...en.matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1])
+  assert.deepEqual(ptLinks.map((link) => new URL(link).pathname).sort(), [
+    "/posts/licao-de-teste",
+    "/posts/primeiro-post",
+    "/posts/segundo-post",
+  ])
   assert.deepEqual(
-    ptLinks.map((link) => new URL(link).pathname).sort(),
-    ["/posts/licao-de-teste", "/posts/primeiro-post", "/posts/segundo-post"],
+    enLinks.map((link) => new URL(link).pathname),
+    ["/en/posts/first-post"],
   )
-  assert.deepEqual(enLinks.map((link) => new URL(link).pathname), ["/en/posts/first-post"])
   assert.ok(ptLinks.length > 0 && ptLinks.length < 1000)
   assert.ok(enLinks.length > 0 && enLinks.length < 1000)
 })
 
 test("I18N-11 each of the four EN tag pages exists and lists only its EN posts", () => {
-  for (const tag of ["technology", "life", "philosophy", "books"]) assert.ok(exists(tagPagePath("en/", tag)), tag)
+  for (const tag of ["technology", "life", "philosophy", "books"])
+    assert.ok(exists(tagPagePath("en/", tag)), tag)
   assert.match(read("en/tags/technology.html"), /First test post/)
-  for (const tag of ["life", "philosophy", "books"]) assert.doesNotMatch(read(tagPagePath("en/", tag)), /First test post/, tag)
+  for (const tag of ["life", "philosophy", "books"])
+    assert.doesNotMatch(read(tagPagePath("en/", tag)), /First test post/, tag)
   assert.doesNotMatch(read("en/tags/technology.html"), /Primeiro post de teste/)
 })
 
@@ -510,13 +620,37 @@ const pngSize = (rel: string) => {
 }
 
 test("BRAND-01 pages link favicon.ico, PNG icon and apple-touch-icon", () => {
-  for (const [page, root] of [["index.html", "."], ["posts/primeiro-post.html", ".."], ["en/index.html", "."], ["en/posts/first-post.html", ".."]]) {
+  for (const [page, root] of [
+    ["index.html", "."],
+    ["posts/primeiro-post.html", ".."],
+    ["en/index.html", "."],
+    ["en/posts/first-post.html", ".."],
+  ]) {
     const html = read(page)
-    assert.match(html, new RegExp(`<link rel="icon" href="${root}/favicon\\.ico" sizes="any"/>`), page)
-    assert.match(html, new RegExp(`<link rel="icon" type="image/png" href="${root}/static/icon\\.png"/>`), page)
-    assert.match(html, new RegExp(`<link rel="apple-touch-icon" href="${root}/apple-touch-icon\\.png" sizes="180x180"/>`), page)
+    assert.match(
+      html,
+      new RegExp(`<link rel="icon" href="${root}/favicon\\.ico" sizes="any"/>`),
+      page,
+    )
+    assert.match(
+      html,
+      new RegExp(`<link rel="icon" type="image/png" href="${root}/static/icon\\.png"/>`),
+      page,
+    )
+    assert.match(
+      html,
+      new RegExp(
+        `<link rel="apple-touch-icon" href="${root}/apple-touch-icon\\.png" sizes="180x180"/>`,
+      ),
+      page,
+    )
   }
-  for (const rel of ["favicon.ico", "apple-touch-icon.png", "en/favicon.ico", "en/apple-touch-icon.png"]) {
+  for (const rel of [
+    "favicon.ico",
+    "apple-touch-icon.png",
+    "en/favicon.ico",
+    "en/apple-touch-icon.png",
+  ]) {
     assert.ok(exists(rel), rel)
   }
   assert.deepEqual(pngSize("static/icon.png"), { width: 192, height: 192 })
@@ -534,4 +668,24 @@ test("BRAND-02 fallback OG and generated previews stay on the personal brand", (
   const social = readFileSync("socialImage.tsx", "utf8")
   assert.doesNotMatch(social, /#C9A84C|#c9a84c/)
   assert.match(readFileSync("quartz/components/Head.tsx", "utf8"), /G-26D6G44GQ4/)
+})
+
+test("BRAND-07 posts render the Margem & Grifo margin note while home and about do not", () => {
+  const postPt = read("posts/primeiro-post.html")
+  assert.match(postPt, /class="margin-note"/)
+  assert.match(postPt, /Nota de margem/)
+  const postEn = read("en/posts/first-post.html")
+  assert.match(postEn, /class="margin-note"/)
+  assert.match(postEn, /Margin note/)
+  assert.doesNotMatch(read("index.html"), /class="margin-note"/)
+  assert.doesNotMatch(read("sobre.html"), /class="margin-note"/)
+})
+
+test("BRAND-08 Google Fonts requests Newsreader 400/500/600 and IBM Plex Sans for navigation", () => {
+  const html = read("index.html")
+  const href = html.match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/)?.[0] ?? ""
+  const decoded = decodeURIComponent(href.replaceAll("&amp;", "&"))
+  assert.match(decoded, /Newsreader:wght@400;500;600/)
+  assert.match(decoded, /IBM Plex Sans:wght@400;500;600/)
+  assert.match(decoded, /IBM Plex Mono:wght@400;500;600/)
 })
