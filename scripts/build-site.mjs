@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process"
 import { copyFileSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { applyOgImageVersions } from "./og-image-version.mjs"
+import { writeLlmsTxt } from "./llms-txt.mjs"
 
 const [contentRoot, outDir] = process.argv.slice(2)
 if (!contentRoot || !outDir) {
@@ -37,6 +38,10 @@ mergeSitemaps(outDir)
 // HTML and OG images are emitted in parallel, so the content hash is applied after
 // both language builds, when every generated image is already on disk.
 applyOgImageVersions(outDir)
+
+// llms.txt reads the RSS and sitemap of each language, after the EN tree is in place
+// and the root sitemap is the union of both builds.
+writeLlmsTxt(outDir)
 
 // Browsers request /favicon.ico and iOS requests /apple-touch-icon.png at the site root.
 function publishRootIcons(dir) {

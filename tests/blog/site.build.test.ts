@@ -45,7 +45,14 @@ test("PUB-01 a draft is absent from pages, tag pages, search index, sitemap and 
     assert.doesNotMatch(text, /rascunho-secreto|Rascunho secreto de teste/, file)
   }
   // the draft's only tag has no published post, so no page lists it
-  for (const f of ["tags/vida.html", "static/contentIndex.json", "sitemap.xml", "index.xml"]) {
+  for (const f of [
+    "tags/vida.html",
+    "static/contentIndex.json",
+    "sitemap.xml",
+    "index.xml",
+    "llms.txt",
+    "en/llms.txt",
+  ]) {
     if (exists(f)) assert.doesNotMatch(read(f), /rascunho/i, f)
   }
   assert.ok(exists("static/contentIndex.json") && exists("sitemap.xml") && exists("index.xml"))
