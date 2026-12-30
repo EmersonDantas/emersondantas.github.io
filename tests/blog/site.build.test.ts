@@ -585,8 +585,8 @@ test("SEO-04 JSON-LD parses and describes the site and each post", () => {
 test("SEO-05 RSS is not truncated at 10 items", () => {
   const pt = read("index.xml")
   const en = read("en/index.xml")
-  assert.match(pt, /Últimas 1000 notas/)
-  assert.match(en, /Last 1000 notes/)
+  assert.match(pt, /Últimas 1000 notas de Emerson Dantas/)
+  assert.match(en, /Last 1000 notes on Emerson Dantas/)
   assert.doesNotMatch(pt, /Últimas 10 notas/)
   assert.doesNotMatch(en, /Last 10 notes/)
   const ptLinks = [...pt.matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1])
@@ -688,4 +688,82 @@ test("BRAND-08 Google Fonts requests Newsreader 400/500/600 and IBM Plex Sans fo
   assert.match(decoded, /Newsreader:wght@400;500;600/)
   assert.match(decoded, /IBM Plex Sans:wght@400;500;600/)
   assert.match(decoded, /IBM Plex Mono:wght@400;500;600/)
+})
+
+const rssAlternate = (html: string) =>
+  html.match(
+    /<link rel="alternate" type="application\/rss\+xml" title="([^"]*)" href="([^"]*)"\/?>/,
+  )
+
+test("FEED-02 PT RSS is Portuguese, lists only PT posts, and uses canonical links and dates", () => {
+  const xml = read("index.xml")
+  assert.match(xml, /<description>Últimas 1000 notas de Emerson Dantas<\/description>/)
+  assert.doesNotMatch(xml, /Últimas 1000 notas on /)
+  assert.match(xml, /<language>pt-BR<\/language>/)
+  assert.doesNotMatch(xml, /https:\/\/emersondantas\.eti\.br\/(tags\/|en\/|sobre)/)
+  assert.doesNotMatch(xml, /rascunho/)
+  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1])
+  assert.ok(items.length > 0)
+  for (const item of items) {
+    const link = item.match(/<link>([^<]*)<\/link>/)?.[1] ?? ""
+    const guid = item.match(/<guid>([^<]*)<\/guid>/)?.[1] ?? ""
+    const pubDate = item.match(/<pubDate>([^<]*)<\/pubDate>/)?.[1] ?? ""
+    assert.match(link, /^https:\/\/emersondantas\.eti\.br\/posts\/[a-z0-9-]+$/)
+    assert.equal(guid, link)
+    assert.match(pubDate, /^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/)
+  }
+})
+
+test("FEED-03 EN RSS is English, lists only EN posts, and uses canonical links and dates", () => {
+  const xml = read("en/index.xml")
+  assert.match(xml, /<description>Last 1000 notes on Emerson Dantas<\/description>/)
+  assert.match(xml, /<language>en-US<\/language>/)
+  assert.doesNotMatch(xml, /https:\/\/emersondantas\.eti\.br\/en\/(tags\/|about)/)
+  assert.doesNotMatch(xml, /https:\/\/emersondantas\.eti\.br\/posts\//)
+  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1])
+  assert.ok(items.length > 0)
+  for (const item of items) {
+    const link = item.match(/<link>([^<]*)<\/link>/)?.[1] ?? ""
+    const guid = item.match(/<guid>([^<]*)<\/guid>/)?.[1] ?? ""
+    assert.match(link, /^https:\/\/emersondantas\.eti\.br\/en\/posts\/[a-z0-9-]+$/)
+    assert.equal(guid, link)
+  }
+})
+
+test("SEO-06 every HTML page advertises the RSS feed of its language", () => {
+  const pages = [...allTextFiles()].filter(([file]) => file.endsWith(".html"))
+  assert.ok(pages.length > 0)
+  for (const [file, html] of pages) {
+    const tag = rssAlternate(html)
+    assert.ok(tag, file)
+    if (file.startsWith("en/")) {
+      assert.equal(tag[1], "RSS", file)
+      assert.equal(tag[2], "https://emersondantas.eti.br/en/index.xml", file)
+    } else {
+      assert.equal(tag[1], "Assine o RSS", file)
+      assert.equal(tag[2], "https://emersondantas.eti.br/index.xml", file)
+    }
+  }
+})
+
+test("UI-05 PT and EN pages show a discrete accessible RSS link for the page language", () => {
+  const pt = read("index.html")
+  const en = read("en/index.html")
+  const ptPost = read("posts/primeiro-post.html")
+  const enPost = read("en/posts/first-post.html")
+  for (const html of [pt, ptPost]) {
+    assert.match(
+      html,
+      /<a class="rss-link" href="https:\/\/emersondantas\.eti\.br\/index\.xml"[^>]*aria-label="Assine o RSS"[^>]*>/,
+    )
+    assert.match(html, /<svg[^>]*aria-hidden="true"/)
+    assert.match(html, />RSS<\/span>/)
+  }
+  for (const html of [en, enPost]) {
+    assert.match(
+      html,
+      /<a class="rss-link" href="https:\/\/emersondantas\.eti\.br\/en\/index\.xml"[^>]*aria-label="RSS"[^>]*>/,
+    )
+    assert.match(html, />RSS<\/span>/)
+  }
 })
