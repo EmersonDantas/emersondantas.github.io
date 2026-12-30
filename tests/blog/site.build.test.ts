@@ -850,6 +850,45 @@ test("SEO-06 every HTML page advertises the RSS feed of its language", () => {
   }
 })
 
+const metaContent = (html: string, attr: "name" | "property", key: string) =>
+  html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1]
+
+const listingDescriptions: [string, string][] = [
+  ["tags/tecnologia.html", "Textos de Emerson Dantas com a tag Tecnologia."],
+  ["tags/index.html", "Todas as tags dos textos de Emerson Dantas."],
+  ["posts/index.html", "Todos os textos publicados por Emerson Dantas."],
+  ["en/tags/index.html", "All tags on posts by Emerson Dantas."],
+  ["en/posts/index.html", "All posts published by Emerson Dantas."],
+  ["en/tags/technology.html", "Posts by Emerson Dantas tagged Technology."],
+  [tagPagePath("", "livros"), "Textos de Emerson Dantas com a tag Livros."],
+  [
+    "tags/livros/licoes-sobre-a-brevidade-da-vida.html",
+    "Textos de Emerson Dantas com a tag livros/licoes-sobre-a-brevidade-da-vida.",
+  ],
+]
+
+test("SEO-07 tag pages and listing indexes get a generated meta description", () => {
+  for (const [page, description] of listingDescriptions) {
+    const html = read(page)
+    assert.equal(metaContent(html, "name", "description"), description, page)
+    assert.equal(metaContent(html, "property", "og:description"), description, page)
+    assert.equal(metaContent(html, "name", "twitter:description"), description, page)
+    assert.doesNotMatch(html, /Sem descrição|No description provided/, page)
+  }
+})
+
+test("SEO-08 pages that already have a description keep it", () => {
+  assert.equal(
+    metaContent(read("posts/primeiro-post.html"), "name", "description"),
+    "Resumo do primeiro post de teste.",
+  )
+  assert.match(
+    metaContent(read("index.html"), "name", "description") ?? "",
+    /Escrevo sobre engenharia de software/,
+  )
+  assert.match(metaContent(read("en/index.html"), "name", "description") ?? "", /software engineering/)
+})
+
 test("UI-05 PT and EN pages show a discrete accessible RSS link for the page language", () => {
   const pt = read("index.html")
   const en = read("en/index.html")
