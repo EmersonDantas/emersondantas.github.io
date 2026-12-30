@@ -36,3 +36,7 @@ plugins:
       tagMap: { technology: tecnologia, life: vida, philosophy: filosofia, books: livros }
       label: PT
       ariaLabel: Ler em português
+  - source: ./plugins/rss-link
+    options:
+      label: RSS
+      ariaLabel: RSS
