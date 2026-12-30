@@ -79,6 +79,19 @@ npm run blog:build
 
 `blog:check` aponta cada problema como `<arquivo>: <campo> <problema>`.
 
+O build gera `/llms.txt` (português) e `/en/llms.txt` (inglês) a partir do RSS e do sitemap. Um post novo entra nesses arquivos no mesmo merge que o publica.
+
+## Depois do deploy
+
+O GitHub Pages serve `.txt` como `text/plain`. Hoje `/robots.txt` responde `content-type: text/plain; charset=utf-8`. Depois do merge na `master`, confira:
+
+```bash
+curl -sI https://emersondantas.eti.br/llms.txt
+curl -sI https://emersondantas.eti.br/en/llms.txt
+```
+
+A resposta deve trazer `HTTP/2 200` e `content-type: text/plain` (com ou sem `charset=utf-8`). O corpo de `/llms.txt` lista os posts publicados em português; `/en/llms.txt` lista os publicados em inglês.
+
 ## Identidade visual e capas
 
 Regras fixas de identidade visual ("Margem & Grifo"), geração local de capas OG (`npm run brand:cover`) e checklist visual estão em `GUIA-IDENTIDADE-AGENTE.md`.
