@@ -83,9 +83,21 @@ test("LLMS-03 rendered llms.txt follows the spec order and approved opening line
   assert.ok(pt.indexOf(`> ${OPENING.pt}`) < pt.indexOf("## Posts"))
   assert.ok(pt.indexOf("## Posts") < pt.indexOf("## Sobre"))
   assert.ok(pt.indexOf("## Sobre") < pt.indexOf("## RSS"))
+  assert.ok(pt.indexOf("## RSS") < pt.indexOf("## Outros idiomas"))
+  assert.match(
+    pt,
+    /^- \[llms\.txt em inglês\]\(https:\/\/emersondantas\.eti\.br\/en\/llms\.txt\): /m,
+  )
+  assert.doesNotMatch(pt, /^## Optional$/m)
 
   const en = renderLlmsTxt({ lang: "en", posts: [], includeAbout: true })
   assert.match(en, new RegExp(`^> ${OPENING.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "m"))
   assert.match(en, /^- \[About\]\(https:\/\/emersondantas\.eti\.br\/en\/about\): /m)
   assert.match(en, /^- \[RSS\]\(https:\/\/emersondantas\.eti\.br\/en\/index\.xml\): /m)
+  assert.match(en, /^## Other languages$/m)
+  assert.match(
+    en,
+    /^- \[llms\.txt in Portuguese\]\(https:\/\/emersondantas\.eti\.br\/llms\.txt\): /m,
+  )
+  assert.doesNotMatch(en, /^## Optional$/m)
 })

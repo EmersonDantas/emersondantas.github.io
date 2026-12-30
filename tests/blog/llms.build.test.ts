@@ -67,6 +67,11 @@ test("LLMS-05 /llms.txt follows the spec and lists every published PT post from 
     sectionLinks(text, "RSS").map((item) => item.url),
     ["https://emersondantas.eti.br/index.xml"],
   )
+  assert.deepEqual(
+    sectionLinks(text, "Outros idiomas").map((item) => item.url),
+    ["https://emersondantas.eti.br/en/llms.txt"],
+  )
+  assert.doesNotMatch(text, /^## Optional$/m)
 })
 
 test("LLMS-06 /en/llms.txt follows the spec and lists every published EN post from the RSS feed", () => {
@@ -85,6 +90,11 @@ test("LLMS-06 /en/llms.txt follows the spec and lists every published EN post fr
     sectionLinks(text, "RSS").map((item) => item.url),
     ["https://emersondantas.eti.br/en/index.xml"],
   )
+  assert.deepEqual(
+    sectionLinks(text, "Other languages").map((item) => item.url),
+    ["https://emersondantas.eti.br/llms.txt"],
+  )
+  assert.doesNotMatch(text, /^## Optional$/m)
 })
 
 test("LLMS-07 drafts never appear in either llms.txt", () => {
