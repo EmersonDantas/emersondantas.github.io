@@ -36,3 +36,13 @@ plugins:
       tagMap: { technology: tecnologia, life: vida, philosophy: filosofia, books: livros }
       label: PT
       ariaLabel: Ler em português
+  - source: ./plugins/email-subscribe
+    options:
+      title: Get new posts by email
+      body: Every week there's something new, I send a roundup of posts in Portuguese and English.
+      emailLabel: Your email
+      submit: Subscribe
+      privacy: You'll get an email to confirm your subscription. Emails are sent through Buttondown, and you can unsubscribe at any time from any email. To access or delete your data, reply to any of these emails.
+  - source: ./plugins/email-subscribe-link
+    options:
+      label: Subscribe by email

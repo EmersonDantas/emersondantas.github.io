@@ -1,0 +1,47 @@
+{
+  "name": "email-subscribe-link",
+  "version": "1.0.0",
+  "description": "Discrete footer link to the Buttondown subscribe page",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "email-subscribe-link",
+    "displayName": "Email subscribe link",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "label": "Assinar por e-mail"
+    },
+    "components": {
+      "EmailSubscribeLink": {
+        "displayName": "Email subscribe link",
+        "defaultPosition": "footer",
+        "defaultPriority": 10
+      }
+    },
+    "optionSchema": {
+      "label": {
+        "type": "string"
+      },
+      "username": {
+        "type": "string"
+      }
+    }
+  }
+}

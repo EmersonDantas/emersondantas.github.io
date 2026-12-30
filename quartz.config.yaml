@@ -185,6 +185,28 @@ plugins:
     layout:
       position: header
       priority: 85
+  # Formulário HTML do Buttondown, só nas homes e nos posts. O usuário fica em
+  # plugins/email-subscribe/dist/buttondown.js (BUTTONDOWN_USERNAME = emersondantas).
+  - source: ./plugins/email-subscribe
+    enabled: true
+    options:
+      title: Receba os novos textos por e-mail
+      body: Toda semana em que houver publicação nova, envio um resumo com os textos em português e em inglês.
+      emailLabel: Seu e-mail
+      submit: Assinar
+      privacy: Você vai receber um e-mail para confirmar a assinatura. Os envios são feitos pelo Buttondown, e você pode cancelar a qualquer momento em cada e-mail. Para ter acesso aos seus dados ou pedir a exclusão, responda a qualquer um desses e-mails.
+    order: 50
+    layout:
+      position: afterBody
+      priority: 15
+  - source: ./plugins/email-subscribe-link
+    enabled: true
+    options:
+      label: Assinar por e-mail
+    order: 50
+    layout:
+      position: footer
+      priority: 10
 layout:
   byPageType:
     content:
