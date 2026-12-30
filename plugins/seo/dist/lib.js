@@ -30,7 +30,75 @@ function cleanText(value) {
   return trimmed === "" ? undefined : trimmed
 }
 
-function descriptionOf(fileData) {
+function descriptionOf(fileData, locale) {
+  const frontmatter = fileData.frontmatter ?? {}
+  return (
+    cleanText(frontmatter.socialDescription) ??
+    cleanText(frontmatter.description) ??
+    cleanText(fileData.description) ??
+    listingDescription(fileData, locale)
+  )
+}
+
+/** Public path of a listing: `tags/index` → `tags`, `posts/index` → `posts`. */
+export function listingSlug(slug) {
+  if (typeof slug !== "string" || slug === "") return ""
+  return slug.endsWith("/index") ? slug.slice(0, -"/index".length) : slug
+}
+
+const LISTING_COPY = {
+  pt: {
+    tag: (name) => `Textos de Emerson Dantas com a tag ${name}.`,
+    tagsIndex: "Todas as tags dos textos de Emerson Dantas.",
+    postsIndex: "Todos os textos publicados por Emerson Dantas.",
+  },
+  en: {
+    tag: (name) => `Posts by Emerson Dantas tagged ${name}.`,
+    tagsIndex: "All tags on posts by Emerson Dantas.",
+    postsIndex: "All posts published by Emerson Dantas.",
+  },
+}
+
+function listingCopy(locale) {
+  return String(locale ?? "")
+    .toLowerCase()
+    .startsWith("en")
+    ? LISTING_COPY.en
+    : LISTING_COPY.pt
+}
+
+function tagDisplayName(fileData, slug) {
+  const title = cleanText(fileData.frontmatter?.title)
+  if (title) return title
+  return slug.slice("tags/".length)
+}
+
+/**
+ * Fallback description for tag pages and the /tags and /posts indexes.
+ * A page that already has its own description is left alone by the caller.
+ */
+export function listingDescription(fileData, locale) {
+  const slug = listingSlug(fileData?.slug)
+  const copy = listingCopy(locale)
+  if (slug === "tags") return copy.tagsIndex
+  if (slug === "posts") return copy.postsIndex
+  if (slug.startsWith("tags/") && slug !== "tags") return copy.tag(tagDisplayName(fileData, slug))
+  return undefined
+}
+
+/**
+ * Give tag and listing pages a generated description when they have none.
+ * Writes `frontmatter.description` so Head, JSON-LD and OG tags share one value,
+ * without putting that sentence into the visible listing body (`fileData.description`).
+ */
+export function applyListingDescription(fileData, locale) {
+  if (!fileData || ownDescription(fileData)) return
+  const generated = listingDescription(fileData, locale)
+  if (!generated) return
+  fileData.frontmatter = { ...(fileData.frontmatter ?? {}), description: generated }
+}
+
+function ownDescription(fileData) {
   const frontmatter = fileData.frontmatter ?? {}
   return (
     cleanText(frontmatter.socialDescription) ??
@@ -69,7 +137,7 @@ export function structuredData({ fileData, cfg, opts }) {
   const sameAs = sameAsOf(opts)
   const slug = fileData.slug
   const inLanguage = cfg?.locale
-  const description = descriptionOf(fileData)
+  const description = descriptionOf(fileData, inLanguage)
 
   if (isPostSlug(slug)) {
     const url = pageUrl(cfg.baseUrl, slug)

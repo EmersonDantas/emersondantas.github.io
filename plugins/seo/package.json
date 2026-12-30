@@ -1,7 +1,7 @@
 {
   "name": "seo",
   "version": "1.0.0",
-  "description": "robots.txt, sitemap, JSON-LD and the site-name heading for emersondantas.eti.br",
+  "description": "robots.txt, sitemap, JSON-LD, listing descriptions and the site-name heading for emersondantas.eti.br",
   "type": "module",
   "private": true,
   "exports": {

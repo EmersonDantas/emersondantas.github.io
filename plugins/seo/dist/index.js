@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { h } from "preact"
 import {
+  applyListingDescription,
   collectSitemapEntries,
   isRootSite,
   jsonLdScript,
@@ -24,6 +25,18 @@ async function writeOut(dir, name, content) {
 export const plugin = (opts) => ({
   name: "Seo",
   htmlPlugins: () => [],
+  // Tag stubs and virtual listing pages never get a usable description from Quartz.
+  // Fill frontmatter before Head renders so meta, OG and Twitter stay in sync.
+  renderTransforms(ctx) {
+    const locale = ctx?.cfg?.configuration?.locale
+    return {
+      before: [
+        (_tree, _slug, componentData) => {
+          applyListingDescription(componentData?.fileData, locale)
+        },
+      ],
+    }
+  },
   externalResources(ctx) {
     if (!ctx || headRegistered.has(ctx)) return {}
     headRegistered.add(ctx)
