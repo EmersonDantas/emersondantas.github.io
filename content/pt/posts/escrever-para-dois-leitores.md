@@ -52,7 +52,7 @@ Se você mantém um site, uma documentação ou um blog, isto ajuda os dois leit
 - **O mesmo conteúdo nas duas versões.** Se elas divergem, alguém sai com a informação errada.
 - **O teste com um agente.** Perguntas reais sobre o seu conteúdo, para ver se ele chega às respostas certas.
 
-Eu incentivo experimentar. Vejo cada vez mais gente usando agentes de IA para procurar coisas e acessar sites, e, como o arquivo ainda está em uma minoria dos sites, vejo aí uma chance de se destacar. É um arquivo de texto, custa pouco e o teste mostra rápido se ajuda. Só não vale tratá-lo como atalho para a busca: o Google diz que ignora esse arquivo. O ganho possível é ajudar quem chega ao seu conteúdo por meio de um agente a encontrar a informação certa.
+Eu incentivo experimentar. Nos EUA, 42% dos adultos dizem usar chatbots de IA para buscar informação, o uso mais comum, segundo o [Pew Research Center](https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/). É gente buscando com IA, não assistentes lendo llms.txt, mas, como o arquivo ainda está em uma minoria dos sites, eu vejo aí uma chance de se destacar. É um arquivo de texto, custa pouco e o teste mostra rápido se ajuda. Só não vale tratá-lo como atalho para a busca: o Google diz que ignora esse arquivo. O ganho possível é ajudar quem chega ao seu conteúdo por meio de um agente a encontrar a informação certa.
 
 ## A página continua sendo para pessoas
 
