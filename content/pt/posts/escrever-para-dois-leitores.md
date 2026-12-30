@@ -20,9 +20,9 @@ O llms.txt é um arquivo de texto em Markdown, publicado em `/llms.txt` na raiz 
 
 *Exemplo da estrutura de um llms.txt na versão anterior da proposta, publicado em [llmstxt.org](https://llmstxt.org/) sob a licença [Apache 2.0](https://github.com/answerdotai/llms-txt/blob/main/LICENSE). A seção "Optional" que aparece na imagem foi removida na v2.1, de novembro de 2026.*
 
-Revista em agosto e em novembro de 2026, a proposta diz que o uso mais forte está na documentação de software, onde agentes de código o seguem para achar referências de API e tutoriais.
+Revista em agosto e em novembro de 2026, a proposta diz que o uso mais forte está na documentação de software, onde agentes de código seguem o arquivo para achar referências de API e tutoriais.
 
-## Publicar não garante leitura
+## Quem publica e quem busca
 
 A pergunta que interessa é outra: quantos sites fazem isso, e quem busca o arquivo?
 
@@ -52,10 +52,10 @@ Para quem mantém um site, uma documentação ou um blog, isto ajuda:
 - **O mesmo conteúdo nas duas versões.** Se elas divergem, alguém sai com a informação errada.
 - **O teste com um agente.** Perguntas reais sobre o seu conteúdo, para ver se ele chega às respostas certas.
 
-Eu incentivo experimentar. Nos EUA, 42% dos adultos dizem usar chatbots de IA para buscar informação, o uso mais comum, segundo uma pesquisa do [Pew Research Center](https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/) feita em fevereiro de 2026. É gente buscando com IA, não assistentes lendo llms.txt, mas, como o arquivo ainda está em uma minoria dos sites, eu vejo aí uma chance de se destacar. É um arquivo de texto, custa pouco e o teste mostra rápido se ajuda. Só não vale tratá-lo como atalho para a busca: o Google diz que ignora esse arquivo. O ganho possível é ajudar quem chega ao seu conteúdo por meio de um agente a encontrar a informação certa.
+Eu incentivo experimentar. Nos EUA, 42% dos adultos dizem usar chatbots de IA para buscar informação, o uso mais comum, segundo uma pesquisa do [Pew Research Center](https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/) feita em fevereiro de 2026. É gente buscando com IA, não assistentes lendo llms.txt, mas, como o arquivo ainda está em uma minoria dos sites, eu vejo aí uma chance de se destacar. É um arquivo de texto, custa pouco e o teste mostra rápido se ajuda. O ganho possível é ajudar quem chega ao seu conteúdo por meio de um agente a encontrar a informação certa.
 
 ## A página continua sendo para pessoas
 
 Volto ao agente que foi atrás da documentação. Ele trouxe uma resposta, e a pessoa abriu a página para conferir. Se as duas leituras contam a mesma história, o trabalho de escrever valeu para os dois.
 
-O llms.txt ainda está em uma minoria dos sites e fica de fora da Busca do Google. Mesmo assim, ele abre um caminho e deixa uma pergunta boa para quem publica na web: se um agente vai ler isto por alguém, o texto ajuda a encontrar o que importa? Para mim, quem responder bem a essa pergunta agora, escrevendo com clareza para os dois leitores, tem mais chance de se destacar.
+O llms.txt ainda está em uma minoria dos sites. Para mim, ele abre um caminho e deixa uma pergunta boa para quem publica na web: se um agente vai ler isto por alguém, o texto ajuda a encontrar o que importa? Quem responder bem a essa pergunta agora, escrevendo com clareza para os dois leitores, tem mais chance de se destacar.
