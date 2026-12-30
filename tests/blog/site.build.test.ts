@@ -850,6 +850,45 @@ test("SEO-06 every HTML page advertises the RSS feed of its language", () => {
   }
 })
 
+const metaContent = (html: string, attr: "name" | "property", key: string) =>
+  html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1]
+
+const listingDescriptions: [string, string][] = [
+  ["tags/tecnologia.html", "Textos de Emerson Dantas com a tag Tecnologia."],
+  ["tags/index.html", "Todas as tags dos textos de Emerson Dantas."],
+  ["posts/index.html", "Todos os textos publicados por Emerson Dantas."],
+  ["en/tags/index.html", "All tags on posts by Emerson Dantas."],
+  ["en/posts/index.html", "All posts published by Emerson Dantas."],
+  ["en/tags/technology.html", "Posts by Emerson Dantas tagged Technology."],
+  [tagPagePath("", "livros"), "Textos de Emerson Dantas com a tag Livros."],
+  [
+    "tags/livros/licoes-sobre-a-brevidade-da-vida.html",
+    "Textos de Emerson Dantas com a tag livros/licoes-sobre-a-brevidade-da-vida.",
+  ],
+]
+
+test("SEO-07 tag pages and listing indexes get a generated meta description", () => {
+  for (const [page, description] of listingDescriptions) {
+    const html = read(page)
+    assert.equal(metaContent(html, "name", "description"), description, page)
+    assert.equal(metaContent(html, "property", "og:description"), description, page)
+    assert.equal(metaContent(html, "name", "twitter:description"), description, page)
+    assert.doesNotMatch(html, /Sem descrição|No description provided/, page)
+  }
+})
+
+test("SEO-08 pages that already have a description keep it", () => {
+  assert.equal(
+    metaContent(read("posts/primeiro-post.html"), "name", "description"),
+    "Resumo do primeiro post de teste.",
+  )
+  assert.match(
+    metaContent(read("index.html"), "name", "description") ?? "",
+    /Escrevo sobre engenharia de software/,
+  )
+  assert.match(metaContent(read("en/index.html"), "name", "description") ?? "", /software engineering/)
+})
+
 test("UI-05 PT and EN pages show a discrete accessible RSS link for the page language", () => {
   const pt = read("index.html")
   const en = read("en/index.html")
@@ -870,4 +909,59 @@ test("UI-05 PT and EN pages show a discrete accessible RSS link for the page lan
     )
     assert.match(html, />RSS<\/span>/)
   }
+})
+
+test("NOTFOUND-01 the 404 page uses the site header and offers PT and EN recovery links", () => {
+  const html = read("404.html")
+  assert.match(html, /<html lang="pt"/)
+  assert.match(html, /<title>Página não encontrada<\/title>/)
+  assert.match(html, /data-frame="full-width"/)
+  assert.match(html, /data-slug="404"/)
+  const header = html.match(/<header>([\s\S]*?)<\/header>/)?.[1]
+  assert.ok(header, "404.html is missing the site header")
+  assert.match(header, /class="page-title"[^>]*><a href="\/">Emerson Dantas<\/a>/)
+  assert.match(header, /aria-label="Navegação"/)
+  for (const [label, href] of [
+    ["Início", "/"],
+    ["Tecnologia", "/tags/tecnologia"],
+    ["Vida", "/tags/vida"],
+    ["Filosofia", "/tags/filosofia"],
+    ["Livros", "/tags/livros"],
+    ["Sobre", "/sobre"],
+  ] as const) {
+    assert.ok(header.includes(`href="${href}"`) && header.includes(`>${label}</a>`), label)
+  }
+  assert.match(header, /data-quartz-plugin="search"/)
+  assert.match(header, /data-quartz-plugin="darkmode"/)
+  assert.match(html, /<h1>Página não encontrada<\/h1>/)
+  assert.match(html, /Esta página não existe ou o endereço mudou\./)
+  assert.match(html, /<a href="\/">Início<\/a>/)
+  assert.match(html, /<a href="\/tags\/">Tags<\/a>/)
+  assert.match(html, /data-open-search[^>]*>\s*Busca\s*</)
+  assert.match(html, /<h1>Page not found<\/h1>/)
+  assert.match(html, /This page does not exist, or the address has changed\./)
+  assert.match(html, /<a href="\/en\/">Home<\/a>/)
+  assert.match(html, /<a href="\/en\/tags\/">Tags<\/a>/)
+  assert.match(html, /data-open-search[^>]*>\s*Search\s*</)
+  assert.match(html, /location\.pathname/)
+  const scripts = [...allTextFiles()].filter(([file]) => file.endsWith(".js"))
+  assert.ok(
+    scripts.some(([, js]) => js.includes("data-not-found-lang") && js.includes("Page not found")),
+    "404 language switch script",
+  )
+  assert.match(
+    html,
+    /fetch\(\(location\.pathname==="\/en"\|\|location\.pathname\.startsWith\("\/en\/"\)\)\?"\/en\/static\/contentIndex\.json":"\/static\/contentIndex\.json"\)/,
+  )
+  assert.doesNotMatch(html, /Esta página é privada ou não existe/)
+  assert.doesNotMatch(html, /<h1>404<\/h1>/)
+  assert.doesNotMatch(html, /data-frame="minimal"/)
+  assert.doesNotMatch(html, /class="article-title/)
+
+  const enHtml = read("en/404.html")
+  assert.match(enHtml, /<html lang="en"/)
+  assert.match(enHtml, /<title>Page not found<\/title>/)
+  assert.match(enHtml, /data-frame="full-width"/)
+  assert.match(enHtml, /<a href="\/en\/">Home<\/a>/)
+  assert.match(enHtml, /href="\/en\/tags\/technology"/)
 })

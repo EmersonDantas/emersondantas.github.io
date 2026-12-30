@@ -38,11 +38,39 @@ mergeSitemaps(outDir)
 // both language builds, when every generated image is already on disk.
 applyOgImageVersions(outDir)
 
+// GitHub Pages serves 404.html from any missing URL, so header links must be absolute.
+// The root file is also the English 404: pick the search index from the requested path.
+prepareNotFoundPages(outDir)
+
 // Browsers request /favicon.ico and iOS requests /apple-touch-icon.png at the site root.
 function publishRootIcons(dir) {
   for (const name of ["favicon.ico", "apple-touch-icon.png"]) {
     copyFileSync(path.join("quartz", "static", name), path.join(dir, name))
   }
+}
+
+function prepareNotFoundPages(dir) {
+  rewriteNotFoundHtml(path.join(dir, "404.html"), "/", true)
+  const enNotFound = path.join(dir, "en", "404.html")
+  if (existsSync(enNotFound)) rewriteNotFoundHtml(enNotFound, "/en/", false)
+}
+
+function rewriteNotFoundHtml(file, basePath, switchSearchIndex) {
+  if (!existsSync(file)) {
+    console.error(`missing ${file}`)
+    process.exit(1)
+  }
+  let html = readFileSync(file, "utf8")
+  html = html.replace(/\bhref="\.\/([^"]*)"/g, `href="${basePath}$1"`)
+  html = html.replace(/\bhref="\."/g, `href="${basePath}"`)
+  html = html.replace(/\bsrc="\.\/([^"]*)"/g, `src="${basePath}$1"`)
+  if (switchSearchIndex) {
+    html = html.replace(
+      'fetch("/static/contentIndex.json")',
+      'fetch((location.pathname==="/en"||location.pathname.startsWith("/en/"))?"/en/static/contentIndex.json":"/static/contentIndex.json")',
+    )
+  }
+  writeFileSync(file, html)
 }
 
 function mergeSitemaps(dir) {
