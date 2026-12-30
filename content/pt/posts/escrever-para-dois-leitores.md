@@ -30,7 +30,7 @@ Em 31 de agosto de 2026, a [Common Crawl](https://commoncrawl.org/blog/a-content
 
 O [capítulo de SEO do Web Almanac 2025](https://almanac.httparchive.org/en/2025/seo), do HTTP Archive, tinha encontrado arquivos llms.txt válidos em cerca de 2% dos sites. Só que as duas medições olham grupos diferentes e usam critérios diferentes, então não dá para ler os números como um antes e depois.
 
-E publicar não mostra quem busca o arquivo. A [Ahrefs](https://ahrefs.com/blog/llmstxt-study/), empresa de SEO, analisou os registros de acesso de cerca de 38 mil domínios com llms.txt válido e viu que 97% desses arquivos não receberam nenhum pedido em maio de 2026. A própria Ahrefs lembra que buscar o arquivo não quer dizer que ele foi lido.
+E publicar não mostra quem busca o arquivo. Num [estudo de 15 de junho de 2026](https://ahrefs.com/blog/llmstxt-study/), a Ahrefs, empresa de SEO, analisou os registros de acesso de cerca de 38 mil domínios com llms.txt válido, todos usuários da ferramenta Ahrefs Web Analytics, e viu que 97% desses arquivos não receberam nenhum pedido em maio de 2026. A própria Ahrefs lembra que buscar o arquivo não quer dizer que ele foi lido.
 
 Do outro lado, a [documentação do Google sobre os recursos de IA da Busca](https://developers.google.com/search/docs/appearance/ai-features), atualizada em 2 de dezembro de 2026, afirma que esse tipo de arquivo "will neither harm nor help your site's visibility or rankings in Google Search, as Google Search ignores them". Para a Busca, o arquivo não ajuda nem atrapalha.
 
@@ -52,7 +52,7 @@ Se você mantém um site, uma documentação ou um blog, isto ajuda os dois leit
 - **O mesmo conteúdo nas duas versões.** Se elas divergem, alguém sai com a informação errada.
 - **O teste com um agente.** Perguntas reais sobre o seu conteúdo, para ver se ele chega às respostas certas.
 
-Eu incentivo experimentar. É um arquivo de texto, custa pouco e o teste mostra rápido se ajuda. Só não vale tratá-lo como atalho para a busca, que o Google diz ignorar. O ganho possível é ajudar quem chega ao seu conteúdo por meio de um agente a encontrar a informação certa.
+Eu incentivo experimentar. É um arquivo de texto, custa pouco e o teste mostra rápido se ajuda. Só não vale tratá-lo como atalho para a busca: o Google diz que ignora esse arquivo. O ganho possível é ajudar quem chega ao seu conteúdo por meio de um agente a encontrar a informação certa.
 
 ## A página continua sendo para pessoas
 
