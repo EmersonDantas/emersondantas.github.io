@@ -1,8 +1,10 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import path from "node:path"
-import { read, exists, allTextFiles, builtSite } from "./helpers/build"
+import { ogImageVersion } from "../../scripts/og-image-version.mjs"
+import { read, exists, allTextFiles, builtSite, buildSite, testContentRoot } from "./helpers/build"
 
 test("POST-01 post page shows title, date, reading time, tag and body in one column", () => {
   const html = read("posts/primeiro-post.html")
@@ -692,6 +694,95 @@ test("BRAND-12 home and post pages emit Open Graph preview images", () => {
   }
   assert.match(read("index.html"), /index-og-image\.webp/)
   assert.match(read("en/index.html"), /index-og-image\.webp/)
+})
+
+const ogMeta = (html: string, attr: "property" | "name", key: string) =>
+  html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1]
+
+const ogVersion = (url: string | undefined) => url?.match(/\?v=([0-9a-f]{8,12})$/)?.[1]
+
+const pageOg = (html: string) => ({
+  image: ogMeta(html, "property", "og:image"),
+  imageUrl: ogMeta(html, "property", "og:image:url"),
+  twitter: ogMeta(html, "name", "twitter:image"),
+  secure: ogMeta(html, "property", "og:image:secure_url"),
+})
+
+test("OG-04 home PT, home EN e um post emitem og:image e twitter:image com ?v=<hash>", () => {
+  const pages = [
+    ["index.html", "index-og-image.webp", "https://emersondantas.eti.br/index-og-image.webp"],
+    [
+      "en/index.html",
+      "en/index-og-image.webp",
+      "https://emersondantas.eti.br/en/index-og-image.webp",
+    ],
+    [
+      "posts/primeiro-post.html",
+      "posts/primeiro-post-og-image.webp",
+      "https://emersondantas.eti.br/posts/primeiro-post-og-image.webp",
+    ],
+  ] as const
+  for (const [page, image, base] of pages) {
+    const html = read(page)
+    const tags = pageOg(html)
+    const hash = ogImageVersion(readFileSync(path.join(builtSite(), image)))
+    const expected = `${base}?v=${hash}`
+    assert.equal(tags.image, expected, page)
+    assert.equal(tags.imageUrl, expected, page)
+    assert.equal(tags.twitter, expected, page)
+    if (tags.secure) assert.equal(tags.secure, expected, page)
+    assert.equal(ogVersion(tags.image), hash, page)
+    for (const block of html.matchAll(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+    )) {
+      if (block[1].includes("-og-image.webp") || block[1].includes("/og-image.png")) {
+        assert.match(block[1], new RegExp(`\\?v=${hash}`), page)
+      }
+    }
+  }
+})
+
+test("OG-05 o hash da capa é estável entre dois builds e muda quando a imagem ou o título mudam", () => {
+  const firstRoot = mkdtempSync(path.join(tmpdir(), "blog-og-a-"))
+  const secondRoot = mkdtempSync(path.join(tmpdir(), "blog-og-b-"))
+  const firstOut = path.join(firstRoot, "public")
+  const secondOut = path.join(secondRoot, "public")
+  buildSite(testContentRoot(firstRoot), firstOut)
+  buildSite(testContentRoot(secondRoot), secondOut)
+
+  const hashOf = (dir: string, page: string) =>
+    ogVersion(ogMeta(readFileSync(path.join(dir, page), "utf8"), "property", "og:image"))
+
+  for (const page of ["index.html", "en/index.html", "posts/primeiro-post.html"]) {
+    const a = hashOf(firstOut, page)
+    const b = hashOf(secondOut, page)
+    assert.ok(a && b, page)
+    assert.equal(a, b, page)
+  }
+
+  const changedRoot = mkdtempSync(path.join(tmpdir(), "blog-og-c-"))
+  const content = testContentRoot(changedRoot)
+  const postPath = path.join(content, "pt", "posts", "primeiro-post.md")
+  writeFileSync(
+    postPath,
+    readFileSync(postPath, "utf8").replace(
+      "title: Primeiro post de teste",
+      "title: Primeiro post de teste com título novo",
+    ),
+  )
+  const changedOut = path.join(changedRoot, "public")
+  buildSite(content, changedOut)
+  assert.notEqual(
+    hashOf(changedOut, "posts/primeiro-post.html"),
+    hashOf(firstOut, "posts/primeiro-post.html"),
+  )
+  assert.equal(hashOf(changedOut, "index.html"), hashOf(firstOut, "index.html"))
+
+  const imagePath = path.join(firstOut, "posts/primeiro-post-og-image.webp")
+  const original = readFileSync(imagePath)
+  const mutated = Buffer.concat([original, Buffer.from([0])])
+  writeFileSync(imagePath, mutated)
+  assert.notEqual(ogImageVersion(mutated), ogImageVersion(original))
 })
 
 test("BRAND-08 Google Fonts requests Newsreader 400/500/600 and IBM Plex Sans for navigation", () => {
