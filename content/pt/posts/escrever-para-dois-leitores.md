@@ -6,11 +6,11 @@ tags:
   - tecnologia
 ---
 
-Tem um tipo novo de conteúdo aparecendo na web, e ele não foi escrito para a gente. Em alguns sites, ao lado da página que a pessoa abre no navegador, surge um arquivo chamado `llms.txt` e versões das páginas em Markdown puro, sem menu nem rodapé. É texto feito para chamar a atenção dos agentes de IA e facilitar a leitura deles.
+Tem um tipo novo de conteúdo aparecendo na web, e ele não foi escrito para a gente. Em alguns sites, ao lado da página que a pessoa abre no navegador, surgem um arquivo chamado `llms.txt` e versões das páginas em Markdown puro, sem menu nem rodapé. Parece texto feito para chamar a atenção dos agentes de IA e facilitar a leitura deles.
 
 Faz sentido. Quando alguém pede a um agente para usar uma biblioteca nova, ele vai atrás da documentação antes de escrever a primeira linha. E encontra uma página feita para quem olha a tela, com a informação de que precisa cercada de menus e seletores que não servem para ele.
 
-Aí a mesma página passa a ter dois leitores: a pessoa e o agente que ela mandou. A proposta mais conhecida para o segundo é o [llms.txt](https://llmstxt.org/), publicada por Jeremy Howard, da Answer.AI, em 3 de setembro de 2024. A ideia me parece boa e prática. Mas publicar o arquivo não garante que alguém vá lê-lo.
+Aí a mesma página passa a ter dois leitores: o agente e a pessoa que o mandou, que depois abre a página para conferir a resposta. Uma proposta pensada para o leitor que é agente é o [llms.txt](https://llmstxt.org/), publicada por Jeremy Howard, da Answer.AI, em 3 de setembro de 2024. A ideia me parece boa e prática. Mas publicar o arquivo não garante que alguém vá lê-lo.
 
 ## Um índice em Markdown
 
@@ -54,6 +54,6 @@ Eu incentivo experimentar. É um arquivo de texto, custa pouco e o teste mostra 
 
 ## A página continua sendo para pessoas
 
-Volto ao agente que foi atrás da documentação. Ele trouxe uma resposta, e a pessoa abre a página para conferir. Se as duas leituras contam a mesma história, o trabalho de escrever valeu para os dois.
+Volto ao agente que foi atrás da documentação. Ele trouxe uma resposta, e a pessoa abriu a página para conferir. Se as duas leituras contam a mesma história, o trabalho de escrever valeu para os dois.
 
-O llms.txt ainda é uma proposta, com adoção pequena em 2025 e ignorada pela Busca do Google. Mesmo assim, ele deixa uma pergunta boa para quem publica na web: se um agente vai ler isto por alguém, o texto ajuda a encontrar o que importa? Para mim, a resposta começa pelo cuidado de sempre, escrever com clareza para quem vai ler.
+O llms.txt ainda é uma proposta, com adoção pequena em 2025 e ignorado pela Busca do Google. Mesmo assim, ele deixa uma pergunta boa para quem publica na web: se um agente vai ler isto por alguém, o texto ajuda a encontrar o que importa? Para mim, a resposta começa pelo cuidado de sempre, escrever com clareza para quem vai ler.
