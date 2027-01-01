@@ -178,13 +178,13 @@ plugins:
   - source: ./plugins/aurum-ad
     enabled: true
     options:
-      label: Anúncio · projeto do autor
+      label: Anúncio
       title: Pergunte antes de gastar.
-      body: Veja se uma compra cabe no mês. Registre seus gastos sem conectar seu banco.
+      body: "App de finanças: você registra, a IA responde."
       exampleLabel: Exemplo
-      question: Um tênis de R$ 400 cabe este mês?
-      answer: Cabe. Depois da compra, sobram R$ 815,40.
-      cta: Conhecer o Aurum
+      question: Posso comprar um tênis de R$ 400 este mês?
+      answer: Pode. Ficam R$ 815,40 livres no mês.
+      cta: Ver a conversa no Aurum
     order: 50
     layout:
       position: afterBody

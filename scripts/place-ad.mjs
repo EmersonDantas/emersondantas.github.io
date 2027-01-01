@@ -1,6 +1,6 @@
 // O componente aurum-ad sai depois do artigo. Aqui ele vai para o meio do texto, sempre entre dois
 // blocos: antes do subtítulo mais próximo da metade ou, sem subtítulos, entre dois parágrafos.
-// Uso interno: placeAds(outDir) no build, com as árvores PT e EN no lugar.
+// Uso interno: placeAds(outDir) no build.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
@@ -45,14 +45,13 @@ function adPosition(body) {
 
 /** @param {string} outDir */
 export function placeAds(outDir) {
-  for (const dir of [path.join(outDir, "posts"), path.join(outDir, "en", "posts")]) {
-    if (!existsSync(dir)) continue
-    for (const name of readdirSync(dir)) {
-      if (!name.endsWith(".html")) continue
-      const file = path.join(dir, name)
-      const html = readFileSync(file, "utf8")
-      const next = placeAd(html)
-      if (next !== html) writeFileSync(file, next)
-    }
+  const dir = path.join(outDir, "posts")
+  if (!existsSync(dir)) return
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith(".html")) continue
+    const file = path.join(dir, name)
+    const html = readFileSync(file, "utf8")
+    const next = placeAd(html)
+    if (next !== html) writeFileSync(file, next)
   }
 }
