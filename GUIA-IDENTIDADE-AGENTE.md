@@ -9,7 +9,7 @@ Guia operacional curto para aplicar a identidade visual e verbal **Direção 01 
 1. **Assinatura e nome:** sempre `Emerson Dantas` com o filete vertical ocre `#B8923A` à esquerda (`| Emerson Dantas`), com área de proteção livre antes da navegação. Não trocar por iniciais isoladas em cabeçalho, não girar o filete, não distorcer a marca.
 2. **Tipografia do blog (`quartz.config.yaml`):**
    - Títulos e assinatura: **Newsreader** (`400, 500, 600`)
-   - Corpo de leitura longa: **Source Serif 4** (`400, 600`, itálico; `18 px` e entrelinha `1,7` no desktop, `17 px` no celular, coluna de ~65–72 caracteres)
+   - Corpo de leitura longa: **Source Serif 4** (`400, 600`, itálico; `18 px` e entrelinha `1,7` no desktop, `17 px` no celular, coluna única de `600 px`, ~65–72 caracteres, com cabeçalho e rodapé na mesma largura)
    - Código e metadados: **IBM Plex Mono** (`400, 500, 600`)
    - Interface, navegação e tabelas: **IBM Plex Sans** (`400, 500, 600`, carregada via `configuration.fonts.interface`)
 3. **Paleta e contraste (WCAG 2.2 AA):**

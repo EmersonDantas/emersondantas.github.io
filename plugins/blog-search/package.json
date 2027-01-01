@@ -1,0 +1,48 @@
+{
+  "name": "blog-search",
+  "version": "1.0.0",
+  "description": "Quartz search with the blog's texts and a close button",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "blog-search",
+    "displayName": "Blog search",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "BlogSearch": {
+        "displayName": "Blog search",
+        "defaultPosition": "header",
+        "defaultPriority": 80
+      }
+    },
+    "optionSchema": {
+      "noResults": {
+        "type": "string"
+      },
+      "noResultsHint": {
+        "type": "string"
+      },
+      "close": {
+        "type": "string"
+      }
+    }
+  }
+}

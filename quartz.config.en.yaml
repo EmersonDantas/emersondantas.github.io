@@ -7,6 +7,23 @@ configuration:
 plugins:
   - source: "@quartz-community/cname"
     enabled: false
+  - source: ./plugins/blog-search
+    options:
+      noResults: No posts found.
+      noResultsHint: Try another word.
+      close: Close
+  - source: ./plugins/theme-toggle
+    options:
+      toDark: Dark theme
+      toLight: Light theme
+  - source: ./plugins/byline
+    options:
+      prefix: By
+      role: senior software engineer and solutions architect
+      href: about
+  - source: ./plugins/topic-list
+    options:
+      label: Topics
   - source: ./plugins/margin-note
     options:
       label: Margin note
@@ -15,10 +32,7 @@ plugins:
       ariaLabel: Navigation
       links:
         - { label: Home, href: "" }
-        - { label: Technology, href: tags/technology }
-        - { label: Life, href: tags/life }
-        - { label: Philosophy, href: tags/philosophy }
-        - { label: Books, href: tags/books }
+        - { label: Posts, href: posts/ }
         - { label: About, href: about }
   - source: ./plugins/post-list
     options:
@@ -30,6 +44,11 @@ plugins:
   - source: ./plugins/linkedin-note
     options:
       label: Originally published on LinkedIn
+  - source: ./plugins/next-posts
+    options:
+      title: Read next
+      readingTime: "{n} min read"
+      all: All posts
   - source: ./plugins/language-switcher
     options:
       lang: en

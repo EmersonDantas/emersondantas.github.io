@@ -74,6 +74,8 @@
   --brand-night-border: #24374d;
   --brand-rule-width: 3px;
   --brand-reading-measure: 600px;
+  // Largura livre à direita da coluna, com 12 px de folga até a borda da tela.
+  --brand-margin-room: calc((100vw - var(--brand-reading-measure)) / 2 - 2.25rem - 12px);
   --uiFont: "IBM Plex Sans", "IBM Plex Sans Fallback", sans-serif;
 }
 
@@ -81,13 +83,9 @@
 .page[data-frame="full-width"] main.center {
   box-sizing: border-box;
   min-width: 0; // a grid item may not grow past the viewport to fit a wide table
-  max-width: 720px;
+  width: 100%; // with auto margins alone, each page's column would fit its own content
+  max-width: var(--brand-reading-measure);
   margin: 0 auto;
-}
-
-// With auto margins the column shrinks to its content, so a tag without posts would be narrower.
-body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
-  width: 100%;
 }
 
 // F4: estreitar somente a coluna de leitura para ~65–72 caracteres/linha em 18 px
@@ -214,7 +212,7 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
   }
 }
 
-// Phone: name and tools on the first row, nav in two even rows, no orphan item.
+// Phone: name and tools on the first row, nav below.
 @media (max-width: 799px) {
   .page-header > header {
     display: grid;
@@ -251,14 +249,39 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
     }
 
     .site-nav ul {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      flex-wrap: unset;
-      gap: 0.15rem 0.4rem;
+      gap: 0 1.5rem;
     }
 
     .site-nav a {
-      min-width: 24px;
+      min-height: 44px;
+    }
+
+    // Área de toque de 44 px.
+    .search > .search-button,
+    .language-switcher,
+    .darkmode {
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+    }
+
+    .search > .search-button {
+      justify-content: center;
+    }
+
+    .search > .search-button svg {
+      margin: 0;
+    }
+
+    // O ícone não tem borda: a folga do toque sai da coluna para ele alinhar com o texto.
+    .darkmode {
+      margin-right: -12px;
+    }
+
+    .darkmode svg {
+      left: calc(50% - 10px);
     }
   }
 }
@@ -284,6 +307,29 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
 .tags {
   font-family: var(--codeFont);
   font-size: 0.8125rem; // 13 px
+}
+
+// Autoria, entre o título e a data.
+.byline {
+  margin: 0 0 0.35rem;
+  font-family: var(--uiFont);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--gray);
+
+  a {
+    color: var(--dark);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--brand-ochre-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+:root[saved-theme="dark"] .byline a {
+  color: var(--brand-ochre-light);
+  text-decoration-color: var(--brand-ochre-light);
 }
 
 // F1: gesto de Margem & Grifo dentro do artigo (nota lateral no desktop -> inline no celular)
@@ -332,7 +378,8 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
     position: absolute;
     top: calc(100% + 1.25rem);
     left: calc(100% + 2.25rem);
-    width: 230px;
+    box-sizing: border-box;
+    width: min(247px, var(--brand-margin-room));
     margin: 0;
     padding: 0.15rem 0 0.15rem 0.9rem;
     background-color: transparent;
@@ -513,13 +560,15 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
     text-decoration-thickness: 2px;
   }
 }
-.search .aurum-ad {
+// A prévia da busca copia a página: mostra só o texto.
+.search .aurum-ad,
+.search .margin-note {
   display: none;
 }
 @media (min-width: 1140px) {
   article .aurum-ad {
     position: absolute;
-    width: 230px;
+    width: min(230px, var(--brand-margin-room));
     margin: 1.2rem 0 0 calc(var(--brand-reading-measure) + 2.25rem);
     padding: 0.35rem 0 0;
     border: 0;
@@ -759,6 +808,182 @@ article a:not([role="anchor"]):not(:has(> img)),
 
 .linkedin-note {
   font-family: var(--uiFont);
+}
+
+// Temas no alto da página de textos.
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.25rem;
+  margin: 0.5rem 0 0;
+  font-family: var(--uiFont);
+  font-size: 0.875rem;
+
+  p {
+    margin: 0;
+    color: var(--gray);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    line-height: 44px;
+    font-weight: 500;
+    color: var(--dark);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-ochre-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  span {
+    font-weight: 400;
+    color: var(--gray);
+  }
+}
+
+:root[saved-theme="dark"] .topic-list a {
+  color: var(--brand-ochre-light);
+  text-decoration-color: var(--brand-ochre-light);
+}
+
+// Próximos textos, depois do artigo.
+.next-posts {
+  margin-top: 2.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--lightgray);
+
+  h2 {
+    margin: 0 0 0.85rem;
+    font-family: var(--uiFont);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--gray);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0 0 1.15rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--headerFont);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  li p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.75rem;
+    margin: 0.3rem 0 0;
+    font-family: var(--codeFont);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--gray);
+  }
+
+  h3 a {
+    color: var(--dark);
+    text-decoration: none;
+  }
+
+  h3 a:hover,
+  h3 a:focus-visible {
+    color: var(--brand-ochre-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+}
+
+.next-posts-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--uiFont);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--dark);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-ochre-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+:root[saved-theme="dark"] {
+  .next-posts h3 a:hover,
+  .next-posts h3 a:focus-visible {
+    color: var(--brand-ochre-light);
+  }
+
+  .next-posts-all {
+    color: var(--brand-ochre-light);
+    text-decoration-color: var(--brand-ochre-light);
+  }
+}
+
+// Busca: destaque legível no tema escuro (8,9:1) e saída visível no celular.
+:root[saved-theme="dark"] .search .highlight {
+  background: var(--brand-ochre-light);
+  color: var(--brand-night);
+}
+
+.search .search-close {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .search > .search-container > .search-space[data-preview="true"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "input close"
+      "results results";
+    column-gap: 0.5rem;
+  }
+
+  .search > .search-container > .search-space > .search-prompt > input {
+    min-height: 44px;
+    margin-bottom: 1rem;
+  }
+
+  .search .search-close {
+    display: block;
+    grid-area: close;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--gray);
+    border-radius: 7px;
+    background: var(--light);
+    color: var(--dark);
+    font-family: var(--uiFont);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .search .search-close:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+  }
 }
 
 // afterBody already draws its own dividers

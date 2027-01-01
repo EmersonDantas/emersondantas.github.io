@@ -93,14 +93,11 @@ test("HOME-01 the post list renders only on the home page", () => {
 
 const NAV_PT: [string, string][] = [
   ["Início", ""],
-  ["Tecnologia", "tags/tecnologia"],
-  ["Vida", "tags/vida"],
-  ["Filosofia", "tags/filosofia"],
-  ["Livros", "tags/livros"],
+  ["Textos", "posts/"],
   ["Sobre", "sobre"],
 ]
 
-test("NAV-01 every PT page has a header with site name, six links, search and theme toggle", () => {
+test("NAV-01 every PT page has a header with site name, three links, search and theme toggle", () => {
   for (const [page, root] of [
     ["index.html", "."],
     ["posts/primeiro-post.html", ".."],
@@ -122,8 +119,8 @@ test("NAV-01 every PT page has a header with site name, six links, search and th
         `${page}: ${label}`,
       )
     }
-    assert.match(header, /data-quartz-plugin="search"/, page)
-    assert.match(header, /data-quartz-plugin="darkmode"/, page)
+    assert.match(header, /data-quartz-plugin="blog-search"/, page)
+    assert.match(header, /data-quartz-plugin="theme-toggle"/, page)
   }
 })
 
@@ -274,14 +271,11 @@ test("I18N-01 PT is served from / and EN from /en, each with interface text in i
 
 const NAV_EN: [string, string][] = [
   ["Home", ""],
-  ["Technology", "tags/technology"],
-  ["Life", "tags/life"],
-  ["Philosophy", "tags/philosophy"],
-  ["Books", "tags/books"],
+  ["Posts", "posts/"],
   ["About", "about"],
 ]
 
-test("I18N-02 every EN page has a header with site name to /en, six EN links, search and theme toggle", () => {
+test("I18N-02 every EN page has a header with site name to /en, three EN links, search and theme toggle", () => {
   for (const [page, root] of [
     ["en/index.html", "."],
     ["en/posts/first-post.html", ".."],
@@ -303,8 +297,8 @@ test("I18N-02 every EN page has a header with site name to /en, six EN links, se
         `${page}: ${label}`,
       )
     }
-    assert.match(header, /data-quartz-plugin="search"/, page)
-    assert.match(header, /data-quartz-plugin="darkmode"/, page)
+    assert.match(header, /data-quartz-plugin="blog-search"/, page)
+    assert.match(header, /data-quartz-plugin="theme-toggle"/, page)
   }
 })
 
@@ -353,13 +347,11 @@ test("I18N-05 a post without a counterpart still shows the switcher, pointing at
   assert.deepEqual(alternates(html), [])
 })
 
-test("I18N-05 listing pages and subtags without a counterpart switch to the other language home", () => {
+test("I18N-05 tag listings and subtags without a counterpart switch to the other language home", () => {
   const cases: [string, string, string][] = [
     ["tags.html", "/en/", "EN"],
-    ["posts.html", "/en/", "EN"],
     ["tags/livros/licoes-sobre-a-brevidade-da-vida.html", "/en/", "EN"],
     ["en/tags.html", "/", "PT"],
-    ["en/posts.html", "/", "PT"],
   ]
   for (const [page, href, label] of cases) {
     if (!exists(page) && page.endsWith(".html")) {
@@ -374,6 +366,17 @@ test("I18N-05 listing pages and subtags without a counterpart switch to the othe
     assert.match(a!, /data-router-ignore/, file)
     assert.match(a!, new RegExp(`>${label}</a>$`), file)
     assert.deepEqual(alternates(html), [], file)
+  }
+})
+
+test("I18N-05 the posts pages of the two languages point at each other", () => {
+  for (const [page, href] of [
+    ["posts/index.html", "/en/posts/"],
+    ["en/posts/index.html", "/posts/"],
+  ]) {
+    const html = read(page)
+    assert.ok(switcher(html)!.includes(`href="${href}"`), page)
+    assert.equal(alternates(html).length, 2, page)
   }
 })
 
@@ -683,10 +686,10 @@ test("BRAND-02 fallback OG and generated previews stay on the personal brand", (
 test("BRAND-07 posts render the Margem & Grifo margin note while home and about do not", () => {
   const postPt = read("posts/primeiro-post.html")
   assert.match(postPt, /class="margin-note"/)
-  assert.match(postPt, /Nota de margem/)
+  assert.match(postPt, />Nota de margem</)
   const postEn = read("en/posts/first-post.html")
   assert.match(postEn, /class="margin-note"/)
-  assert.match(postEn, /Margin note/)
+  assert.match(postEn, />Margin note</)
   assert.doesNotMatch(read("index.html"), /class="margin-note"/)
   assert.doesNotMatch(read("sobre.html"), /class="margin-note"/)
 })
@@ -954,16 +957,13 @@ test("NOTFOUND-01 the 404 page uses the site header and offers PT and EN recover
   assert.match(header, /aria-label="Navegação"/)
   for (const [label, href] of [
     ["Início", "/"],
-    ["Tecnologia", "/tags/tecnologia"],
-    ["Vida", "/tags/vida"],
-    ["Filosofia", "/tags/filosofia"],
-    ["Livros", "/tags/livros"],
+    ["Textos", "/posts/"],
     ["Sobre", "/sobre"],
   ] as const) {
     assert.ok(header.includes(`href="${href}"`) && header.includes(`>${label}</a>`), label)
   }
-  assert.match(header, /data-quartz-plugin="search"/)
-  assert.match(header, /data-quartz-plugin="darkmode"/)
+  assert.match(header, /data-quartz-plugin="blog-search"/)
+  assert.match(header, /data-quartz-plugin="theme-toggle"/)
   assert.match(html, /<h1>Página não encontrada<\/h1>/)
   assert.match(html, /Esta página não existe ou o endereço mudou\./)
   assert.match(html, /<a href="\/">Início<\/a>/)
@@ -994,5 +994,5 @@ test("NOTFOUND-01 the 404 page uses the site header and offers PT and EN recover
   assert.match(enHtml, /<title>Page not found<\/title>/)
   assert.match(enHtml, /data-frame="full-width"/)
   assert.match(enHtml, /<a href="\/en\/">Home<\/a>/)
-  assert.match(enHtml, /href="\/en\/tags\/technology"/)
+  assert.match(enHtml, /href="\/en\/posts\/"/)
 })

@@ -1,0 +1,51 @@
+{
+  "name": "byline",
+  "version": "1.0.0",
+  "description": "Author line under the title of each post",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "byline",
+    "displayName": "Byline",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "Byline": {
+        "displayName": "Byline",
+        "defaultPosition": "beforeBody",
+        "defaultPriority": 15
+      }
+    },
+    "optionSchema": {
+      "prefix": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "role": {
+        "type": "string"
+      },
+      "href": {
+        "type": "string"
+      }
+    }
+  }
+}

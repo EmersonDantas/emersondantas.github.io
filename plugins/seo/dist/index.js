@@ -3,6 +3,7 @@ import path from "node:path"
 import { h } from "preact"
 import {
   applyListingDescription,
+  applyListingTitle,
   collectSitemapEntries,
   isRootSite,
   jsonLdScript,
@@ -32,6 +33,7 @@ export const plugin = (opts) => ({
     return {
       before: [
         (_tree, _slug, componentData) => {
+          applyListingTitle(componentData?.fileData, locale)
           applyListingDescription(componentData?.fileData, locale)
         },
       ],
