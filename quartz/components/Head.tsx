@@ -1,3 +1,4 @@
+import { googleAnalyticsScript } from "../util/google-analytics"
 import { i18n } from "../i18n"
 import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
@@ -57,45 +58,17 @@ export default (() => {
     const coreScript = js.find(
       (r) => r.loadTime === "beforeDOMReady" && r.contentType === "external",
     )
-    // Official gtag.js snippet, with the library itself requested after the page has loaded (or on
-    // the first interaction). Calls made before that wait in dataLayer. CI sets BLOG_ENV=production for the published build;
-    // local `blog:build` and `quartz build --serve` leave it unset so preview stays untracked.
+    // CI sets BLOG_ENV=production for the published build; local `blog:build` and
+    // `quartz build --serve` leave it unset so preview stays untracked.
     const enableGoogleAnalytics = process.env.BLOG_ENV === "production" && !ctx.argv?.serve
 
     return (
       <head>
-        {enableGoogleAnalytics && (
-          <>
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-26D6G44GQ4');
-  (function(){
-    var started = false;
-    function load(){
-      if (started) return;
-      started = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-26D6G44GQ4';
-      document.head.appendChild(s);
-    }
-    ['pointerdown','keydown','scroll'].forEach(function(e){
-      addEventListener(e, load, { once: true, passive: true });
-    });
-    addEventListener('load', function(){
-      if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2000 });
-      else setTimeout(load, 200);
-    });
-  })();`,
-              }}
-            />
-          </>
-        )}
         <title>{title}</title>
         <meta charSet="utf-8" />
+        {enableGoogleAnalytics && (
+          <script dangerouslySetInnerHTML={{ __html: googleAnalyticsScript("G-26D6G44GQ4") }} />
+        )}
         {coreStylesheet && <link rel="preload" href={coreStylesheet} as="style" />}
         {coreScript && coreScript.contentType === "external" && (
           <link rel="preload" href={coreScript.src} as="script" />
