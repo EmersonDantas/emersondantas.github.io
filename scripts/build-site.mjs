@@ -8,6 +8,7 @@ import { writeLlmsTxt } from "./llms-txt.mjs"
 import { bundleAssets } from "./bundle-assets.mjs"
 import { optimizeImages } from "./optimize-images.mjs"
 import { applySelfHostedFonts } from "./self-host-fonts.mjs"
+import { applyTagTexts } from "./tag-texts.mjs"
 
 const [contentRoot, outDir] = process.argv.slice(2)
 if (!contentRoot || !outDir) {
@@ -33,6 +34,8 @@ if (!existsSync(path.join(outDir, "en", "index.html"))) {
   console.error("EN build produced no index.html")
   process.exit(1)
 }
+
+applyTagTexts(outDir)
 
 // Each Quartz build only sees its own language. The canonical sitemap is the union,
 // which /robots.txt points at. /en/sitemap.xml stays the English subset.
