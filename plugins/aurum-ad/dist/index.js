@@ -2,6 +2,8 @@ import { h } from "preact"
 import { LOGO_MARKUP, LOGO_VIEW_BOX } from "./logo.js"
 
 const POST_SLUG = /^posts\/(?!index$).+/
+// Muda junto com o texto, o visual ou a posição, para não misturar versões no Analytics.
+const VERSION = "2027-01"
 const AURUM_URL = "https://aurum.rocks/#aurum-ai"
 
 // "R$ 400" não pode quebrar entre o símbolo e o número.
@@ -17,7 +19,7 @@ export const AurumAd = (opts) => {
   const o = {
     label: "Anúncio",
     title: "Pergunte antes de gastar.",
-    body: "App de finanças: você registra, a IA responde.",
+    body: "App de finanças: você registra, a\u00a0IA responde.",
     exampleLabel: "Exemplo",
     question: "Posso comprar um tênis de R$ 400 este mês?",
     answer: "Pode. Ficam R$ 815,40 livres no mês.",
@@ -37,15 +39,11 @@ export const AurumAd = (opts) => {
       h("p", { class: "aurum-ad-label" }, o.label),
       h("p", { class: "aurum-ad-title" }, o.title),
       h("p", { class: "aurum-ad-body" }, o.body),
-      // Um link só: o painel e a chamada abrem o mesmo destino.
+      // Um link só, na chamada, com a área de clique esticada sobre o painel. Assim o leitor de tela
+      // lê a conversa como texto e anuncia o link só pelo nome da ação.
       h(
-        "a",
-        {
-          class: "aurum-ad-link",
-          href: AURUM_URL,
-          target: "_blank",
-          rel: "sponsored noopener",
-        },
+        "div",
+        { class: "aurum-ad-card" },
         h(
           "div",
           { class: "aurum-ad-panel" },
@@ -65,8 +63,13 @@ export const AurumAd = (opts) => {
           h("p", { class: "aurum-ad-answer" }, highlightMoney(o.answer)),
         ),
         h(
-          "p",
-          { class: "aurum-ad-cta" },
+          "a",
+          {
+            class: "aurum-ad-cta",
+            href: AURUM_URL,
+            target: "_blank",
+            rel: "sponsored noopener",
+          },
           h("span", null, o.cta),
           h(
             "svg",
@@ -78,7 +81,8 @@ export const AurumAd = (opts) => {
     )
   }
 
-  // Conta no Analytics do blog quantas vezes o anúncio foi visto (metade na tela) e clicado, no painel ou na chamada.
+  // Eventos no Analytics do blog: visto (metade na tela), 5s (inteiro na tela por 5 s seguidos, com a
+  // aba aberta) e clique (no painel ou na chamada). Visto e 5s contam uma vez por página.
   Component.afterDOMLoaded = `
 document.addEventListener("nav", () => {
   const ad = document.querySelector(".aurum-ad")
@@ -86,11 +90,14 @@ document.addEventListener("nav", () => {
   const send = (name, extra) => {
     if (typeof gtag !== "function") return
     const place = getComputedStyle(ad).position === "absolute" ? "margem" : "coluna"
-    gtag("event", name, { posicao: place, transport_type: "beacon", ...extra })
+    gtag("event", name, { posicao: place, versao: "${VERSION}", transport_type: "beacon", ...extra })
   }
   const link = ad.querySelector("a")
-  const onClick = (e) =>
-    send("anuncio_aurum_clique", { area: e.target.closest(".aurum-ad-panel") ? "painel" : "chamada" })
+  const onClick = (e) => {
+    // Pelo teclado (detail 0) o clique não tem posição: conta como chamada.
+    const onPanel = e.detail > 0 && e.clientY < link.getBoundingClientRect().top
+    send("anuncio_aurum_clique", { area: onPanel ? "painel" : "chamada" })
+  }
   link.addEventListener("click", onClick)
   const seen = new IntersectionObserver((entries) => {
     if (!entries.some((e) => e.isIntersecting)) return
@@ -98,9 +105,31 @@ document.addEventListener("nav", () => {
     send("anuncio_aurum_visto")
   }, { threshold: 0.5 })
   seen.observe(ad)
+  let timer
+  let whole = false
+  const restart = () => {
+    clearTimeout(timer)
+    if (!whole || document.hidden) return
+    timer = setTimeout(() => {
+      stop()
+      send("anuncio_aurum_5s")
+    }, 5000)
+  }
+  const stayed = new IntersectionObserver((entries) => {
+    whole = entries.at(-1).intersectionRatio >= 0.99
+    restart()
+  }, { threshold: 0.99 })
+  const stop = () => {
+    clearTimeout(timer)
+    stayed.disconnect()
+    document.removeEventListener("visibilitychange", restart)
+  }
+  stayed.observe(ad)
+  document.addEventListener("visibilitychange", restart)
   window.addCleanup(() => {
     link.removeEventListener("click", onClick)
     seen.disconnect()
+    stop()
   })
 })
 `

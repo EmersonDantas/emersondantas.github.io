@@ -180,7 +180,7 @@ plugins:
     options:
       label: Anúncio
       title: Pergunte antes de gastar.
-      body: "App de finanças: você registra, a IA responde."
+      body: "App de finanças: você registra, a\u00a0IA responde."
       exampleLabel: Exemplo
       question: Posso comprar um tênis de R$ 400 este mês?
       answer: Pode. Ficam R$ 815,40 livres no mês.

@@ -406,15 +406,9 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
   line-height: 1.25rem;
   color: var(--darkgray);
 }
-.aurum-ad a.aurum-ad-link {
-  display: block;
+.aurum-ad-card {
+  position: relative;
   max-width: 360px;
-  border-radius: 4px;
-  text-decoration: none;
-}
-.aurum-ad a.aurum-ad-link:focus-visible {
-  outline: 2px solid var(--secondary);
-  outline-offset: 3px;
 }
 .aurum-ad-panel {
   display: flex;
@@ -472,7 +466,7 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
     color: var(--ad-value);
   }
 }
-.aurum-ad .aurum-ad-cta {
+.aurum-ad a.aurum-ad-cta {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -482,6 +476,22 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
   font-weight: 600;
   line-height: 1.25rem;
   color: var(--secondary);
+  text-decoration: none;
+
+  // A área de clique cobre também o painel.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::after {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+  }
 
   span {
     text-decoration: underline;
@@ -496,10 +506,10 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
   }
 }
 @media (hover: hover) {
-  .aurum-ad-link:hover .aurum-ad-panel {
+  .aurum-ad-card:hover .aurum-ad-panel {
     border-color: var(--brand-ochre);
   }
-  .aurum-ad-link:hover .aurum-ad-cta span {
+  .aurum-ad-card:hover .aurum-ad-cta span {
     text-decoration-thickness: 2px;
   }
 }
@@ -527,8 +537,6 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
   article .aurum-ad .aurum-ad-question,
   article .aurum-ad .aurum-ad-answer {
     max-width: calc(100% - 8px);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
   }
 }
 @media print {
