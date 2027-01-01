@@ -792,13 +792,33 @@ test("OG-05 o hash da capa é estável entre dois builds e muda quando a imagem 
   assert.notEqual(ogImageVersion(mutated), ogImageVersion(original))
 })
 
-test("BRAND-08 Google Fonts requests Newsreader 400/500/600 and IBM Plex Sans for navigation", () => {
+test("BRAND-08 pages self-host Newsreader, Source Serif 4, IBM Plex Sans and IBM Plex Mono", () => {
   const html = read("index.html")
-  const href = html.match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/)?.[0] ?? ""
-  const decoded = decodeURIComponent(href.replaceAll("&amp;", "&"))
-  assert.match(decoded, /Newsreader:wght@400;500;600/)
-  assert.match(decoded, /IBM Plex Sans:wght@400;500;600/)
-  assert.match(decoded, /IBM Plex Mono:wght@400;500;600/)
+  assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/)
+  assert.match(html, /<style data-persist>/)
+  assert.match(html, /font-family:"Newsreader"/)
+  assert.match(html, /font-family:"Source Serif 4"/)
+  assert.match(html, /font-family:"IBM Plex Sans"/)
+  assert.match(html, /font-family:"IBM Plex Mono"/)
+  assert.match(html, /font-weight:400 600/)
+  assert.match(html, /rel="preload" as="font" type="font\/woff2"/)
+  const cssFiles = [...allTextFiles()].filter(([file]) => file.endsWith(".css"))
+  assert.ok(
+    cssFiles.some(([, css]) => css.includes("Newsreader Fallback") && css.includes("size-adjust")),
+    "built CSS is missing the metric-matched fallback faces",
+  )
+  const fontsCss = cssFiles.filter(([, css]) => css.includes("quartz-fonts")).map(([, css]) => css)
+  for (const css of fontsCss) {
+    assert.match(css, /--bodyFont:\s*"Source Serif 4", "Source Serif 4 Fallback", serif/)
+    assert.match(css, /--headerFont:\s*"Newsreader", "Newsreader Fallback", serif/)
+  }
+})
+
+test("BRAND-08 published pages do not load KaTeX from jsDelivr", () => {
+  for (const [file, html] of allTextFiles()) {
+    if (!file.endsWith(".html")) continue
+    assert.doesNotMatch(html, /cdn\.jsdelivr\.net|katex/i, file)
+  }
 })
 
 const rssAlternate = (html: string) =>
@@ -893,7 +913,10 @@ test("SEO-08 pages that already have a description keep it", () => {
     metaContent(read("index.html"), "name", "description") ?? "",
     /Escrevo sobre engenharia de software/,
   )
-  assert.match(metaContent(read("en/index.html"), "name", "description") ?? "", /software engineering/)
+  assert.match(
+    metaContent(read("en/index.html"), "name", "description") ?? "",
+    /software engineering/,
+  )
 })
 
 test("UI-05 PT and EN pages show a discrete accessible RSS link for the page language", () => {

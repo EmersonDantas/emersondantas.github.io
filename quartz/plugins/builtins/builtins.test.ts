@@ -1208,10 +1208,10 @@ describe("fonts built-in", () => {
       { body: "Source Serif 4", header: "Inter", title: "Inter", code: "IBM Plex Mono" },
     )
     const layered = buildLayeredCSS(fonts, {}, false)
-    assert.match(layered, /--bodyFont: "Source Serif 4";/)
+    assert.match(layered, /--bodyFont: "Source Serif 4", "Source Serif 4 Fallback", serif;/)
     assert.match(layered, /--headerFont: "Inter";/)
-    assert.match(layered, /--codeFont: "IBM Plex Mono";/)
-    assert.match(layered, /--font-text: "Source Serif 4";/)
+    assert.match(layered, /--codeFont: "IBM Plex Mono", "IBM Plex Mono Fallback", monospace;/)
+    assert.match(layered, /--font-text: "Source Serif 4", "Source Serif 4 Fallback", serif;/)
     assert.doesNotMatch(layered, /--bodyFont: Source Serif 4;/)
     assert.match(buildUnlayeredCSS(fonts, {}, false), /h1 \{ font-family: "Inter"; \}/)
   })

@@ -36,6 +36,8 @@ configuration:
       name: IBM Plex Sans
       weights: [400, 500, 600]
       includeItalic: false
+    # As faces vêm dos WOFF2 do próprio site (scripts/self-host-fonts.mjs).
+    fontOrigin: local
   theme:
     typography:
       title:
@@ -76,6 +78,8 @@ plugins:
   - source: "@quartz-community/created-modified-date"
     options:
       defaultDateType: created
+  - source: "@quartz-community/latex"
+    enabled: false
   - source: "@quartz-community/table-of-contents"
     enabled: false
   - source: "@quartz-community/explorer"

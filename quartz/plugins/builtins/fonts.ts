@@ -146,6 +146,18 @@ export function resolveFontSpecs(options: FontsConfig, typography: ConfiguredTyp
 
 const fontName = (spec: FontSpecification) => (typeof spec === "string" ? spec : spec.name)
 
+/** Metric-matched local faces, declared in quartz/styles/custom.scss. */
+const METRIC_FALLBACKS: Record<string, string> = {
+  Newsreader: '"Newsreader", "Newsreader Fallback", serif',
+  "Source Serif 4": '"Source Serif 4", "Source Serif 4 Fallback", serif',
+  "IBM Plex Sans": '"IBM Plex Sans", "IBM Plex Sans Fallback", sans-serif',
+  "IBM Plex Mono": '"IBM Plex Mono", "IBM Plex Mono Fallback", monospace',
+}
+
+export function withMetricFallback(family: string): string {
+  return METRIC_FALLBACKS[family] ?? family
+}
+
 /** CSS generic families and system keywords; quoting them would look up a font of that name. */
 const CSS_GENERIC_FAMILIES = new Set([
   "serif",
@@ -330,17 +342,17 @@ export function resolveFonts(
           ? fontName(options.header)
           : (theme["--font-text"] ?? header)))
   return {
-    title,
-    body,
-    header,
-    code,
-    interface: iface,
-    h1: heading("h1"),
-    h2: heading("h2"),
-    h3: heading("h3"),
-    h4: heading("h4"),
-    h5: heading("h5"),
-    h6: heading("h6"),
+    title: withMetricFallback(title),
+    body: withMetricFallback(body),
+    header: withMetricFallback(header),
+    code: withMetricFallback(code),
+    interface: withMetricFallback(iface),
+    h1: withMetricFallback(heading("h1")),
+    h2: withMetricFallback(heading("h2")),
+    h3: withMetricFallback(heading("h3")),
+    h4: withMetricFallback(heading("h4")),
+    h5: withMetricFallback(heading("h5")),
+    h6: withMetricFallback(heading("h6")),
   }
 }
 
