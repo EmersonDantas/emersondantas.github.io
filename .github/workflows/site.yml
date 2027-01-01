@@ -46,3 +46,34 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Purge Cloudflare cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        shell: bash
+        env:
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_PURGE_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ZONE_ID:-}" ]; then
+            echo "::warning::Purge da Cloudflare ignorado: CLOUDFLARE_PURGE_TOKEN ou CLOUDFLARE_ZONE_ID ausente."
+            exit 0
+          fi
+          if ! response=$(curl --silent --show-error --fail-with-body \
+            --retry 3 --retry-delay 15 --max-time 30 \
+            --request POST \
+            "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            --header "Authorization: Bearer ${CLOUDFLARE_PURGE_TOKEN}" \
+            --header "Content-Type: application/json" \
+            --data '{"purge_everything":true}'); then
+            echo "Falha ao limpar o cache da Cloudflare: a chamada à API não foi bem-sucedida após as tentativas." >&2
+            if [ -n "${response:-}" ]; then
+              echo "$response" >&2
+            fi
+            exit 1
+          fi
+          if ! echo "$response" | jq -e '.success == true' >/dev/null; then
+            echo "Falha ao limpar o cache da Cloudflare: a API não retornou success=true." >&2
+            echo "$response" >&2
+            exit 1
+          fi
+          echo "Purge da Cloudflare solicitado com sucesso."
