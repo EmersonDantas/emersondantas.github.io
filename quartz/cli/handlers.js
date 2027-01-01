@@ -322,6 +322,19 @@ See the [documentation](https://quartz.jzhao.xyz) for how to get started.
 }
 
 /**
+ * Writes the transpiled build through a rename, so another build running at the same time never
+ * imports a half-written file.
+ */
+async function publishBundle(files) {
+  for (const file of files) {
+    const temp = `${file.path}.${randomUUID()}.tmp`
+    await promises.mkdir(path.dirname(file.path), { recursive: true })
+    await promises.writeFile(temp, file.contents)
+    await promises.rename(temp, file.path)
+  }
+}
+
+/**
  * Handles `npx quartz build`
  * @param {*} argv arguments for `build`
  */
@@ -355,6 +368,7 @@ export async function handleBuild(argv) {
   const ctx = await esbuild.context({
     entryPoints: [fp],
     outfile: cacheFile,
+    write: false,
     bundle: true,
     keepNames: true,
     minifyWhitespace: true,
@@ -444,6 +458,7 @@ export async function handleBuild(argv) {
       void esbuild.stop()
       process.exit(1)
     })
+    await publishBundle(result.outputFiles)
     release()
 
     if (argv.bundleInfo) {
