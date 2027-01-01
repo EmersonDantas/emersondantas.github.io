@@ -21,6 +21,9 @@ test("AD-02 the ad is labelled and has a single sponsored link to the conversati
     assert.match(ad, />R\$\u00a0815,40<\/strong>/)
     assert.match(ad, /href="https:\/\/aurum\.rocks\/#aurum-ai"[^>]*rel="sponsored noopener"/)
     assert.equal(ad.match(/<a /g)?.length, 1)
+    // O nome do link é só a ação; a conversa fica fora dele.
+    const link = ad.match(/<a [\s\S]*?<\/a>/)![0].replace(/<[^>]+>/g, "")
+    assert.equal(link.trim(), "Ver a conversa no Aurum")
   }
 })
 
