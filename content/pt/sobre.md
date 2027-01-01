@@ -6,7 +6,7 @@ translation: about
 
 ![Emerson Dantas](assets/emerson-profile-portrait.jpg)
 
-Sou Emerson Dantas, engenheiro de software sênior e arquiteto de soluções. Comecei na Universidade Federal da Paraíba, como monitor de Python e tutor de Java, e logo fui para projetos de verdade: pesquisa no laboratório ayty, a empresa júnior Eagle Soluções Digitais e o Apps4Society.
+Sou Emerson Dantas, engenheiro de software sênior e arquiteto de soluções. Comecei na Universidade Federal da Paraíba, como monitor de Python e tutor de Java, e logo fui para a prática: pesquisa no laboratório ayty, a empresa júnior Eagle Soluções Digitais e o Apps4Society.
 
 Desde então trabalhei com logística, serviços financeiros, comércio eletrônico e plataformas digitais. Passei por produto próprio, consultoria e empresas grandes. Hoje sou Senior Backend Software Engineer no Banco Inter, pela act digital.
 
