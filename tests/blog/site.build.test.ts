@@ -14,7 +14,8 @@ test("POST-01 post page shows title, date, reading time, tag and body in one col
   assert.match(html, /<a href="\.\.\/tags\/tecnologia"[^>]*>tecnologia<\/a>/)
   assert.match(html, /Corpo do primeiro post de teste\./)
   assert.match(html, /data-frame="full-width"/)
-  assert.doesNotMatch(html, /<aside/)
+  // O único bloco lateral permitido é o anúncio do Aurum.
+  assert.doesNotMatch(html, /<aside(?! class="aurum-ad)/)
 })
 
 test("UI-04 the fonts plugin quotes Source Serif 4 so body text can use it", () => {
