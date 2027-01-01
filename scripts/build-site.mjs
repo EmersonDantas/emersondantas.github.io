@@ -6,6 +6,7 @@ import path from "node:path"
 import { applyOgImageVersions } from "./og-image-version.mjs"
 import { writeLlmsTxt } from "./llms-txt.mjs"
 import { optimizeImages } from "./optimize-images.mjs"
+import { applySelfHostedFonts } from "./self-host-fonts.mjs"
 
 const [contentRoot, outDir] = process.argv.slice(2)
 if (!contentRoot || !outDir) {
@@ -47,6 +48,9 @@ await optimizeImages(outDir)
 // GitHub Pages serves 404.html from any missing URL, so header links must be absolute.
 // The root file is also the English 404: pick the search index from the requested path.
 prepareNotFoundPages(outDir)
+
+// Depois do 404: as URLs das fontes são absolutas e o CSS inline entra em todas as páginas.
+applySelfHostedFonts(outDir)
 
 // llms.txt reads the RSS and sitemap of each language, after the EN tree is in place
 // and the root sitemap is the union of both builds.
