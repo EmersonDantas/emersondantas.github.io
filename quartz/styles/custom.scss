@@ -85,6 +85,11 @@
   margin: 0 auto;
 }
 
+// With auto margins the column shrinks to its content, so a tag without posts would be narrower.
+body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
+  width: 100%;
+}
+
 // F4: estreitar somente a coluna de leitura para ~65–72 caracteres/linha em 18 px
 .page[data-frame="full-width"] main.center > article,
 .page[data-frame="full-width"] main.center > .page-header > .popover-hint,
