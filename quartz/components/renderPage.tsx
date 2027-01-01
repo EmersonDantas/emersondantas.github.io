@@ -115,9 +115,12 @@ export function pageResources(
   // Resolve to an empty index instead of rejecting so consumers (search, explorer, graph, …)
   // degrade gracefully rather than throwing uncaught errors on every page.
   const contentIndexScript =
-    `const fetchData = fetch("${contentIndexPath}")` +
+    // Requested on first use (search, the 404 redirect), not on every page view. The URL is
+    // resolved here because SPA navigations change what a relative path means.
+    `const contentIndexUrl = new URL("${contentIndexPath}", location.href).href;let contentIndexRequest;` +
+    `const fetchData = { then(ok, fail) { contentIndexRequest ??= fetch(contentIndexUrl)` +
     `.then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() })` +
-    `.catch(e => { console.warn("[Quartz] Could not load ${contentIndexPath} (" + e.message + "); is configuration.contentIndex disabled?"); return {} });` +
+    `.catch(e => { console.warn("[Quartz] Could not load ${contentIndexPath} (" + e.message + "); is configuration.contentIndex disabled?"); return {} }); return contentIndexRequest.then(ok, fail) }, catch(fail) { return this.then(undefined, fail) } };` +
     // Absolute URL of static/ (plugin assets live in static/plugins/<to>). Resolved once on the
     // first page, so it stays valid across SPA navigations.
     `window.quartzStaticUrl = new URL(${JSON.stringify(joinSegments(baseDir, "static") + "/")}, location.href).href` +

@@ -26,6 +26,7 @@ import sys
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WEB = ROOT / "assets" / "brand" / "fonts" / "web"
@@ -106,6 +107,9 @@ def subset_font(source: pathlib.Path, dest: pathlib.Path, codepoints: set[int]) 
     subsetter = subset.Subsetter(options=options)
     subsetter.populate(unicodes=chosen)
     subsetter.subset(font)
+    # Os @font-face do site declaram 400 a 600; o resto do eixo nunca é usado.
+    if "fvar" in font:
+        font = instantiateVariableFont(font, {"wght": (400, 400, 600)})
     dest.parent.mkdir(parents=True, exist_ok=True)
     font.flavor = "woff2"
     font.save(dest)

@@ -199,31 +199,6 @@ function pump() {
   }
 }
 
-// Links on screen are fetched only when they name a page the site has (the content index, plus
-// the folder and tag pages it doesn't list): a link in a layout to a page that doesn't exist
-// would otherwise log a 404 on every page view. Without a content index, any link counts.
-let known: Set<string> | undefined
-const knownReady: Promise<void> = (
-  typeof fetchData === "undefined" ? Promise.resolve({}) : fetchData
-).then((index) => {
-  const slugs = Object.keys(index ?? {})
-  if (slugs.length > 0) known = new Set(slugs)
-})
-
-function isKnownPage(url: URL): boolean {
-  if (!known) return true
-  const root = window.quartzStaticUrl ? new URL("..", window.quartzStaticUrl).pathname : "/"
-  if (!url.pathname.startsWith(root)) return false
-  let slug: string
-  try {
-    slug = decodeURI(url.pathname.slice(root.length)).replace(/\.html?$/i, "")
-  } catch {
-    return false
-  }
-  if (slug === "" || slug.endsWith("/")) slug += "index"
-  return known.has(slug) || slug.endsWith("index") || slug.startsWith("tags/")
-}
-
 let observed = new WeakSet<Element>()
 let queued = new Set<string>()
 
@@ -250,16 +225,16 @@ function watchViewport() {
       if (!entry.isIntersecting) continue
       observer?.unobserve(entry.target)
       const url = targetOf(entry.target as HTMLAnchorElement)
-      if (!url || !isKnownPage(url) || queued.has(keyOf(url))) continue
+      if (!url || queued.has(keyOf(url))) continue
       queued.add(keyOf(url))
       queue.push(url)
     }
     pump()
   })
   // after the other `nav` handlers have rendered their links (explorer, backlinks, …)
-  idle(() => knownReady.then(scan))
+  idle(scan)
 }
 
 // every page view (SPA navigations included) brings new links
 document.addEventListener("nav", watchViewport)
-document.addEventListener("render", () => idle(() => knownReady.then(scan)))
+document.addEventListener("render", () => idle(scan))

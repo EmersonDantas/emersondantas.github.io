@@ -5,6 +5,7 @@ import { copyFileSync, existsSync, readFileSync, renameSync, rmSync, writeFileSy
 import path from "node:path"
 import { applyOgImageVersions } from "./og-image-version.mjs"
 import { writeLlmsTxt } from "./llms-txt.mjs"
+import { bundleAssets } from "./bundle-assets.mjs"
 import { optimizeImages } from "./optimize-images.mjs"
 import { applySelfHostedFonts } from "./self-host-fonts.mjs"
 
@@ -52,6 +53,9 @@ prepareNotFoundPages(outDir)
 // Depois do 404: as URLs das fontes são absolutas e o CSS inline entra em todas as páginas.
 applySelfHostedFonts(outDir)
 
+// Por último entre os passos de HTML: lê as tags já com as URLs finais, inclusive as do 404.
+await bundleAssets(outDir)
+
 // llms.txt reads the RSS and sitemap of each language, after the EN tree is in place
 // and the root sitemap is the union of both builds.
 writeLlmsTxt(outDir)
@@ -80,8 +84,8 @@ function rewriteNotFoundHtml(file, basePath, switchSearchIndex) {
   html = html.replace(/\bsrc="\.\/([^"]*)"/g, `src="${basePath}$1"`)
   if (switchSearchIndex) {
     html = html.replace(
-      'fetch("/static/contentIndex.json")',
-      'fetch((location.pathname==="/en"||location.pathname.startsWith("/en/"))?"/en/static/contentIndex.json":"/static/contentIndex.json")',
+      'new URL("/static/contentIndex.json", location.href)',
+      'new URL((location.pathname==="/en"||location.pathname.startsWith("/en/"))?"/en/static/contentIndex.json":"/static/contentIndex.json", location.href)',
     )
   }
   writeFileSync(file, html)
