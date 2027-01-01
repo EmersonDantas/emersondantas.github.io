@@ -50,11 +50,13 @@ const LISTING_COPY = {
   pt: {
     tag: (name) => `Textos de Emerson Dantas com a tag ${name}.`,
     tagsIndex: "Todas as tags dos textos de Emerson Dantas.",
+    postsTitle: "Textos",
     postsIndex: "Todos os textos publicados por Emerson Dantas.",
   },
   en: {
     tag: (name) => `Posts by Emerson Dantas tagged ${name}.`,
     tagsIndex: "All tags on posts by Emerson Dantas.",
+    postsTitle: "Posts",
     postsIndex: "All posts published by Emerson Dantas.",
   },
 }
@@ -96,6 +98,12 @@ export function applyListingDescription(fileData, locale) {
   const generated = listingDescription(fileData, locale)
   if (!generated) return
   fileData.frontmatter = { ...(fileData.frontmatter ?? {}), description: generated }
+}
+
+/** The posts page is generated from the folder, so Quartz titles it with the folder's name. */
+export function applyListingTitle(fileData, locale) {
+  if (listingSlug(fileData?.slug) !== "posts") return
+  fileData.frontmatter = { ...(fileData.frontmatter ?? {}), title: listingCopy(locale).postsTitle }
 }
 
 function ownDescription(fileData) {

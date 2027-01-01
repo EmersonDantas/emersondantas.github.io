@@ -1,0 +1,48 @@
+{
+  "name": "next-posts",
+  "version": "1.0.0",
+  "description": "Next posts to read and the reading events for Analytics",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "next-posts",
+    "displayName": "Next posts",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "NextPosts": {
+        "displayName": "Next posts",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 8
+      }
+    },
+    "optionSchema": {
+      "title": {
+        "type": "string"
+      },
+      "readingTime": {
+        "type": "string"
+      },
+      "all": {
+        "type": "string"
+      }
+    }
+  }
+}

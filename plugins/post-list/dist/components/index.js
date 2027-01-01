@@ -8,7 +8,8 @@ export const PostList = (opts) => {
   const Component = ({ allFiles, cfg, displayClass }) => {
     const posts = sortPosts(allFiles ?? [])
     const cls = `post-list ${displayClass ?? ""}`.trim()
-    if (posts.length === 0) return h("section", { class: cls }, h("p", { class: "post-list-empty" }, emptyText))
+    if (posts.length === 0)
+      return h("section", { class: cls }, h("p", { class: "post-list-empty" }, emptyText))
     return h(
       "section",
       { class: cls },
@@ -16,7 +17,8 @@ export const PostList = (opts) => {
         "ul",
         null,
         posts.map((p) => {
-          const tag = p.frontmatter?.tags?.[0]
+          // "livros/um-livro" aparece só como "livros".
+          const tag = p.frontmatter?.tags?.[0]?.split("/")[0]
           const date = p.dates?.created
           return h(
             "li",
@@ -24,7 +26,13 @@ export const PostList = (opts) => {
             h(
               "p",
               { class: "post-meta" },
-              date ? h("time", { datetime: date.toISOString() }, formatDate(date, cfg?.locale ?? "en-US")) : null,
+              date
+                ? h(
+                    "time",
+                    { datetime: date.toISOString() },
+                    formatDate(date, cfg?.locale ?? "en-US"),
+                  )
+                : null,
               h("span", null, readingTime.replace("{n}", String(readingMinutes(p.text)))),
               tag ? h("a", { class: "post-tag", href: `./tags/${tag}` }, tag) : null,
             ),

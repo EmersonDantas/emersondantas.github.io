@@ -1,0 +1,45 @@
+{
+  "name": "theme-toggle",
+  "version": "1.0.0",
+  "description": "Theme button that keeps the reader's own choice",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "theme-toggle",
+    "displayName": "Theme toggle",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "ThemeToggle": {
+        "displayName": "Theme toggle",
+        "defaultPosition": "header",
+        "defaultPriority": 90
+      }
+    },
+    "optionSchema": {
+      "toDark": {
+        "type": "string"
+      },
+      "toLight": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -5,7 +5,11 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { spawnSync } from "node:child_process"
 import { validatePost, validateTree, TAGS } from "../../scripts/validate-content"
-import { counterpartHref, selfHref, switcherHref } from "../../plugins/language-switcher/dist/lib.js"
+import {
+  counterpartHref,
+  selfHref,
+  switcherHref,
+} from "../../plugins/language-switcher/dist/lib.js"
 import { h } from "preact"
 import { render } from "preact-render-to-string"
 import { LinkedinNote } from "../../plugins/linkedin-note/dist/components/index.js"
@@ -16,7 +20,8 @@ const ok = {
   description: "D",
   tags: ["tecnologia"],
 }
-const fields = (data: Record<string, unknown>, lang = "pt") => validatePost("f.md", lang, data).map((p) => p.field)
+const fields = (data: Record<string, unknown>, lang = "pt") =>
+  validatePost("f.md", lang, data).map((p) => p.field)
 
 test("PUB-02 a complete PT post passes", () => {
   assert.deepEqual(fields(ok), [])
@@ -49,10 +54,20 @@ test("PUB-02 a tag outside the language's set fails, and so does a post with no 
 })
 
 test("PUB-02 a book subtag is allowed under livros/ or books/ when the slug is kebab-case", () => {
-  assert.deepEqual(fields({ ...ok, tags: ["filosofia", "livros/licoes-sobre-a-brevidade-da-vida"] }), [])
+  assert.deepEqual(
+    fields({ ...ok, tags: ["filosofia", "livros/licoes-sobre-a-brevidade-da-vida"] }),
+    [],
+  )
   assert.deepEqual(fields({ ...ok, tags: ["livros/a1"] }), [])
   assert.deepEqual(fields({ ...ok, tags: ["books/on-the-shortness-of-life"] }, "en"), [])
-  for (const bad of ["tecnologia/ia", "livros/Com Acento", "livros/com acento", "livros/", "livros/a/b", "books/on-the-shortness-of-life"]) {
+  for (const bad of [
+    "tecnologia/ia",
+    "livros/Com Acento",
+    "livros/com acento",
+    "livros/",
+    "livros/a/b",
+    "books/on-the-shortness-of-life",
+  ]) {
     assert.deepEqual(fields({ ...ok, tags: [bad] }), ["tags"], bad)
   }
   assert.deepEqual(fields({ ...ok, tags: ["livros/On-The-Shortness"] }, "en"), ["tags"])
@@ -71,10 +86,16 @@ test("PUB-02 the CLI exits 1 and prints file and field for each problem", () => 
   const root = mkdtempSync(path.join(tmpdir(), "blog-validate-"))
   mkdirSync(path.join(root, "pt", "posts"), { recursive: true })
   const bad = path.join(root, "pt", "posts", "sem-descricao.md")
-  writeFileSync(bad, "---\ntitle: Sem descrição\ndate: 2026-12-17\ntags:\n  - carreira\n---\nTexto.\n")
+  writeFileSync(
+    bad,
+    "---\ntitle: Sem descrição\ndate: 2026-12-17\ntags:\n  - carreira\n---\nTexto.\n",
+  )
   const r = spawnSync("npx", ["tsx", "scripts/validate-content.ts", root], { encoding: "utf8" })
   assert.equal(r.status, 1)
-  assert.match(r.stderr, new RegExp(`${bad.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}: description is required`))
+  assert.match(
+    r.stderr,
+    new RegExp(`${bad.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}: description is required`),
+  )
   assert.match(r.stderr, /sem-descricao\.md: tags "carreira" is not allowed/)
 })
 
@@ -85,8 +106,13 @@ test("PUB-02 the test fixtures and the production content pass", () => {
 
 test("POST-02 the LinkedIn note links to the frontmatter URL with the configured label", () => {
   const C = LinkedinNote({ label: "Publicado originalmente no LinkedIn" })
-  const html = render(h(C, { fileData: { frontmatter: { linkedin: "https://www.linkedin.com/posts/x" } } }))
-  assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/posts\/x"[^>]*>Publicado originalmente no LinkedIn<\/a>/)
+  const html = render(
+    h(C, { fileData: { frontmatter: { linkedin: "https://www.linkedin.com/posts/x" } } }),
+  )
+  assert.match(
+    html,
+    /<a href="https:\/\/www\.linkedin\.com\/posts\/x"[^>]*>Publicado originalmente no LinkedIn<\/a>/,
+  )
   assert.equal(render(h(C, { fileData: { frontmatter: {} } })), "")
   assert.equal(render(h(C, { fileData: { frontmatter: { linkedin: "javascript:alert(1)" } } })), "")
 })
@@ -102,6 +128,8 @@ test("I18N a tag page emitted as tags/<tag>/index still switches on the parent t
   assert.equal(counterpartHref("tags/livros/licoes-sobre-a-brevidade-da-vida", {}, opts), null)
   assert.equal(selfHref("tags/livros/index", opts), "/tags/livros")
   assert.equal(selfHref("index", opts), "/")
+  assert.equal(counterpartHref("posts/index", {}, opts), "/en/posts/")
+  assert.equal(selfHref("posts/index", opts), "/posts/")
   assert.equal(selfHref("posts/o-tempo", opts), "/posts/o-tempo")
 })
 
@@ -116,7 +144,10 @@ test("I18N switcher falls back to the other language home when there is no count
   assert.equal(switcherHref("tags/livros/licoes-sobre-a-brevidade-da-vida", {}, opts), "/en/")
   assert.equal(switcherHref("tags", {}, opts), "/en/")
   assert.equal(switcherHref("posts/segundo-post", {}, opts), "/en/")
-  assert.equal(switcherHref("posts/primeiro-post", { translation: "posts/first-post" }, opts), "/en/posts/first-post")
+  assert.equal(
+    switcherHref("posts/primeiro-post", { translation: "posts/first-post" }, opts),
+    "/en/posts/first-post",
+  )
 })
 
 test("PUB-07 the editorial guide documents frontmatter, folders, tags and the PR flow", () => {
@@ -149,7 +180,10 @@ test("I18N-07 a translation pointing to a missing file fails naming both files",
   assert.equal(problems.length, 1)
   assert.equal(problems[0].file, src)
   assert.equal(problems[0].field, "translation")
-  assert.match(problems[0].message, new RegExp(path.join(root, "en/posts/nao-existe.md").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+  assert.match(
+    problems[0].message,
+    new RegExp(path.join(root, "en/posts/nao-existe.md").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+  )
   assert.match(problems[0].message, /does not exist/)
 })
 
@@ -158,11 +192,22 @@ test("I18N-07 a published page may not point to a draft translation; existing ta
     "en/posts/draft.md": "---\ndraft: true\n---\n",
     "en/posts/ok.md": "---\ntitle: ok\n---\n",
   })
-  const draftTarget = validateTranslation("pt/posts/a.md", "pt", { translation: "posts/draft" }, root)
+  const draftTarget = validateTranslation(
+    "pt/posts/a.md",
+    "pt",
+    { translation: "posts/draft" },
+    root,
+  )
   assert.equal(draftTarget.length, 1)
   assert.match(draftTarget[0].message, /is a draft/)
-  assert.deepEqual(validateTranslation("pt/posts/a.md", "pt", { translation: "posts/ok" }, root), [])
-  assert.deepEqual(validateTranslation("pt/posts/a.md", "pt", { translation: "posts/draft", draft: true }, root), [])
+  assert.deepEqual(
+    validateTranslation("pt/posts/a.md", "pt", { translation: "posts/ok" }, root),
+    [],
+  )
+  assert.deepEqual(
+    validateTranslation("pt/posts/a.md", "pt", { translation: "posts/draft", draft: true }, root),
+    [],
+  )
 })
 
 test("I18N-07 the CLI fails on a broken translation in any page, not only posts", () => {
@@ -172,12 +217,17 @@ test("I18N-07 the CLI fails on a broken translation in any page, not only posts"
   assert.match(r.stderr, /sobre\.md: translation points to .*en\/about\.md, which does not exist/)
 })
 
-test("PUB-01 a published page may not link to a translation written as draft: \"true\" (Quartz treats it as a draft)", () => {
+test('PUB-01 a published page may not link to a translation written as draft: "true" (Quartz treats it as a draft)', () => {
   const root = tree({
     "pt/posts/a.md": "---\ntitle: a\ntranslation: notes/rascunho\n---\n",
     "en/notes/rascunho.md": '---\ntitle: r\ndraft: "true"\n---\n',
   })
-  const t = validateTranslation(path.join(root, "pt/posts/a.md"), "pt", { translation: "notes/rascunho" }, root)
+  const t = validateTranslation(
+    path.join(root, "pt/posts/a.md"),
+    "pt",
+    { translation: "notes/rascunho" },
+    root,
+  )
   assert.equal(t.length, 1)
   assert.match(t[0].message, /is a draft/)
   const all = validateTree(root).map((p) => `${path.relative(root, p.file)} ${p.field}`)
@@ -189,11 +239,15 @@ test("PUB-02 JavaScript frontmatter is refused without running it", () => {
   const g = globalThis as { __blogFrontmatterRan?: boolean }
   delete g.__blogFrontmatterRan
   const root = tree({
-    "pt/posts/js.md": "---js\n{ title: (globalThis.__blogFrontmatterRan = true, 'x') }\n---\nTexto.\n",
+    "pt/posts/js.md":
+      "---js\n{ title: (globalThis.__blogFrontmatterRan = true, 'x') }\n---\nTexto.\n",
   })
   const problems = validateTree(root)
   assert.equal(g.__blogFrontmatterRan, undefined)
-  assert.deepEqual(problems.map((p) => [path.relative(root, p.file), p.field]), [["pt/posts/js.md", "frontmatter"]])
+  assert.deepEqual(
+    problems.map((p) => [path.relative(root, p.file), p.field]),
+    [["pt/posts/js.md", "frontmatter"]],
+  )
   assert.match(problems[0].message, /must be YAML/)
 })
 
@@ -203,10 +257,21 @@ test("PUB-02 a description containing ]]> fails, since the RSS feed wraps it in 
 
 test("I18N-07 a translation must be a site slug: no leading slash, dot segments, scheme or accents", () => {
   const root = tree({ "en/posts/ok.md": "---\ntitle: ok\n---\n" })
-  for (const bad of ["/evil.com/x", "//evil.com/x", "../posts/ok", "https://evil.com/x", "posts/Reflexão", "posts/ok/", ""]) {
+  for (const bad of [
+    "/evil.com/x",
+    "//evil.com/x",
+    "../posts/ok",
+    "https://evil.com/x",
+    "posts/Reflexão",
+    "posts/ok/",
+    "",
+  ]) {
     const p = validateTranslation("pt/posts/a.md", "pt", { translation: bad }, root)
     assert.equal(p.length, 1, bad)
     assert.match(p[0].message, /must be a slug/, bad)
   }
-  assert.deepEqual(validateTranslation("pt/posts/a.md", "pt", { translation: "posts/ok" }, root), [])
+  assert.deepEqual(
+    validateTranslation("pt/posts/a.md", "pt", { translation: "posts/ok" }, root),
+    [],
+  )
 })

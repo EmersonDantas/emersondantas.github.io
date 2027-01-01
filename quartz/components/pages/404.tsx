@@ -188,18 +188,12 @@ NotFound.beforeDOMLoaded = `
 NotFound.afterDOMLoaded = `
 var notFoundNavEn = [
   ["Home", "/en/"],
-  ["Technology", "/en/tags/technology"],
-  ["Life", "/en/tags/life"],
-  ["Philosophy", "/en/tags/philosophy"],
-  ["Books", "/en/tags/books"],
+  ["Posts", "/en/posts/"],
   ["About", "/en/about"]
 ];
 var notFoundNavPt = [
   ["Início", "/"],
-  ["Tecnologia", "/tags/tecnologia"],
-  ["Vida", "/tags/vida"],
-  ["Filosofia", "/tags/filosofia"],
-  ["Livros", "/tags/livros"],
+  ["Textos", "/posts/"],
   ["Sobre", "/sobre"]
 ];
 
@@ -244,6 +238,11 @@ function localizeNotFoundChrome(en) {
   var searchButton = document.querySelector(".search-button");
   setAttr(searchButton, "aria-label", en ? "Search" : "Pesquisar");
   setText(searchButton ? searchButton.querySelector("p") : null, en ? "Search" : "Pesquisar");
+  var search = document.querySelector(".search");
+  setAttr(search, "data-no-results", en ? "No posts found." : "Nenhum texto encontrado.");
+  setAttr(search, "data-no-results-hint", en ? "Try another word." : "Tente outra palavra.");
+  setAttr(search, "data-close", en ? "Close" : "Fechar");
+  setText(document.querySelector(".search-close"), en ? "Close" : "Fechar");
   var searchBar = document.querySelector(".search-bar");
   setAttr(searchBar, "aria-label", en ? "Search for something..." : "Pesquisar por algo");
   setAttr(searchBar, "placeholder", en ? "Search for something..." : "Pesquisar por algo");
@@ -257,19 +256,16 @@ function localizeNotFoundChrome(en) {
     switcher.setAttribute("aria-label", en ? "Ler em português" : "Read in English");
   }
 
+  // theme-toggle lê estes dois textos a cada troca de tema.
   var dark = document.documentElement.getAttribute("saved-theme") === "dark";
-  var themeLabel = en ? (dark ? "Light mode" : "Dark mode") : dark ? "Tema claro" : "Tema escuro";
+  var toDark = en ? "Dark theme" : "Tema escuro";
+  var toLight = en ? "Light theme" : "Tema claro";
   var darkBtn = document.querySelector("button.darkmode");
-  setAttr(darkBtn, "aria-label", themeLabel);
-  var icons = darkBtn ? darkBtn.querySelectorAll("svg") : [];
-  if (icons[0]) {
-    icons[0].setAttribute("aria-label", en ? "Dark mode" : "Tema escuro");
-    setText(icons[0].querySelector("title"), en ? "Dark mode" : "Tema escuro");
-  }
-  if (icons[1]) {
-    icons[1].setAttribute("aria-label", en ? "Light mode" : "Tema claro");
-    setText(icons[1].querySelector("title"), en ? "Light mode" : "Tema claro");
-  }
+  setAttr(darkBtn, "data-to-dark", toDark);
+  setAttr(darkBtn, "data-to-light", toLight);
+  setAttr(darkBtn, "aria-label", dark ? toLight : toDark);
+  var icons = darkBtn ? darkBtn.querySelectorAll("title") : [];
+  for (var k = 0; k < icons.length; k++) setText(icons[k], dark ? toLight : toDark);
 
   var rss = document.querySelector("a.rss-link");
   if (rss) {

@@ -18,10 +18,9 @@ test("TAG-02 counts above one use the right plural in Portuguese", () => {
   assert.equal(count(tagTexts(listing("10 items with this tag."))), "10 items with this tag.")
 })
 
-test("TAG-03 the column of tag pages keeps its full width when there is little text", () => {
+test("TAG-03 every page's column has the same width, even with little text", () => {
   const css = [...allTextFiles()].filter(([f]) => /bundle\/site-.*\.css$/.test(f)).map(([, c]) => c)
-  const rule = /body\[data-slug\^=['"]?tags\\?\/['"]?\][^{}]*main\.center\s*\{\s*width:\s*100%/
+  const rule =
+    /main\.center\s*\{[^{}]*\bwidth:\s*100%;[^{}]*max-width:\s*var\(--brand-reading-measure\)/
   assert.ok(css.some((c) => rule.test(c)))
-  assert.match(read("tags/filosofia.html"), /<body[^>]*data-slug="tags\/filosofia"/)
-  assert.match(read("en/tags/life.html"), /<body[^>]*data-slug="tags\/life"/)
 })

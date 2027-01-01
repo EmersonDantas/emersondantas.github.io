@@ -2,6 +2,7 @@ import { h } from "preact"
 import {
   buttondownSubscribePage,
   buttondownUsername,
+  isSubscribePage,
 } from "../../email-subscribe/dist/buttondown.js"
 
 export const EmailSubscribeLink = (opts) => {
@@ -9,8 +10,10 @@ export const EmailSubscribeLink = (opts) => {
   const username = buttondownUsername(opts)
   const href = buttondownSubscribePage(username)
 
-  const Component = ({ displayClass }) =>
-    h(
+  const Component = ({ fileData, displayClass }) => {
+    // Onde o formulário já aparece, o link só o repetiria.
+    if (isSubscribePage(fileData?.slug)) return null
+    return h(
       "footer",
       { class: `email-subscribe-footer ${displayClass ?? ""}`.trim() },
       h(
@@ -23,6 +26,7 @@ export const EmailSubscribeLink = (opts) => {
         label,
       ),
     )
+  }
 
   Component.css = `
 .page[data-frame="full-width"] > #quartz-body > footer.email-subscribe-footer {

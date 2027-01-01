@@ -8,7 +8,9 @@ export function navHref(slug, target) {
 }
 
 function isCurrent(slug, target) {
-  return target === "" ? slug === "index" : slug === target
+  if (target === "") return slug === "index"
+  // "posts/" é a página da pasta, que o Quartz chama de "posts/index".
+  return slug === (target.endsWith("/") ? `${target}index` : target)
 }
 
 export const SiteNav = (opts) => {

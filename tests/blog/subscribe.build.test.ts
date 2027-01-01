@@ -92,14 +92,14 @@ test("SUB-02 tag, folder and about pages do not show the subscribe form", () => 
   }
 })
 
-test("SUB-03 every page has a discrete footer link to the Buttondown subscribe page", () => {
+test("SUB-03 pages without the form have a discrete footer link to the Buttondown subscribe page", () => {
   const href = `https://buttondown.com/${BUTTONDOWN_USERNAME}`
   for (const [page, label] of [
-    ["index.html", PT.footer],
-    ["posts/primeiro-post.html", PT.footer],
+    ["sobre.html", PT.footer],
+    ["posts/index.html", PT.footer],
     ["tags/vida.html", PT.footer],
-    ["en/index.html", EN.footer],
-    ["en/posts/first-post.html", EN.footer],
+    ["en/about.html", EN.footer],
+    ["en/posts/index.html", EN.footer],
   ] as const) {
     const html = read(page)
     assert.match(

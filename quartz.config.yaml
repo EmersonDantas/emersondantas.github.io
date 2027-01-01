@@ -119,17 +119,30 @@ plugins:
     layout:
       position: header
       priority: 10
+  # Estes dois entram por dentro dos plugins do blog, que corrigem textos e comportamento.
   - source: "@quartz-community/search"
+    enabled: false
+  - source: "@quartz-community/darkmode"
+    enabled: false
+  - source: ./plugins/blog-search
+    enabled: true
+    options:
+      noResults: Nenhum texto encontrado.
+      noResultsHint: Tente outra palavra.
+      close: Fechar
+    order: 50
     layout:
       position: header
       priority: 80
-      group: null
-      groupOptions: null
-  - source: "@quartz-community/darkmode"
+  - source: ./plugins/theme-toggle
+    enabled: true
+    options:
+      toDark: Tema escuro
+      toLight: Tema claro
+    order: 50
     layout:
       position: header
       priority: 90
-      group: null
   - source: "@quartz-community/tag-list"
     enabled: true
   # Date and reading time belong to posts only; other pages would show a checkout date.
@@ -139,6 +152,27 @@ plugins:
   - source: "@quartz-community/article-title"
     layout:
       condition: not-index
+  - source: ./plugins/byline
+    enabled: true
+    options:
+      prefix: Por
+      name: Emerson Dantas
+      role: engenheiro de software sênior e arquiteto de soluções
+      href: sobre
+    order: 50
+    layout:
+      position: beforeBody
+      priority: 15
+      condition: has-tags
+  # Temas com textos, só no alto da página /posts/.
+  - source: ./plugins/topic-list
+    enabled: true
+    options:
+      label: Temas
+    order: 50
+    layout:
+      position: beforeBody
+      priority: 40
   - source: ./plugins/margin-note
     enabled: true
     options:
@@ -154,10 +188,7 @@ plugins:
       ariaLabel: Navegação
       links:
         - { label: Início, href: "" }
-        - { label: Tecnologia, href: tags/tecnologia }
-        - { label: Vida, href: tags/vida }
-        - { label: Filosofia, href: tags/filosofia }
-        - { label: Livros, href: tags/livros }
+        - { label: Textos, href: posts/ }
         - { label: Sobre, href: sobre }
     order: 50
     layout:
@@ -197,6 +228,18 @@ plugins:
     layout:
       position: afterBody
       priority: 5
+  # Dois próximos textos no fim de cada post e os eventos de leitura do Analytics.
+  - source: ./plugins/next-posts
+    enabled: true
+    options:
+      title: Leia também
+      readingTime: Leitura de {n} min
+      all: Todos os textos
+    order: 50
+    layout:
+      position: afterBody
+      priority: 8
+      condition: has-tags
   - source: ./plugins/language-switcher
     enabled: true
     options:
