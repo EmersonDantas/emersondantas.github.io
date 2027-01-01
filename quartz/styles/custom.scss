@@ -559,6 +559,12 @@ main.center > hr {
   }
 }
 
+// width/height no HTML reservam o espaço; height:auto impede o atributo de
+// esticar a imagem quando max-width:100% reduz a largura.
+img {
+  height: auto;
+}
+
 // About page portrait (PT and EN)
 img[src$="emerson-profile-portrait.jpg"] {
   width: 160px;
