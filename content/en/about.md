@@ -6,7 +6,7 @@ translation: sobre
 
 ![Emerson Dantas](assets/emerson-profile-portrait.jpg)
 
-I'm Emerson Dantas, a senior software engineer and solutions architect. I started at the Federal University of Paraíba, as a Python teaching assistant and a Java tutor, and soon moved to real projects: research at the ayty lab, the Eagle Soluções Digitais student company and Apps4Society.
+I'm Emerson Dantas, a senior software engineer and solutions architect. I started at the Federal University of Paraíba, as a Python teaching assistant and a Java tutor, and soon moved into hands-on work: research at the ayty lab, the Eagle Soluções Digitais student company and Apps4Society.
 
 Since then I have worked in logistics, financial services, e-commerce and digital platforms. I have been through in-house products, consulting and large companies. Today I'm a Senior Backend Software Engineer at Banco Inter, through act digital.
 
