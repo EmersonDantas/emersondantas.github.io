@@ -173,6 +173,22 @@ plugins:
       position: afterBody
       priority: 10
       condition: is-index
+  # O único anúncio de cada post. Sai depois do texto e scripts/place-ad.mjs o leva para o meio do
+  # artigo no HTML final, então ele não entra no RSS, na busca nem no llms.txt.
+  - source: ./plugins/aurum-ad
+    enabled: true
+    options:
+      label: Anúncio · projeto do autor
+      title: Pergunte antes de gastar.
+      body: Veja se uma compra cabe no mês. Registre seus gastos sem conectar seu banco.
+      exampleLabel: Exemplo
+      question: Um tênis de R$ 400 cabe este mês?
+      answer: Cabe. Depois da compra, sobram R$ 815,40.
+      cta: Conhecer o Aurum
+    order: 50
+    layout:
+      position: afterBody
+      priority: 1
   - source: ./plugins/linkedin-note
     enabled: true
     options:

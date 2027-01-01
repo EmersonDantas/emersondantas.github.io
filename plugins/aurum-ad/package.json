@@ -1,0 +1,63 @@
+{
+  "name": "aurum-ad",
+  "version": "1.0.0",
+  "description": "The single ad of a post: Aurum, the personal finance app of the author",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "aurum-ad",
+    "displayName": "Aurum ad",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "AurumAd": {
+        "displayName": "Aurum ad",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 1
+      }
+    },
+    "optionSchema": {
+      "label": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "body": {
+        "type": "string"
+      },
+      "exampleLabel": {
+        "type": "string"
+      },
+      "question": {
+        "type": "string"
+      },
+      "answer": {
+        "type": "string"
+      },
+      "cta": {
+        "type": "string"
+      },
+      "note": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -354,6 +354,166 @@ body[data-slug^="tags/"] .page[data-frame="full-width"] main.center {
   }
 }
 
+// Anúncio do Aurum: textos e link no estilo do blog; as cores do Aurum ficam só dentro do painel.
+// Entre seções na coluna e, com margem livre, ao lado do texto, como a nota de margem.
+.aurum-ad {
+  --ad-panel: #f5ead8;
+  --ad-panel-border: #f5ead8;
+  --ad-answer: #f9f4ed;
+  --ad-text: #201e1d;
+  --ad-muted: #645c50;
+  --ad-logo: #3a4247;
+  box-sizing: border-box;
+  margin: 2.2rem 0 1.5rem;
+  padding: 1rem 0 0.35rem;
+  border: solid var(--lightgray);
+  border-width: 1px 0;
+}
+:root[saved-theme="dark"] .aurum-ad {
+  --ad-panel: #24201b;
+  --ad-panel-border: #8c785f;
+  --ad-answer: #342c24;
+  --ad-text: #f5ead8;
+  --ad-muted: #c0b6a5;
+  --ad-logo: #f5ead8;
+}
+.aurum-ad p {
+  margin: 0;
+}
+.aurum-ad .aurum-ad-label {
+  margin-bottom: 0.65rem;
+  font-family: var(--codeFont);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--gray);
+}
+.aurum-ad .aurum-ad-title {
+  font-family: var(--headerFont);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+  color: var(--dark);
+}
+.aurum-ad .aurum-ad-body {
+  margin: 0.35rem 0 0.75rem;
+  font-family: var(--bodyFont);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--darkgray);
+}
+.aurum-ad-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  max-width: 360px;
+  padding: 1rem;
+  border: 1px solid var(--ad-panel-border);
+  border-radius: 3px;
+  background: var(--ad-panel);
+  color: var(--ad-text);
+}
+.aurum-ad-logo {
+  display: block;
+  width: auto;
+  height: 22px;
+  margin-bottom: 0.3rem;
+  align-self: flex-start;
+  color: var(--ad-logo);
+}
+.aurum-ad .aurum-ad-example {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-family: var(--uiFont);
+  font-size: 0.75rem;
+  line-height: 22px;
+  color: var(--ad-muted);
+}
+.aurum-ad .aurum-ad-question,
+.aurum-ad .aurum-ad-answer {
+  max-width: 90%;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--uiFont);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.aurum-ad .aurum-ad-question {
+  align-self: flex-end;
+  border-radius: 14px 14px 3px 14px;
+  background: #8c491a;
+  color: #f9f4ed;
+}
+.aurum-ad .aurum-ad-answer {
+  align-self: flex-start;
+  border-radius: 14px 14px 14px 3px;
+  background: var(--ad-answer);
+}
+.aurum-ad .aurum-ad-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  font-family: var(--uiFont);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+.aurum-ad-action a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.aurum-ad-action a:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+.aurum-ad-note {
+  flex-basis: 100%;
+  padding-bottom: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--gray);
+}
+.search .aurum-ad {
+  display: none;
+}
+@media (min-width: 1140px) {
+  article .aurum-ad {
+    position: absolute;
+    width: 230px;
+    margin: 1.2rem 0 0 calc(var(--brand-reading-measure) + 2.25rem);
+    padding: 0.35rem 0 0;
+    border: 0;
+  }
+  article .aurum-ad-panel {
+    padding: 0.75rem;
+  }
+  article .aurum-ad .aurum-ad-example {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  article .aurum-ad .aurum-ad-title {
+    font-size: 1.125rem;
+    line-height: 1.375rem;
+  }
+  article .aurum-ad .aurum-ad-body {
+    font-size: 0.9375rem;
+  }
+  article .aurum-ad .aurum-ad-question,
+  article .aurum-ad .aurum-ad-answer {
+    max-width: 94%;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+  }
+}
+@media print {
+  .aurum-ad {
+    display: none;
+  }
+}
+
 // F3 + F4 + F1: corpo de leitura, subtítulos, citações e grifos
 article {
   line-height: 1.7;

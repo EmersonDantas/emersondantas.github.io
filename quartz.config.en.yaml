@@ -24,6 +24,16 @@ plugins:
     options:
       emptyText: First posts coming soon.
       readingTime: "{n} min read"
+  - source: ./plugins/aurum-ad
+    options:
+      label: Ad · by the author
+      title: Ask before you spend.
+      body: See whether a purchase fits your month. Log your spending without connecting your bank.
+      exampleLabel: Example
+      question: Can I afford R$ 400 sneakers this month?
+      answer: Yes. After buying them, you have R$ 815.40 left.
+      cta: Explore Aurum
+      note: App available only in Portuguese
   - source: ./plugins/linkedin-note
     options:
       label: Originally published on LinkedIn
