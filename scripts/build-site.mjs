@@ -5,6 +5,7 @@ import { copyFileSync, existsSync, readFileSync, renameSync, rmSync, writeFileSy
 import path from "node:path"
 import { applyOgImageVersions } from "./og-image-version.mjs"
 import { writeLlmsTxt } from "./llms-txt.mjs"
+import { optimizeImages } from "./optimize-images.mjs"
 
 const [contentRoot, outDir] = process.argv.slice(2)
 if (!contentRoot || !outDir) {
@@ -38,6 +39,10 @@ mergeSitemaps(outDir)
 // HTML and OG images are emitted in parallel, so the content hash is applied after
 // both language builds, when every generated image is already on disk.
 applyOgImageVersions(outDir)
+
+// Variantes WebP e srcset só depois das duas árvores (PT e EN) estarem no lugar:
+// as páginas em inglês apontam para ../../posts/images, os mesmos arquivos da raiz.
+await optimizeImages(outDir)
 
 // GitHub Pages serves 404.html from any missing URL, so header links must be absolute.
 // The root file is also the English 404: pick the search index from the requested path.
