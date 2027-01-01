@@ -3,31 +3,31 @@ import assert from "node:assert/strict"
 import { placeAd } from "../../scripts/place-ad.mjs"
 import { allTextFiles } from "./helpers/build"
 
-const POST = /^(en\/)?posts\/(?!index\.html$)[^/]+\.html$/
+const POST = /^posts\/(?!index\.html$)[^/]+\.html$/
 const ads = (html: string) => html.match(/<aside class="aurum-ad/g)?.length ?? 0
 
-test("AD-01 every post has one ad and no other page has any", () => {
+test("AD-01 every Portuguese post has one ad; English posts and other pages have none", () => {
   const pages = [...allTextFiles()].filter(([f]) => f.endsWith(".html"))
   assert.ok(pages.some(([f]) => f.startsWith("posts/") && POST.test(f)))
-  assert.ok(pages.some(([f]) => f.startsWith("en/posts/") && POST.test(f)))
+  assert.ok(pages.some(([f]) => f.startsWith("en/posts/")))
   for (const [file, html] of pages) assert.equal(ads(html), POST.test(file) ? 1 : 0, file)
 })
 
-test("AD-02 the ad is labelled, its link is sponsored and its text follows the page language", () => {
+test("AD-02 the ad is labelled and has a single sponsored link to the conversation", () => {
   for (const [file, html] of allTextFiles()) {
     if (!POST.test(file)) continue
     const ad = html.match(/<aside class="aurum-ad[\s\S]*?<\/aside>/)![0]
-    const english = file.startsWith("en/")
-    assert.match(ad, english ? />Ad · by the author</ : />Anúncio · projeto do autor</)
-    assert.equal(ad.includes("App available only in Portuguese"), english)
-    assert.match(ad, /<a href="https:\/\/aurum\.rocks\/"[^>]*rel="sponsored noopener"/)
+    assert.match(ad, />Anúncio</)
+    assert.match(ad, />R\$\u00a0815,40<\/strong>/)
+    assert.match(ad, /href="https:\/\/aurum\.rocks\/#aurum-ai"[^>]*rel="sponsored noopener"/)
+    assert.equal(ad.match(/<a /g)?.length, 1)
   }
 })
 
 test("AD-03 the ad text stays out of feeds, search index and llms files", () => {
   for (const [file, text] of allTextFiles()) {
     if (!/\.(xml|json|txt)$/.test(file)) continue
-    assert.doesNotMatch(text, /Pergunte antes de gastar|Ask before you spend/, file)
+    assert.doesNotMatch(text, /Pergunte antes de gastar/, file)
   }
 })
 
