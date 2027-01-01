@@ -57,7 +57,8 @@ export default (() => {
     const coreScript = js.find(
       (r) => r.loadTime === "beforeDOMReady" && r.contentType === "external",
     )
-    // Official gtag.js snippet. CI sets BLOG_ENV=production for the published build;
+    // Official gtag.js snippet, with the library itself requested after the page has loaded (or on
+    // the first interaction). Calls made before that wait in dataLayer. CI sets BLOG_ENV=production for the published build;
     // local `blog:build` and `quartz build --serve` leave it unset so preview stays untracked.
     const enableGoogleAnalytics = process.env.BLOG_ENV === "production" && !ctx.argv?.serve
 
@@ -65,13 +66,30 @@ export default (() => {
       <head>
         {enableGoogleAnalytics && (
           <>
-            <script async src="https://www.googletagmanager.com/gtag/js?id=G-26D6G44GQ4"></script>
             <script
               dangerouslySetInnerHTML={{
                 __html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-26D6G44GQ4');`,
+  gtag('config', 'G-26D6G44GQ4');
+  (function(){
+    var started = false;
+    function load(){
+      if (started) return;
+      started = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-26D6G44GQ4';
+      document.head.appendChild(s);
+    }
+    ['pointerdown','keydown','scroll'].forEach(function(e){
+      addEventListener(e, load, { once: true, passive: true });
+    });
+    addEventListener('load', function(){
+      if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2000 });
+      else setTimeout(load, 200);
+    });
+  })();`,
               }}
             />
           </>

@@ -981,7 +981,7 @@ test("NOTFOUND-01 the 404 page uses the site header and offers PT and EN recover
   )
   assert.match(
     html,
-    /fetch\(\(location\.pathname==="\/en"\|\|location\.pathname\.startsWith\("\/en\/"\)\)\?"\/en\/static\/contentIndex\.json":"\/static\/contentIndex\.json"\)/,
+    /new URL\(\(location\.pathname==="\/en"\|\|location\.pathname\.startsWith\("\/en\/"\)\)\?"\/en\/static\/contentIndex\.json":"\/static\/contentIndex\.json", location\.href\)/,
   )
   assert.doesNotMatch(html, /Esta página é privada ou não existe/)
   assert.doesNotMatch(html, /<h1>404<\/h1>/)

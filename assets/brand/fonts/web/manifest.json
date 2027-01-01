@@ -3,67 +3,67 @@
   "faces": [
     {
       "file": "newsreader-latin.woff2",
-      "bytes": 57280,
+      "bytes": 38236,
       "sourceBytes": 58084,
       "glyphs": 260,
       "chars": 219,
       "axes": [
         {
           "tag": "wght",
-          "min": 200.0,
+          "min": 400.0,
           "default": 400.0,
-          "max": 800.0
+          "max": 600.0
         }
       ]
     },
     {
       "file": "source-serif-4-latin.woff2",
-      "bytes": 51336,
+      "bytes": 33044,
       "sourceBytes": 50936,
       "glyphs": 325,
       "chars": 226,
       "axes": [
         {
           "tag": "wght",
-          "min": 200.0,
+          "min": 400.0,
           "default": 400.0,
-          "max": 900.0
+          "max": 600.0
         }
       ]
     },
     {
       "file": "source-serif-4-italic-latin.woff2",
-      "bytes": 51668,
+      "bytes": 33696,
       "sourceBytes": 51576,
       "glyphs": 330,
       "chars": 226,
       "axes": [
         {
           "tag": "wght",
-          "min": 200.0,
+          "min": 400.0,
           "default": 400.0,
-          "max": 900.0
+          "max": 600.0
         }
       ]
     },
     {
       "file": "ibm-plex-sans-latin.woff2",
-      "bytes": 44076,
+      "bytes": 33892,
       "sourceBytes": 45712,
       "glyphs": 260,
       "chars": 227,
       "axes": [
         {
           "tag": "wght",
-          "min": 100.0,
+          "min": 400.0,
           "default": 400.0,
-          "max": 700.0
+          "max": 600.0
         }
       ]
     },
     {
       "file": "ibm-plex-mono-400-latin.woff2",
-      "bytes": 13624,
+      "bytes": 13700,
       "sourceBytes": 14648,
       "glyphs": 270,
       "chars": 224,
@@ -71,7 +71,7 @@
     },
     {
       "file": "ibm-plex-mono-500-latin.woff2",
-      "bytes": 13864,
+      "bytes": 13924,
       "sourceBytes": 14904,
       "glyphs": 270,
       "chars": 224,

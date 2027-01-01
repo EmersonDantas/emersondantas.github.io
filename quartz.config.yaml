@@ -100,6 +100,13 @@ plugins:
     enabled: false
   - source: "@quartz-community/page-title"
     enabled: false
+  # Recursos do Obsidian que o blog não usa; cada um manda CSS e JS para todas as páginas.
+  - source: "@quartz-community/canvas-page"
+    enabled: false
+  - source: "@quartz-community/bases-page"
+    enabled: false
+  - source: "@quartz-community/encrypted-pages"
+    enabled: false
   # Site name: h1 on the home page, a non-heading everywhere else. Same class as page-title.
   - source: ./plugins/seo
     enabled: true
