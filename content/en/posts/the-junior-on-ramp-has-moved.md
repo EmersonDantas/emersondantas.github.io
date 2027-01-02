@@ -5,6 +5,10 @@ description: "A study of more than 5,000 companies shows a drop of about 40% in 
 tags:
   - technology
 translation: posts/a-porta-de-entrada-de-junior-mudou-de-lugar
+sources:
+  - title: "AI-Assisted Programming and Labor Demand"
+    by: "Lindsey Raymond and Eleanor Wiske Dillon, 2026"
+    url: https://arxiv.org/abs/2611.31083
 ---
 
 It has become common to hear the categorical claim that artificial intelligence ended the junior developer job. The most recent data on the technology labor market tell a more specific story — and a more useful one for anyone trying to get in, or to hire, today.

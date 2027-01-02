@@ -6,6 +6,13 @@ tags:
   - filosofia
   - livros/licoes-sobre-a-brevidade-da-vida
 translation: posts/life-is-not-short-but-the-time-is-not-ours
+sources:
+  - title: "Lições sobre a brevidade da vida"
+    by: "Sêneca, tradução de Rodrigo Tadeu Gonçalves, Goya, ISBN 978-85-7657-732-4"
+  - title: "Eclesiastes 3"
+    by: "Bíblia, Nova Almeida Atualizada"
+  - title: "Confissão de Fé de Westminster"
+  - title: "Breve Catecismo de Westminster"
 ---
 
 Parei na página 14 com o marca-texto ainda destampado. O livro é _Lições sobre a brevidade da vida_, de Sêneca, edição da Goya, ISBN 978-85-7657-732-4, traduzida do latim por Rodrigo Tadeu Gonçalves. O diálogo se chama _Sobre a brevidade da vida — Para Paulino_. No capítulo 1, dois trechos ficaram amarelos quase ao mesmo tempo.

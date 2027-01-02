@@ -6,6 +6,16 @@ tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7538626915088400384
 translation: posts/more-ai-throughput-requires-a-rehearsed-rollback
+sources:
+  - title: "State of AI-assisted Software Development 2025"
+    by: "DORA, 2025"
+    url: https://dora.dev/dora-report-2025
+  - title: "Capabilities: Version control"
+    by: "DORA"
+    url: https://dora.dev/capabilities/version-control/
+  - title: "Moral letters to Lucilius, Letter 91"
+    by: "Sêneca, Wikisource"
+    url: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_91
 ---
 
 Mais vazão de código com inteligência artificial pede um botão de desfazer bem afiado. Quando o ritmo de geração sobe, a pergunta operacional mais relevante não é apenas o quanto o time consegue colocar em produção por semana, mas em quanto tempo — e com que segurança — consegue voltar atrás quando uma mudança se comporta mal.

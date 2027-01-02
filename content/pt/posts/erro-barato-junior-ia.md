@@ -6,6 +6,7 @@ tags:
   - tecnologia
 linkedin: https://pt.linkedin.com/posts/dantasemerson_o-j%C3%BAnior-nunca-foi-contratado-pra-escrever-activity-7536754178409517056-WhpI
 translation: posts/juniors-were-never-hired-to-write-code-fast
+sources: []
 ---
 
 O desenvolvedor júnior nunca foi contratado para escrever código rápido. A afirmação soa estranha num mercado acostumado a medir entregas em tarefas fechadas e pull requests, mas descreve com precisão o contrato implícito da engenharia de software nas últimas décadas.

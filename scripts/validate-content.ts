@@ -75,6 +75,13 @@ function isLinkedin(v: unknown): boolean {
   }
 }
 
+function isSource(v: unknown): boolean {
+  if (typeof v !== "object" || v === null) return false
+  const { title, by, url } = v as Record<string, unknown>
+  if (!nonEmpty(title) || (by !== undefined && !nonEmpty(by))) return false
+  return url === undefined || (typeof url === "string" && /^https:\/\/[^\s/]+/.test(url))
+}
+
 export function validatePost(file: string, lang: string, data: Record<string, unknown>): Problem[] {
   const out: Problem[] = []
   const add = (field: string, message: string) => out.push({ file, field, message })
@@ -96,6 +103,10 @@ export function validatePost(file: string, lang: string, data: Record<string, un
       if (allowed.includes(tag) || isBookSubtag(lang, tag)) continue
       add("tags", `"${tag}" is not allowed; use: ${tagHint}`)
     }
+  // Todo post termina com as fontes. `sources: []` declara que o texto não cita nenhuma.
+  if (!Array.isArray(data.sources)) add("sources", "is required; use [] when the post cites none")
+  else if (!data.sources.every(isSource))
+    add("sources", "each item needs a title, and url must be https:// when present")
   if (data.linkedin !== undefined && !isLinkedin(data.linkedin))
     add("linkedin", "must be an https:// URL on linkedin.com")
   if (data.draft !== undefined && typeof data.draft !== "boolean")

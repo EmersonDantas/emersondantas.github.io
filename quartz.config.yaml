@@ -222,6 +222,19 @@ plugins:
     layout:
       position: afterBody
       priority: 1
+  # Fontes do campo `sources` e a nota sobre o uso de IA, logo depois do texto de cada post.
+  - source: ./plugins/article-end
+    enabled: true
+    options:
+      title: Fontes
+      empty: Este texto não cita fontes externas.
+      note: Escrevo com ajuda de IA, da pesquisa ao rascunho. Reviso o texto e respondo pelo que publico.
+      linkLabel: Como escrevo
+      linkHref: sobre#como-escrevo
+    order: 50
+    layout:
+      position: afterBody
+      priority: 3
   - source: ./plugins/linkedin-note
     enabled: true
     options:

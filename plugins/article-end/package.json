@@ -1,0 +1,28 @@
+{
+  "name": "article-end",
+  "version": "1.0.0",
+  "description": "Sources and writing note after each post",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": { "import": "./dist/index.js" },
+    "./components": { "import": "./dist/components/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "peerDependencies": { "preact": "^10.0.0" },
+  "quartz": {
+    "name": "article-end",
+    "displayName": "Article end",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.5.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "ArticleEnd": { "displayName": "Article end", "defaultPosition": "afterBody", "defaultPriority": 3 }
+    },
+    "optionSchema": {}
+  }
+}

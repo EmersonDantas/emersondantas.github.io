@@ -5,6 +5,13 @@ description: "GitHub Agentic Workflows apply least privilege and safe outputs to
 tags:
   - technology
 translation: posts/agente-no-repositorio-com-permissao-minima
+sources:
+  - title: "Automate repository tasks with GitHub Agentic Workflows"
+    by: "Don Syme and Peli de Halleux, GitHub Blog, 2026"
+    url: https://github.blog/ai-and-ml/automate-repository-tasks-with-github-agentic-workflows/
+  - title: "GitHub Agentic Workflows are now in technical preview"
+    by: "GitHub Changelog, 2026"
+    url: https://github.blog/changelog/2026-02-13-github-agentic-workflows-are-now-in-technical-preview/
 ---
 
 It is possible to put an agent to work inside a repository without giving it unrestricted permission over the code, the history, or the releases.

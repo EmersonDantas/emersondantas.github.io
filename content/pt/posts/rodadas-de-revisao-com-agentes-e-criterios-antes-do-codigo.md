@@ -6,6 +6,18 @@ tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7539291249564913664
 translation: posts/the-hidden-cost-of-review-rounds-with-ai-agents
+sources:
+  - title: "Relatório interno de 56 pull requests, 2 a 14 de dezembro de 2026"
+    by: "aurum.rocks"
+  - title: "The Influence of Non-technical Factors on Code Review"
+    by: "Olga Baysal et al., WCRE 2013"
+    url: https://cs.uwaterloo.ca/~rtholmes/papers/wcre_2013_baysal.pdf
+  - title: "Wait For It: Determinants of Pull Request Evaluation Latency on GitHub"
+    by: "Yue Yu et al., MSR 2015"
+    url: https://yuyue.github.io/res/paper/msr2015.pdf
+  - title: "Do Small Code Changes Merge Faster? A Multi-Language Empirical Investigation"
+    by: "Gunnar Kudrjavets et al., MSR 2022"
+    url: https://arxiv.org/abs/2203.05045
 ---
 
 Um pull request que volta para uma segunda rodada de revisão custa mais do que um comentário a mais. Em um experimento interno de 13 dias com agentes de IA, de 2 a 14 de dezembro de 2026, a mediana do tempo até o merge foi de 51 minutos com uma única rodada e de 9h07 com duas ou mais — 10,7 vezes mais tempo. O recorte é descritivo e não isola causa. Ainda assim, torna visível um custo que a rapidez de gerar código tende a esconder: cada volta concentra espera, falha e releitura.

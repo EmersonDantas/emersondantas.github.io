@@ -43,6 +43,13 @@ plugins:
   # O Aurum só existe em português.
   - source: ./plugins/aurum-ad
     enabled: false
+  - source: ./plugins/article-end
+    options:
+      title: Sources
+      empty: This post cites no external sources.
+      note: I write with help from AI, from research to draft. I review the text and answer for what I publish.
+      linkLabel: How I write
+      linkHref: about#how-i-write
   - source: ./plugins/linkedin-note
     options:
       label: Originally published on LinkedIn

@@ -5,6 +5,37 @@ description: "Quando a nuvem cai, quanto da nossa memória cai junto? O Project 
 tags:
   - tecnologia
 translation: posts/your-own-offline-ai-library-project-nomad
+sources:
+  - title: "Se prepare para ficar offline"
+    by: "Atila Iamarino, YouTube, 2026"
+    url: https://youtu.be/roBT2QJt7eY
+  - title: "Project NOMAD"
+    by: "Crosstalk Solutions"
+    url: https://www.projectnomad.us
+  - title: "Why I Built Project NOMAD"
+    by: "Crosstalk Solutions"
+    url: https://www.projectnomad.us/story
+  - title: "project-nomad"
+    by: "Crosstalk Solutions, GitHub"
+    url: https://github.com/Crosstalk-Solutions/project-nomad
+  - title: "project-nomad: release notes"
+    by: "Crosstalk Solutions, GitHub"
+    url: https://github.com/Crosstalk-Solutions/project-nomad/blob/main/admin/docs/release-notes.md
+  - title: "llama.cpp"
+    by: "ggml-org, GitHub"
+    url: https://github.com/ggml-org/llama.cpp
+  - title: "GGUF"
+    by: "ggml-org, GitHub"
+    url: https://github.com/ggml-org/ggml/blob/master/docs/gguf.md
+  - title: "Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct"
+    by: "Uygar Kurt, 2026"
+    url: https://arxiv.org/abs/2601.14277
+  - title: "Contextual retrieval in AI systems"
+    by: "Anthropic, 2024"
+    url: https://www.anthropic.com/news/contextual-retrieval
+  - title: "Lost in the Middle: How Language Models Use Long Contexts"
+    by: "Nelson F. Liu et al., 2023"
+    url: https://arxiv.org/abs/2307.03172
 ---
 
 Em 11 de dezembro de 2026, Atila Iamarino publicou o vídeo [Se prepare para ficar offline](https://youtu.be/roBT2QJt7eY). Ele fala das panes de serviços de novembro, e de uma dependência que a gente carrega sem perceber: o quanto a rotina está pendurada em infraestrutura crítica, muitas vezes cuidada por equipes pequenas. Quando esse pedaço sai do ar, leva muita coisa junto.

@@ -5,6 +5,13 @@ description: "With agents in the flow, shipping faster has become routine. Anthr
 tags:
   - technology
 translation: posts/quem-vai-revisar-o-codigo-dos-agentes
+sources:
+  - title: "How AI assistance impacts the formation of coding skills"
+    by: "Anthropic, 2026"
+    url: https://www.anthropic.com/research/AI-assistance-coding-skills
+  - title: "Moral letters to Lucilius, Letter 33"
+    by: "Seneca, Wikisource"
+    url: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_33
 ---
 
 With coding agents in the workflow, it is already common to deliver in hours what used to consume entire days. That speed gain is concrete and is not going away. The problem is not in using the tool. It is in a quieter question, but a decisive one for any engineering team: who will review the agents' code a few years from now?

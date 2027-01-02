@@ -5,6 +5,18 @@ description: "In a 13-day experiment with AI agents, PRs with one review took 51
 tags:
   - technology
 translation: posts/rodadas-de-revisao-com-agentes-e-criterios-antes-do-codigo
+sources:
+  - title: "Internal report on 56 pull requests, December 2 to 14, 2026"
+    by: "aurum.rocks"
+  - title: "The Influence of Non-technical Factors on Code Review"
+    by: "Olga Baysal et al., WCRE 2013"
+    url: https://cs.uwaterloo.ca/~rtholmes/papers/wcre_2013_baysal.pdf
+  - title: "Wait For It: Determinants of Pull Request Evaluation Latency on GitHub"
+    by: "Yue Yu et al., MSR 2015"
+    url: https://yuyue.github.io/res/paper/msr2015.pdf
+  - title: "Do Small Code Changes Merge Faster? A Multi-Language Empirical Investigation"
+    by: "Gunnar Kudrjavets et al., MSR 2022"
+    url: https://arxiv.org/abs/2203.05045
 ---
 
 A pull request that comes back for a second review round costs more than one extra comment. In a 13-day internal experiment with AI agents, from December 2 to 14, 2026, the median time to merge was 51 minutes with a single round and 9h07 with two or more — 10.7 times longer. The cut is descriptive and does not isolate cause. Even so, it makes visible a cost that the speed of generating code tends to hide: each return concentrates waiting, failure, and rereading.

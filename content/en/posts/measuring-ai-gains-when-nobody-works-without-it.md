@@ -5,6 +5,13 @@ description: "METR had to redesign its AI productivity study because developers 
 tags:
   - technology
 translation: posts/medir-ganho-com-ia-quando-ninguem-trabalha-sem-ela
+sources:
+  - title: "We are Changing our Developer Productivity Experiment Design"
+    by: "METR, 2026"
+    url: https://metr.org/blog/2026-02-24-uplift-update
+  - title: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"
+    by: "METR, 2025"
+    url: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
 ---
 
 In February 2026, the research organization METR published a note explaining why it had to redesign its experiment on developer productivity with artificial intelligence ([We are Changing our Developer Productivity Experiment Design](https://metr.org/blog/2026-02-24-uplift-update)). The reason was not a lack of infrastructure or a defect in the instrumentation: developers simply no longer wanted to work without AI.

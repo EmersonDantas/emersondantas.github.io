@@ -5,6 +5,10 @@ description: Cory Zue watched revenue from his main product fall 80% in two year
 tags:
   - technology
 translation: posts/quando-o-codigo-fica-barato-o-que-ainda-se-vende
+sources:
+  - title: "The end of an era"
+    by: "Cory Zue"
+    url: https://www.coryzue.com/writing/the-end-of-an-era/
 ---
 
 Imagine spending almost ten years building small software businesses alone, crossing more than a million dollars in cumulative sales, and then opening the Stripe dashboard to see the chart of your main product plunge until a fifth of what it was remains.

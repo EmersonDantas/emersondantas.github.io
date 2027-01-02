@@ -6,6 +6,10 @@ tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7538989591287209984
 translation: posts/ai-pays-off-as-a-practiced-skill
+sources:
+  - title: "AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate"
+    by: "Hao He et al., 2026"
+    url: https://arxiv.org/abs/2607.01904
 ---
 
 Uma empresa de software definiu uma meta explícita: dobrar o número de *pull requests* mergeados por engenheiro usando inteligência artificial no prazo de doze meses. A meta foi batida — mas só no décimo mês, e por um mecanismo bem diferente do que o anúncio inicial fazia supor.

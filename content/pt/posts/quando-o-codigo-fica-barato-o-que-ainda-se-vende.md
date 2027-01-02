@@ -5,6 +5,10 @@ description: Cory Zue viu a receita do seu principal produto cair 80% em dois an
 tags:
   - tecnologia
 translation: posts/when-code-gets-cheap-what-still-sells
+sources:
+  - title: "The end of an era"
+    by: "Cory Zue"
+    url: https://www.coryzue.com/writing/the-end-of-an-era/
 ---
 
 Imagine passar quase dez anos construindo pequenos negócios de software sozinho, bater mais de um milhão de dólares em vendas acumuladas e, de repente, abrir o painel do Stripe e ver o gráfico do seu principal produto despencar até sobrar um quinto do que era.

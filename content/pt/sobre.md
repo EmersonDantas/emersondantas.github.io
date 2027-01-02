@@ -19,6 +19,10 @@ Nos últimos anos passei a aplicar IA no desenvolvimento de forma correta e prod
 
 Este blog é onde escrevo sobre tecnologia, filosofia, livros e a vida.
 
+## Como escrevo
+
+Escrevo a partir das minhas ideias, opiniões e conhecimentos. Uso IA para pesquisar, verificar fontes, criticar rascunhos, escrever e comparar versões, mantendo a linha de pensamento que quero desenvolver. Eu conduzo a escrita, reviso e corrijo o que publico.
+
 ## Trajetória
 
 | Período | Cargo | Empresa |

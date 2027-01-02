@@ -6,6 +6,13 @@ tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7538928830430949377
 translation: posts/who-will-review-the-agents-code
+sources:
+  - title: "How AI assistance impacts the formation of coding skills"
+    by: "Anthropic, 2026"
+    url: https://www.anthropic.com/research/AI-assistance-coding-skills
+  - title: "Moral letters to Lucilius, Letter 33"
+    by: "Sêneca, Wikisource"
+    url: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_33
 ---
 
 Com agentes de codificação no fluxo de trabalho, já é comum entregar em horas o que antes consumia dias inteiros. Esse ganho de velocidade é concreto e não tem volta. O problema não está em usar a ferramenta — está numa pergunta menos barulhenta, mas decisiva para qualquer equipe de engenharia: quem vai revisar o código dos agentes daqui a alguns anos?

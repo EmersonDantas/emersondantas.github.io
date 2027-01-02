@@ -6,6 +6,10 @@ tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7538203934625103873
 translation: posts/the-junior-on-ramp-has-moved
+sources:
+  - title: "AI-Assisted Programming and Labor Demand"
+    by: "Lindsey Raymond e Eleanor Wiske Dillon, 2026"
+    url: https://arxiv.org/abs/2611.31083
 ---
 
 Tem se tornado comum ouvir a afirmação taxativa de que a inteligência artificial acabou com a vaga de desenvolvedor júnior. Os dados mais recentes sobre o mercado de trabalho em tecnologia contam uma história mais específica — e mais útil para quem está tentando entrar ou contratar hoje.
