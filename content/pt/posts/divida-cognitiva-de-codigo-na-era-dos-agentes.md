@@ -6,6 +6,13 @@ tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7538566433199493121
 translation: posts/codebase-cognitive-debt-in-the-age-of-agents
+sources:
+  - title: "Codebase cognitive debt"
+    by: "Technology Radar, Thoughtworks"
+    url: https://www.thoughtworks.com/radar/techniques/codebase-cognitive-debt
+  - title: "The cognitive demands of AI novelty"
+    by: "Thoughtworks"
+    url: https://www.thoughtworks.com/insights/blog/generative-ai/cognitive-demands-ai-novelty
 ---
 
 Código que ninguém na equipe consegue explicar é um problema antigo na engenharia de software. Todo sistema que sobrevive tempo suficiente acumula trechos cercados de receio, em que ninguém tem certeza de por que determinada condição existe ou o que pode quebrar se ela for removida. A diferença agora é a velocidade com que esse estado chega quando agentes de codificação passam a alterar o repositório em ritmo contínuo.

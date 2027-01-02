@@ -19,6 +19,7 @@ const ok = {
   date: new Date("2026-12-17T00:00:00Z"),
   description: "D",
   tags: ["tecnologia"],
+  sources: [],
 }
 const fields = (data: Record<string, unknown>, lang = "pt") =>
   validatePost("f.md", lang, data).map((p) => p.field)
@@ -71,6 +72,15 @@ test("PUB-02 a book subtag is allowed under livros/ or books/ when the slug is k
     assert.deepEqual(fields({ ...ok, tags: [bad] }), ["tags"], bad)
   }
   assert.deepEqual(fields({ ...ok, tags: ["livros/On-The-Shortness"] }, "en"), ["tags"])
+})
+
+test("PUB-02 every post declares its sources; each one needs a title and an https url", () => {
+  const src = (sources: unknown) => fields({ ...ok, sources })
+  assert.deepEqual(src(undefined), ["sources"])
+  assert.deepEqual(src([{ title: "Livro", by: "Autor" }]), [])
+  assert.deepEqual(src([{ title: "Artigo", url: "https://arxiv.org/abs/1" }]), [])
+  for (const bad of [{ by: "A" }, { title: " " }, { title: "T", url: "javascript:alert(1)" }, "T"])
+    assert.deepEqual(src([bad]), ["sources"])
 })
 
 test("PUB-02 linkedin must be https on linkedin.com; draft must be a boolean", () => {
@@ -152,7 +162,16 @@ test("I18N switcher falls back to the other language home when there is no count
 
 test("PUB-07 the editorial guide documents frontmatter, folders, tags and the PR flow", () => {
   const guide = readFileSync("EDITORIAL.md", "utf8")
-  for (const field of ["title", "date", "description", "tags", "linkedin", "translation", "draft"])
+  for (const field of [
+    "title",
+    "date",
+    "description",
+    "tags",
+    "sources",
+    "linkedin",
+    "translation",
+    "draft",
+  ])
     assert.match(guide, new RegExp("`" + field + "`"), field)
   assert.match(guide, /content\/pt\/posts\//)
   assert.match(guide, /content\/en\/posts\//)

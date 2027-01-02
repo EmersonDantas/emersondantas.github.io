@@ -32,6 +32,10 @@ date: 2026-12-17
 description: Uma frase que resume o post. Aparece na página inicial e nas buscas.
 tags:
   - tecnologia
+sources:
+  - title: Título da fonte
+    by: Autor ou organização, ano
+    url: https://exemplo.org/estudo
 linkedin: https://www.linkedin.com/posts/dantasemerson_...
 translation: posts/slug-no-outro-idioma
 draft: true
@@ -44,6 +48,7 @@ draft: true
 | `date` | sim | Dia no formato `YYYY-MM-DD`, sem aspas. Ordena a página inicial. |
 | `description` | sim | Texto não vazio, sem a sequência `]]>`. |
 | `tags` | sim | Uma ou mais tags permitidas do idioma (abaixo), incluindo subtag de livro. |
+| `sources` | sim | Fontes citadas no texto, mostradas em "Fontes" no fim do post. `title` é obrigatório; `by` e `url` (`https://`) são opcionais, para livros e documentos sem link. Confira título e autoria na própria fonte. Use `sources: []` se o texto não cita nenhuma. |
 | `linkedin` | não | Endereço `https://` do post original no LinkedIn. Mostra "Publicado originalmente no LinkedIn". |
 | `translation` | não | Slug do mesmo post no outro idioma, sem `.md` e sem `/` no início (`posts/meu-post`). Liga o seletor PT/EN. O arquivo precisa existir e não pode ser rascunho. |
 | `draft` | não | `true` mantém o post fora do site, da busca e do RSS. |

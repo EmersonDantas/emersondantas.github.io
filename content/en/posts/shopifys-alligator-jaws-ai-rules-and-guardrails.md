@@ -5,6 +5,22 @@ description: "A Shopify chart on X shows PRs soaring while incidents plunge. The
 tags:
   - technology
 translation: posts/mais-prs-e-menos-incidentes-por-pr-o-que-esse-grafico-prova
+sources:
+  - title: "Chart of PRs and serious incidents at Shopify"
+    by: "Jean-Michel Lemieux, X"
+    url: https://x.com/jmwind/status/2133007274528379291
+  - title: "Reply on the same post"
+    by: "Jean-Michel Lemieux, X"
+    url: https://x.com/jmwind/status/2133013412556738569
+  - title: "State of AI-assisted Software Development 2025"
+    by: "DORA, 2025"
+    url: https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf
+  - title: "AI Engineering Report 2026: The Acceleration Whiplash"
+    by: "Faros AI, 2026"
+    url: https://pages.faros.ai/hubfs/AI_Engineering_Report_2026_The_Acceleration_Whiplash_Faros.pdf
+  - title: "State of AI Impact in Engineering: Q3 Report"
+    by: "DX, 2026"
+    url: https://getdx.com/uploads/state-of-ai-impact-in-engineering-q3-report.pdf
 ---
 
 I found on X a [chart from `@ShopifyEng`](https://x.com/jmwind/status/2133007274528379291) posted by Jean-Michel Lemieux (`@jmwind`) and stopped on it immediately. The curve is a wide alligator-jaw spread — two lines opening apart, the shape Brazilian readers often call a *boca de jacaré* — in the direction we like to see: pull request volume shoots up while the rate of serious incidents plunges. For anyone who works in IT and software engineering, having a real example like that is very good. Shipping faster does not have to mean making the system more fragile. The two things can move together, and this figure shows the shape of that.

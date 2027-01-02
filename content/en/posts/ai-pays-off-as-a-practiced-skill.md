@@ -5,6 +5,10 @@ description: "A longitudinal study from CMU and Stanford shows that announcing a
 tags:
   - technology
 translation: posts/ia-como-habilidade-praticada-e-nao-licenca
+sources:
+  - title: "AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate"
+    by: "Hao He et al., 2026"
+    url: https://arxiv.org/abs/2607.01904
 ---
 
 A software company set an explicit goal: double the number of *pull requests* merged per engineer using artificial intelligence within twelve months. The goal was hit — but only in the tenth month, and through a mechanism quite different from what the initial announcement made it seem.

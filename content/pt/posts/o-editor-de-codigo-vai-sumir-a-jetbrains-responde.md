@@ -5,6 +5,10 @@ description: Depois de 26 anos fazendo IDEs, a JetBrains diz que o editor está 
 tags:
   - tecnologia
 translation: posts/will-the-code-editor-disappear-jetbrains-answers
+sources:
+  - title: "Redefining the IDE: Intelligence, Delivered Everywhere"
+    by: "The JetBrains Blog, 2026"
+    url: https://blog.jetbrains.com/blog/2026/12/15/redefining-the-ide-intelligence-delivered-everywhere/
 ---
 
 Se você programa com agentes de IA no dia a dia, já deve ter passado por um dia assim: você abre o computador, descreve a tarefa para o agente, acompanha o resultado, revisa o diff e só abre o editor de código para conferir um arquivo ou acertar três linhas. Tem gente que já passa dias inteiros sem nem abrir a IDE.

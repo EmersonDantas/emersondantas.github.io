@@ -5,6 +5,10 @@ description: After 26 years building IDEs, JetBrains says the editor is leaving 
 tags:
   - technology
 translation: posts/o-editor-de-codigo-vai-sumir-a-jetbrains-responde
+sources:
+  - title: "Redefining the IDE: Intelligence, Delivered Everywhere"
+    by: "The JetBrains Blog, 2026"
+    url: https://blog.jetbrains.com/blog/2026/12/15/redefining-the-ide-intelligence-delivered-everywhere/
 ---
 
 If you program with AI agents day to day, you have probably had a day like this: you open the computer, describe the task to the agent, follow the result, review the diff, and only open the code editor to check a file or fix three lines. Some people already go whole days without even opening the IDE.

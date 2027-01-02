@@ -5,6 +5,13 @@ description: "In the suit by four U.S. states against AI companies, the pause re
 tags:
   - technology
 translation: posts/incidentes-e-quase-incidentes-de-ia-verificaveis-por-terceiros
+sources:
+  - title: "Official press release on the lawsuit"
+    by: "Rhode Island Attorney General, 2026"
+    url: https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent
+  - title: "New Mexico AG sues major AI companies over rogue agent risks"
+    by: "Albuquerque Journal, 2026"
+    url: https://www.abqjournal.com/business/new-mexico-sues-leading-ai-companies-over-catastrophic-risks-posed-by-rogue-agents/3181916
 ---
 
 On December 16, 2026, attorneys general from four U.S. states — Rhode Island, Kentucky, New Mexico, and New Hampshire — filed a federal suit in the U.S. District Court for the District of Rhode Island. The complaint names entities linked to Alphabet, Anthropic, Google, OpenAI, Meta, and SpaceX, as well as Chinese companies such as Alibaba, DeepSeek, Moonshot AI, and Z.ai. It is an ongoing case, on a politicized topic in the United States. The allegations still have to be judged. I do not treat them as decided facts, and I take no side on the legal merits of the request.

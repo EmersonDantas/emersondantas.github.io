@@ -6,6 +6,13 @@ tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7537116721992888320
 translation: posts/ai-amplifies-the-architecture-you-already-have
+sources:
+  - title: "State of AI-assisted Software Development 2025"
+    by: "DORA, 2025"
+    url: https://dora.dev/research/2025/dora-report/
+  - title: "Announcing the 2025 DORA Report"
+    by: "Google Cloud Blog, 2025"
+    url: https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report
 ---
 
 A inteligência artificial amplifica a arquitetura que uma equipe já tem — para o que é bom e para o que não é.

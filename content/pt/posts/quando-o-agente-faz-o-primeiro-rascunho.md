@@ -6,6 +6,10 @@ tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7536814893124063234
 translation: posts/when-the-agent-writes-the-first-draft
+sources:
+  - title: "Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents"
+    by: "GitHub Blog, 2026"
+    url: https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
 ---
 
 Segundo o relatório [Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/), publicado pelo GitHub em outubro de 2026, mais de 40% dos pull requests na plataforma já começavam com um primeiro rascunho feito por agente em setembro — frente a 17% em março. Em volume absoluto, foram 110 milhões de pull requests iniciados por agentes apenas naquele mês, cerca de seis vezes o patamar de seis meses antes.

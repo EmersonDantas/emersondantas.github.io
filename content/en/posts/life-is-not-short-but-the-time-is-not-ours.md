@@ -6,6 +6,13 @@ tags:
   - philosophy
   - books/licoes-sobre-a-brevidade-da-vida
 translation: posts/o-tempo-que-recebemos-seneca-e-eclesiastes-3
+sources:
+  - title: "Lições sobre a brevidade da vida"
+    by: "Seneca, translated by Rodrigo Tadeu Gonçalves, Goya, ISBN 978-85-7657-732-4"
+  - title: "Ecclesiastes 3"
+    by: "Bible, English Standard Version"
+  - title: "Westminster Confession of Faith"
+  - title: "Westminster Shorter Catechism"
 ---
 
 I stopped on page 14 with the highlighter still uncapped. The book is *Lições sobre a brevidade da vida*, Seneca, in the Goya edition, ISBN 978-85-7657-732-4, translated from the Latin by Rodrigo Tadeu Gonçalves. The dialogue is called *On the Shortness of Life — To Paulinus*. In chapter 1, two passages turned yellow almost at the same time.

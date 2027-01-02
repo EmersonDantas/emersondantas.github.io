@@ -5,6 +5,13 @@ description: "Code nobody can explain has always existed, but with agents it arr
 tags:
   - technology
 translation: posts/divida-cognitiva-de-codigo-na-era-dos-agentes
+sources:
+  - title: "Codebase cognitive debt"
+    by: "Technology Radar, Thoughtworks"
+    url: https://www.thoughtworks.com/radar/techniques/codebase-cognitive-debt
+  - title: "The cognitive demands of AI novelty"
+    by: "Thoughtworks"
+    url: https://www.thoughtworks.com/insights/blog/generative-ai/cognitive-demands-ai-novelty
 ---
 
 Code that nobody on the team can explain is an old problem in software engineering. Every system that survives long enough accumulates stretches surrounded by caution, where nobody is sure why a given condition exists or what might break if it is removed. The difference now is the speed at which that state arrives when coding agents start changing the repository at a continuous pace.

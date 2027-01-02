@@ -6,6 +6,13 @@ tags:
   - tecnologia
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7537177255781879808
 translation: posts/an-agent-in-the-repo-without-handing-over-the-keys
+sources:
+  - title: "Automate repository tasks with GitHub Agentic Workflows"
+    by: "Don Syme e Peli de Halleux, GitHub Blog, 2026"
+    url: https://github.blog/ai-and-ml/automate-repository-tasks-with-github-agentic-workflows/
+  - title: "GitHub Agentic Workflows are now in technical preview"
+    by: "GitHub Changelog, 2026"
+    url: https://github.blog/changelog/2026-02-13-github-agentic-workflows-are-now-in-technical-preview/
 ---
 
 É possível colocar um agente para trabalhar dentro de um repositório sem entregar a ele permissão irrestrita sobre o código, o histórico ou as entregas.

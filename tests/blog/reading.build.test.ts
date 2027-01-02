@@ -106,3 +106,20 @@ test("SUB-05 the footer link is left out where the form already is", () => {
   ])
     assert.doesNotMatch(read(page), /class="email-subscribe-link"/, page)
 })
+
+test("END-01 each post ends with its sources and the note on how it was written", () => {
+  for (const [page, title, label, href] of [
+    ["posts/primeiro-post.html", "Fontes", "Como escrevo", "../sobre#como-escrevo"],
+    ["en/posts/first-post.html", "Sources", "How I write", "../about#how-i-write"],
+  ]) {
+    const html = read(page)
+    const block = html.match(/<section class="article-end[\s\S]*?<\/section>/)?.[0]
+    assert.ok(block, page)
+    assert.ok(block.includes(`<h2 id="fontes">${title}</h2>`), page)
+    assert.ok(block.includes(`href="${href}"`) && block.includes(`>${label}</a>`), page)
+    assert.ok(html.indexOf("</article>") < html.indexOf(block), page)
+    assert.ok(html.indexOf(block) < html.indexOf('class="next-posts'), page)
+  }
+  for (const page of ["index.html", "sobre.html", "posts/index.html", "404.html"])
+    assert.doesNotMatch(read(page), /class="article-end/, page)
+})

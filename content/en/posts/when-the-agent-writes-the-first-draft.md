@@ -5,6 +5,10 @@ description: With more than 40% of GitHub PRs starting with agents, according to
 tags:
   - technology
 translation: posts/quando-o-agente-faz-o-primeiro-rascunho
+sources:
+  - title: "Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents"
+    by: "GitHub Blog, 2026"
+    url: https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
 ---
 
 According to the [Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) report, published by GitHub in October 2026, more than 40% of pull requests on the platform already began with a first draft written by an agent in September — up from 17% in March. In absolute volume, agents started 110 million pull requests in that month alone, about six times the level of six months earlier.

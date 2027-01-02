@@ -5,6 +5,13 @@ description: "The DORA 2025 report shows that AI amplifies the system it enters:
 tags:
   - technology
 translation: posts/ia-amplifica-a-arquitetura
+sources:
+  - title: "State of AI-assisted Software Development 2025"
+    by: "DORA, 2025"
+    url: https://dora.dev/research/2025/dora-report/
+  - title: "Announcing the 2025 DORA Report"
+    by: "Google Cloud Blog, 2025"
+    url: https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report
 ---
 
 Artificial intelligence amplifies the architecture a team already has — for better and for worse.

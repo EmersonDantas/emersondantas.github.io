@@ -5,6 +5,22 @@ description: "Um gráfico da Shopify no X mostra PRs disparando enquanto inciden
 tags:
   - tecnologia
 translation: posts/shopifys-alligator-jaws-ai-rules-and-guardrails
+sources:
+  - title: "Gráfico de PRs e incidentes graves na Shopify"
+    by: "Jean-Michel Lemieux, X"
+    url: https://x.com/jmwind/status/2133007274528379291
+  - title: "Resposta no mesmo post"
+    by: "Jean-Michel Lemieux, X"
+    url: https://x.com/jmwind/status/2133013412556738569
+  - title: "State of AI-assisted Software Development 2025"
+    by: "DORA, 2025"
+    url: https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf
+  - title: "AI Engineering Report 2026: The Acceleration Whiplash"
+    by: "Faros AI, 2026"
+    url: https://pages.faros.ai/hubfs/AI_Engineering_Report_2026_The_Acceleration_Whiplash_Faros.pdf
+  - title: "State of AI Impact in Engineering: Q3 Report"
+    by: "DX, 2026"
+    url: https://getdx.com/uploads/state-of-ai-impact-in-engineering-q3-report.pdf
 ---
 
 Encontrei no X um [gráfico da `@ShopifyEng`](https://x.com/jmwind/status/2133007274528379291) publicado por Jean-Michel Lemieux (`@jmwind`) e parei nele na hora. A curva é uma boca de jacaré bem grande, no sentido que a gente gosta de ver: o volume de pull requests dispara enquanto a taxa de incidentes graves despenca. Para quem trabalha com TI e com engenharia de software, ter um exemplo real assim é muito bom. Entregar mais rápido não precisa significar deixar o sistema mais frágil. As duas coisas podem andar juntas, e essa figura mostra a forma disso.

@@ -19,6 +19,10 @@ In recent years I have been applying AI to software development in a correct and
 
 This blog is where I write about technology, philosophy, books and life.
 
+## How I write
+
+I write from my own ideas, opinions and knowledge. I use AI to research, check sources, critique drafts, write and compare versions, while keeping the line of thought I want to develop. I direct the writing, and I review and correct what I publish.
+
 ## Career
 
 | Period | Role | Company |

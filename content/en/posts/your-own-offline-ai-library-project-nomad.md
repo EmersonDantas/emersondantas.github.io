@@ -5,6 +5,37 @@ description: "When the cloud goes down, how much of our memory goes with it? Pro
 tags:
   - technology
 translation: posts/ia-local-resolve-o-acesso-offline-nao-a-resposta
+sources:
+  - title: "Se prepare para ficar offline"
+    by: "Atila Iamarino, YouTube, 2026"
+    url: https://youtu.be/roBT2QJt7eY
+  - title: "Project NOMAD"
+    by: "Crosstalk Solutions"
+    url: https://www.projectnomad.us
+  - title: "Why I Built Project NOMAD"
+    by: "Crosstalk Solutions"
+    url: https://www.projectnomad.us/story
+  - title: "project-nomad"
+    by: "Crosstalk Solutions, GitHub"
+    url: https://github.com/Crosstalk-Solutions/project-nomad
+  - title: "project-nomad: release notes"
+    by: "Crosstalk Solutions, GitHub"
+    url: https://github.com/Crosstalk-Solutions/project-nomad/blob/main/admin/docs/release-notes.md
+  - title: "llama.cpp"
+    by: "ggml-org, GitHub"
+    url: https://github.com/ggml-org/llama.cpp
+  - title: "GGUF"
+    by: "ggml-org, GitHub"
+    url: https://github.com/ggml-org/ggml/blob/master/docs/gguf.md
+  - title: "Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct"
+    by: "Uygar Kurt, 2026"
+    url: https://arxiv.org/abs/2601.14277
+  - title: "Contextual retrieval in AI systems"
+    by: "Anthropic, 2024"
+    url: https://www.anthropic.com/news/contextual-retrieval
+  - title: "Lost in the Middle: How Language Models Use Long Contexts"
+    by: "Nelson F. Liu et al., 2023"
+    url: https://arxiv.org/abs/2307.03172
 ---
 
 On December 11, 2026, Atila Iamarino, a Brazilian science communicator, published the video [Se prepare para ficar offline](https://youtu.be/roBT2QJt7eY) ("Prepare to go offline"). He talks about the service outages of November, and about a dependence we carry without noticing: how much of daily life hangs on critical infrastructure, often tended by small teams. When that piece goes down, it takes a lot with it.

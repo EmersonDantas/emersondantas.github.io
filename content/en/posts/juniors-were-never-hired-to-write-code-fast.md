@@ -5,6 +5,7 @@ description: Cheap mistakes still form software engineers in the age of AI, but 
 tags:
   - technology
 translation: posts/erro-barato-junior-ia
+sources: []
 ---
 
 Junior developers were never hired to write code fast. The claim sounds odd in a market used to measuring delivery in closed tickets and pull requests, but it describes with precision the implicit contract of software engineering over the last few decades.

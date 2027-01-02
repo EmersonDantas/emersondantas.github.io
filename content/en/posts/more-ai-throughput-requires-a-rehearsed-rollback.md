@@ -5,6 +5,16 @@ description: "When AI increases code volume and batch size, rolling back quickly
 tags:
   - technology
 translation: posts/mais-vazao-com-ia-exige-rollback-ensaiado
+sources:
+  - title: "State of AI-assisted Software Development 2025"
+    by: "DORA, 2025"
+    url: https://dora.dev/dora-report-2025
+  - title: "Capabilities: Version control"
+    by: "DORA"
+    url: https://dora.dev/capabilities/version-control/
+  - title: "Moral letters to Lucilius, Letter 91"
+    by: "Seneca, Wikisource"
+    url: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_91
 ---
 
 More code throughput with artificial intelligence asks for a well-sharpened undo button. When the pace of generation rises, the most relevant operational question is not only how much the team can put into production each week, but how quickly — and how safely — it can go back when a change behaves badly.
