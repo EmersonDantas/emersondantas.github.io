@@ -1053,6 +1053,11 @@ img[src$="emerson-profile-portrait.jpg"] {
   border: 2px solid var(--brand-ink);
   filter: none;
   margin: 0 0 1.5rem;
+  // Enquanto a foto carrega: cores do fundo do estúdio (alto) e do blazer (base),
+  // tiradas da própria foto. Se a foto mudar, ajuste as duas.
+  background: linear-gradient(#2a353d 55%, #1f2534) padding-box;
+  // Texto alternativo legível sobre o fundo escuro se a foto falhar.
+  color: var(--brand-paper);
 }
 
 :root[saved-theme="dark"] img[src$="emerson-profile-portrait.jpg"] {
