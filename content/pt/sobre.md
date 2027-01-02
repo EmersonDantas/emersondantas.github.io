@@ -1,10 +1,13 @@
 ---
 title: Sobre
+description: "Sou Emerson Dantas, engenheiro de software sênior e arquiteto de soluções."
 unlisted: true
 translation: about
 ---
 
 ![Emerson Dantas](assets/emerson-profile-portrait.jpg)
+
+<a class="contact-jump" href="#contato">Ir para o contato</a>
 
 Sou Emerson Dantas, engenheiro de software sênior e arquiteto de soluções. Comecei na Universidade Federal da Paraíba, como monitor de Python e tutor de Java, e logo fui para a prática: pesquisa no laboratório ayty, a empresa júnior Eagle Soluções Digitais e o Apps4Society.
 

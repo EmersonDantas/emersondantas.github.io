@@ -130,6 +130,8 @@ plugins:
       noResults: Nenhum texto encontrado.
       noResultsHint: Tente outra palavra.
       close: Fechar
+      resultsLabel: Resultados da busca
+      topicsLabel: Sugestões de temas
     order: 50
     layout:
       position: header

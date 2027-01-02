@@ -1,10 +1,13 @@
 ---
 title: About
+description: "I’m Emerson Dantas, a senior software engineer and solutions architect."
 unlisted: true
 translation: sobre
 ---
 
 ![Emerson Dantas](assets/emerson-profile-portrait.jpg)
+
+<a class="contact-jump" href="#contact">Jump to contact</a>
 
 I'm Emerson Dantas, a senior software engineer and solutions architect. I started at the Federal University of Paraíba, as a Python teaching assistant and a Java tutor, and soon moved into hands-on work: research at the ayty lab, the Eagle Soluções Digitais student company and Apps4Society.
 

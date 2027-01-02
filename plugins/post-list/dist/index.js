@@ -36,7 +36,7 @@ export const PostList = (opts) => {
               h("span", null, readingTime.replace("{n}", String(readingMinutes(p.text)))),
               tag ? h("a", { class: "post-tag", href: `./tags/${tag}` }, tag) : null,
             ),
-            h("h3", { class: "post-title" }, h("a", { href: `./${p.slug}` }, p.frontmatter?.title)),
+            h("h2", { class: "post-title" }, h("a", { href: `./${p.slug}` }, p.frontmatter?.title)),
             h("p", { class: "post-description" }, p.frontmatter?.description),
           )
         }),

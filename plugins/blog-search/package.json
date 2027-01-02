@@ -42,6 +42,12 @@
       },
       "close": {
         "type": "string"
+      },
+      "resultsLabel": {
+        "type": "string"
+      },
+      "topicsLabel": {
+        "type": "string"
       }
     }
   }

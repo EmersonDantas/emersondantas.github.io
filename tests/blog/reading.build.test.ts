@@ -53,17 +53,48 @@ test("LIST-01 the posts page has the blog's title, count, topics and current men
 })
 
 test("SEARCH-01 the search speaks the page's language and can be closed", () => {
-  for (const [page, none, close] of [
-    ["index.html", "Nenhum texto encontrado.", "Fechar"],
-    ["en/index.html", "No posts found.", "Close"],
+  for (const [page, none, close, results] of [
+    ["index.html", "Nenhum texto encontrado.", "Fechar", "Resultados da busca"],
+    ["en/index.html", "No posts found.", "Close", "Search results"],
   ]) {
     const html = read(page)
     assert.ok(html.includes(`data-no-results="${none}"`), page)
     assert.ok(html.includes(`data-close="${close}"`), page)
+    assert.ok(html.includes(`data-results-label="${results}"`), page)
   }
   const scripts = [...allTextFiles()].filter(([f]) => f.endsWith(".js")).map(([, js]) => js)
   for (const js of scripts) assert.doesNotMatch(js, /No results\.|Try another search term/)
   assert.ok(scripts.some((js) => js.includes("search-close")))
+})
+
+test("SEARCH-02 the English 404 page opens English search results", () => {
+  const scripts = [...allTextFiles()].filter(([f]) => f.endsWith(".js")).map(([, js]) => js)
+  assert.ok(scripts.some((js) => /dataset\.basepath\s*=\s*"\/en"/.test(js)))
+})
+
+test("HOME-01 the home list has no skipped heading level", () => {
+  for (const page of ["index.html", "en/index.html"]) {
+    const levels = [...read(page).matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]))
+    levels.forEach((level, i) => assert.ok(level <= (levels[i - 1] ?? 0) + 1, `${page}: ${levels}`))
+  }
+})
+
+test("ABOUT-01 the contact shortcut reaches the contact section and stays out of the description", () => {
+  for (const [page, label, id] of [
+    ["sobre.html", "Ir para o contato", "contato"],
+    ["en/about.html", "Jump to contact", "contact"],
+  ]) {
+    const html = read(page)
+    assert.match(
+      html,
+      new RegExp(`<a class="contact-jump[^>]*href="#${id}"[^>]*>${label}</a>`),
+      page,
+    )
+    assert.ok(html.includes(`id="${id}"`), page)
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ""
+    assert.match(description, /Emerson Dantas/, page)
+    assert.ok(!description.includes(label), page)
+  }
 })
 
 test("SUB-05 the footer link is left out where the form already is", () => {
