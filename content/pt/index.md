@@ -5,4 +5,4 @@ unlisted: true
 
 Escrevo sobre engenharia de software, IA, livros e a vida que acontece entre um deploy e outro.
 
-Engenheiro de Software Sênior. [Conheça minha trajetória](sobre).
+Engenheiro de software sênior e arquiteto de soluções. [Conheça minha trajetória](sobre).

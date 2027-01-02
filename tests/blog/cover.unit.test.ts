@@ -80,7 +80,7 @@ test("BRAND-09 home cover headline uses the opening sentence; posts keep the art
   assert.equal(
     resolveCoverHeadline({
       title: "Emerson Dantas",
-      description: `${HOME_PT} Engenheiro de Software Sênior.`,
+      description: `${HOME_PT} Engenheiro de software sênior e arquiteto de soluções.`,
       slug: "index",
     }),
     HOME_PT,
@@ -88,7 +88,7 @@ test("BRAND-09 home cover headline uses the opening sentence; posts keep the art
   assert.equal(
     resolveCoverHeadline({
       title: "Emerson Dantas",
-      description: `${HOME_EN} Senior Software Engineer. Read my story.`,
+      description: `${HOME_EN} Senior software engineer and solutions architect. Read my story.`,
       slug: "index",
     }),
     HOME_EN,
@@ -154,7 +154,7 @@ function renderCover(opts: {
 test("BRAND-11 rendered home cover highlights the opening phrase and keeps the name in the footer", () => {
   const pt = renderCover({
     title: "Emerson Dantas",
-    description: `${HOME_PT} Engenheiro de Software Sênior.`,
+    description: `${HOME_PT} Engenheiro de software sênior e arquiteto de soluções.`,
     slug: "index",
   })
   assert.match(pt, /Escrevo sobre engenharia de software,/)
@@ -163,7 +163,7 @@ test("BRAND-11 rendered home cover highlights the opening phrase and keeps the n
 
   const en = renderCover({
     title: "Emerson Dantas",
-    description: `${HOME_EN} Senior Software Engineer. Read my story.`,
+    description: `${HOME_EN} Senior software engineer and solutions architect. Read my story.`,
     slug: "index",
     locale: "en-US",
   })

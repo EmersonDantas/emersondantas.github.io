@@ -12,6 +12,8 @@ plugins:
       noResults: No posts found.
       noResultsHint: Try another word.
       close: Close
+      resultsLabel: Search results
+      topicsLabel: Topic suggestions
   - source: ./plugins/theme-toggle
     options:
       toDark: Dark theme

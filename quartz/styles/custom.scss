@@ -940,14 +940,60 @@ article a:not([role="anchor"]):not(:has(> img)),
   }
 }
 
-// Busca: destaque legível no tema escuro (8,9:1) e saída visível no celular.
+// Busca: destaque legível nos dois temas, saída e foco visíveis.
+.search .search-layout .highlight,
+.search .search-preview > .preview-container .highlight {
+  background: rgba(184, 146, 58, 0.3);
+  color: var(--dark);
+}
+
 :root[saved-theme="dark"] .search .highlight {
   background: var(--brand-ochre-light);
   color: var(--brand-night);
 }
 
+.search > .search-container > .search-space[data-preview="true"] {
+  grid-template-columns: min(30%, 450px) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "input input close"
+    "results preview preview";
+}
+
+.search > .search-container > .search-space > .search-prompt > input {
+  min-height: 44px;
+}
+
 .search .search-close {
-  display: none;
+  grid-area: close;
+  height: 44px;
+  margin-left: 0.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--gray);
+  border-radius: 7px;
+  background: var(--light);
+  color: var(--dark);
+  font-family: var(--uiFont);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+// --secondary é tinta no tema claro e ocre claro no escuro.
+.search > .search-container > .search-space > .search-prompt > input:focus-visible,
+.search .search-close:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+// Aviso de busca sem resultado, só para leitor de tela.
+.search .search-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 800px) {
@@ -956,33 +1002,67 @@ article a:not([role="anchor"]):not(:has(> img)),
     grid-template-areas:
       "input close"
       "results results";
-    column-gap: 0.5rem;
   }
 
   .search > .search-container > .search-space > .search-prompt > input {
-    min-height: 44px;
     margin-bottom: 1rem;
   }
+}
 
-  .search .search-close {
-    display: block;
-    grid-area: close;
-    min-height: 44px;
-    height: 44px;
-    padding: 0 0.85rem;
-    border: 1px solid var(--gray);
-    border-radius: 7px;
-    background: var(--light);
-    color: var(--dark);
-    font-family: var(--uiFont);
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
+// Listas de textos e de temas: data em uma linha; no celular, acima do título, como no início.
+li.section-li > .section {
+  grid-template-columns: 9.75rem minmax(0, 1fr) auto;
+  align-items: baseline;
+
+  .meta {
+    margin: 0;
+    font-family: var(--codeFont);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--gray);
+    opacity: 1;
   }
 
-  .search .search-close:focus-visible {
-    outline: 2px solid var(--secondary);
-    outline-offset: 2px;
+  > .desc > h2 > a {
+    padding: 0;
+  }
+
+  > .tags {
+    margin-left: 1rem;
+
+    a.tag-link {
+      padding: 0;
+      background: none;
+      font-weight: 400;
+      color: var(--gray);
+
+      &:hover,
+      &:focus-visible {
+        color: var(--brand-ochre-dark);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+}
+
+:root[saved-theme="dark"] li.section-li > .section > .tags a.tag-link {
+  &:hover,
+  &:focus-visible {
+    color: var(--brand-ochre-light);
+  }
+}
+
+@media (max-width: 600px) {
+  li.section-li > .section {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+
+    > .desc > h2 {
+      font-size: 1.125rem;
+      line-height: 1.5rem;
+    }
   }
 }
 
@@ -1070,5 +1150,51 @@ table {
 
   td {
     overflow-wrap: anywhere;
+  }
+}
+
+// Sobre: atalho para o contato logo depois da foto.
+body:is([data-slug="sobre"], [data-slug="about"]) article p:has(> .contact-jump) {
+  margin-top: -0.75rem;
+}
+
+article a.contact-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--uiFont);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+// Trajetória no celular: as três colunas cabem sem quebrar palavras no meio.
+@media (max-width: 600px) {
+  body:is([data-slug="sobre"], [data-slug="about"]) .table-container > table {
+    margin: 1rem 0;
+    font-size: 0.8125rem;
+
+    > * {
+      line-height: 1.5;
+    }
+
+    th,
+    td {
+      min-width: 0;
+      padding: 0.45rem 0.7rem 0.45rem 0;
+      overflow-wrap: break-word;
+      vertical-align: top;
+    }
+
+    // O período cabe em duas linhas: início e fim.
+    td:first-child {
+      @media (min-width: 360px) {
+        min-width: 5.25rem;
+      }
+    }
+
+    th:last-child,
+    td:last-child {
+      padding-right: 0;
+    }
   }
 }

@@ -48,7 +48,7 @@ const NotFound: QuartzComponent = (_props: QuartzComponentProps) => {
             <a href="/">Início</a>
           </li>
           <li>
-            <a href="/tags/">Tags</a>
+            <a href="/posts/">Textos</a>
           </li>
           <li>
             <a href="#busca" data-open-search>
@@ -65,7 +65,7 @@ const NotFound: QuartzComponent = (_props: QuartzComponentProps) => {
             <a href="/en/">Home</a>
           </li>
           <li>
-            <a href="/en/tags/">Tags</a>
+            <a href="/en/posts/">Posts</a>
           </li>
           <li>
             <a href="#search" data-open-search>
@@ -215,6 +215,8 @@ function localizeNotFoundChrome(en) {
   document.documentElement.lang = en ? "en" : "pt";
   document.documentElement.setAttribute("data-not-found-lang", en ? "en" : "pt");
   document.title = title;
+  // A busca monta os links com este prefixo; sem ele, um resultado em inglês abriria sem /en.
+  if (en) document.body.dataset.basepath = "/en";
   var desc = document.querySelector('meta[name="description"]');
   setAttr(desc, "content", title);
   var ogTitle = document.querySelector('meta[property="og:title"]');
@@ -242,6 +244,8 @@ function localizeNotFoundChrome(en) {
   setAttr(search, "data-no-results", en ? "No posts found." : "Nenhum texto encontrado.");
   setAttr(search, "data-no-results-hint", en ? "Try another word." : "Tente outra palavra.");
   setAttr(search, "data-close", en ? "Close" : "Fechar");
+  setAttr(search, "data-results-label", en ? "Search results" : "Resultados da busca");
+  setAttr(search, "data-topics-label", en ? "Topic suggestions" : "Sugestões de temas");
   setText(document.querySelector(".search-close"), en ? "Close" : "Fechar");
   var searchBar = document.querySelector(".search-bar");
   setAttr(searchBar, "aria-label", en ? "Search for something..." : "Pesquisar por algo");
